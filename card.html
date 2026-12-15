@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- 배포 꾸러미 2026-12-14 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 질문은 몇 층? — 자기점검 카드</title>
+<style>
+  :root{
+    --ink:#1b242c; --sub:#55636f; --line:#c9d3dc; --accent:#1f4e79;
+    /* 2026.12.01 — 층의 색을 물음이와 같은 네 색으로(빨강 → 초록처럼 좋고 나쁨으로 읽히지 않게). 「한 층 올리려면」을 「알고 싶은 것」의 말로 */
+    --c0:#5f6c7b; --c1:#1f6fd6; --c2:#1f8a4c; --c3:#6f3fd6;
+    --t0:#f1f3f5; --t1:#eaf2fd; --t2:#e9f6ee; --t3:#f1ecfd;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8ecf0;color:var(--ink);word-break:keep-all;
+    font-family:"Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif}
+  .toolbar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line);
+    padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .toolbar b{color:var(--accent);font-size:15px}
+  .toolbar .sp{flex:1}
+  button{padding:9px 16px;border-radius:9px;border:1.5px solid var(--accent);background:var(--accent);
+    color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  button.sec{background:#fff;color:var(--accent)}
+  .hint{font-size:12.5px;color:var(--sub)}
+
+  .sheet{width:210mm;min-height:297mm;margin:18px auto;background:#fff;
+    padding:9mm 8mm;display:flex;flex-direction:column;gap:6mm;
+    box-shadow:0 3px 14px rgba(0,0,0,.13)}
+
+  .card{border:2.4px solid var(--accent);border-radius:5mm;padding:4.6mm 5mm;
+    height:136mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .chead{display:flex;align-items:baseline;gap:3mm;border-bottom:2px solid var(--accent);
+    padding-bottom:1.8mm;margin-bottom:2.6mm}
+  .chead h1{margin:0;font-size:7.4mm;color:var(--accent);letter-spacing:-.4px}
+  .chead .lab{font-size:3.1mm;color:var(--sub);font-weight:700}
+  .chead .sp{flex:1}
+  .chead .q{font-size:3.3mm;color:var(--sub)}
+
+  .rows{flex:1;display:flex;flex-direction:column;gap:1.5mm;min-height:0}
+  .r{display:flex;align-items:stretch;gap:3mm;border:1.6px solid var(--line);border-radius:3mm;
+    padding:1.7mm 3mm;flex:1 1 0;min-height:0}
+  .r[data-v="0"]{background:var(--t0);border-color:var(--c0)}
+  .r[data-v="1"]{background:var(--t1);border-color:var(--c1)}
+  .r[data-v="2"]{background:var(--t2);border-color:var(--c2)}
+  .r[data-v="3"]{background:var(--t3);border-color:var(--c3)}
+  .badge{width:14mm;flex:0 0 14mm;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;border-radius:2.4mm;color:#fff;font-weight:800;line-height:1.05}
+  .r[data-v="0"] .badge{background:var(--c0)}
+  .r[data-v="1"] .badge{background:var(--c1)}
+  .r[data-v="2"] .badge{background:var(--c2)}
+  .r[data-v="3"] .badge{background:var(--c3)}
+  .badge b{font-size:7.4mm}
+  .badge span{font-size:2.7mm;font-weight:700}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.7mm}
+  .nm{font-size:4.3mm;font-weight:800}
+  .r[data-v="0"] .nm{color:var(--c0)} .r[data-v="1"] .nm{color:var(--c1)}
+  .r[data-v="2"] .nm{color:var(--c2)} .r[data-v="3"] .nm{color:var(--c3)}
+  .ds{font-size:3.4mm;color:var(--ink)}
+  .ex{font-size:3.2mm;color:var(--sub)}
+  .up{flex:0 0 59mm;border-left:1.4px dashed var(--line);padding-left:3mm;
+    display:flex;align-items:center;font-size:3.2mm;line-height:1.5}
+  .up>div{width:100%}
+  .up .lab{display:block;font-size:2.7mm;color:var(--sub);margin-bottom:1mm;
+    letter-spacing:.2px;font-weight:700}
+  .up b{font-size:3.3mm}
+  .up .k0{color:var(--c1)} .up .k1{color:var(--c2)} .up .k2{color:var(--c3)}
+
+  .foot{margin-top:2.2mm;border-top:1.6px solid var(--line);padding-top:2.2mm;
+    display:flex;gap:3mm;align-items:center}
+  .st{flex:1;display:flex;align-items:center;gap:2mm;border:1.6px solid var(--accent);
+    border-radius:2.4mm;padding:1.8mm 2.6mm;background:#fff}
+  .st i{font-style:normal;font-size:5mm;color:var(--accent);font-weight:800}
+  .st div{font-size:3.1mm;line-height:1.35}
+  .st div b{font-size:3.3mm}
+  .scope{display:flex;align-items:center;gap:2.2mm;margin-top:2.4mm;border:1.6px solid var(--accent);border-radius:2.4mm;
+    padding:1.3mm 2.8mm;font-size:3.2mm;background:#fff}
+  .scope i{font-style:normal;font-size:4.6mm;color:var(--accent);font-weight:800;line-height:1}
+  .scope b{font-size:3.3mm} .scope span{color:var(--ink)}
+  .st small{font-size:2.6mm;color:var(--sub);font-weight:700}
+  .sig{font-size:2.6mm;color:var(--sub);text-align:right;flex:0 0 auto}
+
+  /* 2026.12.14 (341) 화면에서 점검하기 — 태블릿 · 컴퓨터에서 학생이 바로 쓰고 · 고르고 · 고쳐 쓴다(규칙으로 판정하지 않음 · 기기 밖으로 보내지 않음).
+     인쇄하면 언제나 아래의 카드 2매(종이 카드는 그대로) */
+  [hidden]{display:none!important}
+  .seg{display:inline-flex;border:1.5px solid var(--accent);border-radius:10px;overflow:hidden}
+  .seg button{border:none;border-radius:0;background:#fff;color:var(--accent)}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  body[data-mode="check"] .sheet,body[data-mode="check"] .cardonly{display:none}
+  body[data-mode="card"] .check{display:none}
+  .check{max-width:880px;margin:16px auto 40px;padding:0 16px;font-size:17px;line-height:1.6}
+  .ck{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .ck-why{margin:0 0 6px;font-size:18px} .ck-why b{color:var(--accent)}
+  .ck-step{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;margin:18px 0 8px}
+  .ck-step .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+  .ck-step small{font-weight:400;color:var(--sub);font-size:14px}
+  .check textarea{width:100%;min-height:84px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:18px;font-family:inherit;line-height:1.5;resize:vertical}
+  .check textarea:focus,.check button:focus-visible{outline:3px solid #9cc4f5;outline-offset:1px}
+  .ck-floors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ck-floors button,.ck-marks button{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:400;font-family:inherit;line-height:1.4;min-height:64px}
+  .ck-floors .bd{flex:none;width:48px;height:48px;border-radius:10px;color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center;line-height:1}
+  .ck-floors .bd small{font-size:11px;margin-left:1px}
+  .ck-floors .tx b{display:block;font-size:16px}
+  .ck-floors .tx em{display:block;font-style:normal;color:var(--sub);font-size:13.5px}
+  .ck-floors [data-v="0"] .bd{background:var(--c0)} .ck-floors [data-v="1"] .bd{background:var(--c1)}
+  .ck-floors [data-v="2"] .bd{background:var(--c2)} .ck-floors [data-v="3"] .bd{background:var(--c3)}
+  .ck-floors [data-v="0"][aria-pressed="true"]{border-color:var(--c0);background:var(--t0)}
+  .ck-floors [data-v="1"][aria-pressed="true"]{border-color:var(--c1);background:var(--t1)}
+  .ck-floors [data-v="2"][aria-pressed="true"]{border-color:var(--c2);background:var(--t2)}
+  .ck-floors [data-v="3"][aria-pressed="true"]{border-color:var(--c3);background:var(--t3)}
+  .ck-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ck-marks button{flex-direction:column;align-items:flex-start;gap:2px}
+  .ck-marks i{font-style:normal;font-size:22px;color:var(--accent);font-weight:800;line-height:1}
+  .ck-marks b{font-size:15.5px} .ck-marks small{color:var(--sub);font-size:13px}
+  .ck-marks button[aria-pressed="true"]{border-color:var(--accent);background:#eef3fa}
+  .ck-out{margin-top:18px;border:2px solid var(--accent);border-radius:14px;padding:14px;background:#fbfdff}
+  .ck-out h3{margin:0 0 8px;font-size:16px;color:var(--accent)}
+  .ck-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ck-one{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;min-width:0}
+  .ck-one .k{display:block;font-size:13px;color:var(--sub);font-weight:700}
+  .ck-one .q{font-size:18px;margin:2px 0 6px;word-break:break-all}
+  .ck-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .ck-tags span{font-size:13.5px;font-weight:700;border-radius:20px;padding:2px 10px;border:1px solid var(--line);color:#8391a2;background:#fff}
+  .ck-tags span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ck-tags span.lv{color:#fff;border:none}
+  .ck-next{margin-top:10px;padding:10px 12px;border:1.5px dashed var(--accent);border-radius:12px;font-size:15.5px;background:#fff}
+  .ck-next .lab{display:block;font-size:13px;color:var(--sub);font-weight:700}
+  .ck-next .k0{color:var(--c1)} .ck-next .k1{color:var(--c2)} .ck-next .k2{color:var(--c3)}
+  .ck-ask{margin-top:10px;font-size:15.5px;color:var(--ink)}
+  .ck-chg{width:100%;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit}
+  .ck-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .ck-note{font-size:13.5px;color:var(--sub);margin:12px 0 0}
+  .ck-show{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:24px max(24px, env(safe-area-inset-right, 0px)) 24px max(24px, env(safe-area-inset-left, 0px));overflow:auto}
+  .ck-show .big{font-size:clamp(24px,5vw,44px);font-weight:800;line-height:1.35;word-break:keep-all}
+  .ck-show .lab{font-size:clamp(15px,2.4vw,20px);color:var(--sub);font-weight:700}
+  .ck-show .before .big{color:var(--sub)}
+  .ck-show .close{align-self:center}
+  @media (max-width:560px){ .ck-floors,.ck-marks,.ck-two{grid-template-columns:minmax(0,1fr)} .toolbar .hint{display:none} }
+
+  @media print{
+    body{background:#fff}
+    .toolbar,.check,.ck-show{display:none!important}
+    .sheet{display:flex!important}
+    .sheet{width:auto;min-height:auto;margin:0;padding:0;box-shadow:none;gap:5mm}
+    @page{size:A4 portrait;margin:8mm}
+    .card{break-inside:avoid;page-break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body data-mode="check">
+
+<div class="toolbar">
+  <b>내 질문은 몇 층? — 자기점검 카드</b>
+  <span class="seg" role="group" aria-label="보기"><button type="button" id="mCheck" aria-pressed="true" onclick="setMode('check')">화면에서 점검하기</button><button type="button" id="mCard" aria-pressed="false" onclick="setMode('card')">인쇄용 카드</button></span>
+  <span class="hint cardonly">A4 한 장에 2매 · 가운데를 잘라 책상에 두세요 · <b>2026.12.14 판</b> · 울산 약수초등학교 서성민</span>
+  <span class="sp"></span>
+  <button onclick="window.print()">인쇄하기</button>
+  <button class="sec cardonly" onclick="toggleGray()" id="gbtn">흑백 미리보기</button>
+</div>
+
+<div class="check" id="check">
+  <div class="ck">
+    <p class="ck-why"><b>AI에게 보내기 전에</b>, 내 질문이 무엇을 묻는지 스스로 정해 봐요. 층은 점수가 아니에요.</p>
+    <div class="ck-step"><span class="n">1</span><label for="ckQ">내 질문을 써요</label></div>
+    <textarea id="ckQ" placeholder="예) 우리나라 여름이 왜 더워지고 있어?"></textarea>
+    <div class="ck-step"><span class="n">2</span><span>몇 층일까요? <small>하나를 눌러요</small></span></div>
+    <div class="ck-floors" id="ckFloors">
+      <button type="button" data-v="0" aria-pressed="false"><span class="bd">0<small>층</small></span><span class="tx"><b>범위가 안 정해진 질문</b>무엇을, 어디까지 묻는지가 안 정해졌어요.<em>“기후변화에 대해 알려줘” · “왜 그럴까?”</em></span></button>
+      <button type="button" data-v="1" aria-pressed="false"><span class="bd">1<small>층</small></span><span class="tx"><b>묻는 게 정해진 질문</b>무엇을 묻는지가 정해졌어요.<em>“우리나라 여름 평균기온이 몇 도야?”</em></span></button>
+      <button type="button" data-v="2" aria-pressed="false"><span class="bd">2<small>층</small></span><span class="tx"><b>까닭을 묻는 질문</b>왜 그런지, 무엇과 관련 있는지 물어요.<em>“인구가 한곳에 몰리면 왜 문제가 생겨?”</em></span></button>
+      <button type="button" data-v="3" aria-pressed="false"><span class="bd">3<small>층</small></span><span class="tx"><b>골라야 하는 질문</b>무엇이 더 나은지 기준을 세워 정해야 해요.<em>“우리 학교에서 더위를 줄이려면 어떤 방법이 가장 좋을까?”</em></span></button>
+    </div>
+    <div class="ck-step"><span class="n">3</span><span>세 가지를 살펴요 <small>있으면 눌러요</small></span></div>
+    <div class="ck-marks" id="ckMarks">
+      <button type="button" data-m="s" aria-pressed="false"><i>▣</i><b>범위를 좁혔나요?</b><small>언제 · 어디 · 어느 부분 · 어떤 경우 · 이것 · 무엇과 견주어</small></button>
+      <button type="button" data-m="e" aria-pressed="false"><i>★</i><b>근거도 물었나요?</b><small>“왜 그런지도”, “근거도”, “출처는?”</small></button>
+      <button type="button" data-m="c" aria-pressed="false"><i>◆</i><b>조건을 붙였나요?</b><small>“표로”, “세 가지만”, “쉽게” — 층은 그대로</small></button>
+    </div>
+    <div class="ck-out" id="ckOut" hidden></div>
+    <div class="ck-btns">
+      <button type="button" class="sec" id="ckRe">이 질문 고쳐 쓰기</button>
+      <button type="button" class="sec" id="ckShowBtn">짝에게 크게 보여 주기</button>
+      <button type="button" class="sec" id="ckNew">새 질문</button>
+    </div>
+    <p class="ck-note">내가 쓴 글은 이 기기에만 남아요. 어디로도 보내지 않아요. 종이 카드가 필요하면 위의 「인쇄용 카드」를 눌러요.</p>
+  </div>
+</div>
+<div class="ck-show" id="ckShow" hidden></div>
+
+<div class="sheet" id="sheet"></div>
+
+<script>
+var CARD = ''
++ '<div class="card">'
++   '<div class="chead">'
++     '<h1>내 질문은 몇 층?</h1>'
++     '<span class="lab"><b style="color:#2F80ED">P</b>.<b style="color:#F2784B">R</b>.<b style="color:#27AE60">O</b>.<b style="color:#8E5CF7">M</b>.<b style="color:#E89A1C">P</b>.<b style="color:#14A3A3">T</b>.</span>'   // 단계 색 — 학생 자료와 같게(2026.12.3 (180))
++     '<span class="sp"></span>'
++     '<span class="q">보내기 전에 스스로 정해 보세요</span>'
++   '</div>'
++   '<div class="rows">'
+
++     '<div class="r" data-v="0">'
++       '<div class="badge"><b>0</b><span>층</span></div>'
++       '<div class="body">'
++         '<div class="nm">범위가 안 정해진 질문</div>'
++         '<div class="ds">무엇을, 어디까지 묻는지가 안 정해졌어요.</div>'
++         '<div class="ex">보기 · “기후변화” / “기후변화에 대해 알려줘” / “왜 그럴까?”</div>'
++       '</div>'
++       '<div class="up"><div><span class="lab">무엇을 묻는지 정하려면</span>묻는 <b class="k0">대상</b>을 정하고<br><b class="k0">범위를 좁히는 말</b>(▣)을 붙여요.</div></div>'
++     '</div>'
+
++     '<div class="r" data-v="1">'
++       '<div class="badge"><b>1</b><span>층</span></div>'
++       '<div class="body">'
++         '<div class="nm">묻는 게 정해진 질문</div>'
++         '<div class="ds">무엇을 묻는지가 정해졌어요.</div>'
++         '<div class="ex">보기 · “우리나라 여름 평균기온이 몇 도야?”</div>'
++       '</div>'
++       '<div class="up"><div><span class="lab">까닭이 궁금하다면</span>범위는 두고 <b class="k1">“왜”</b>를 붙여요.<br>“우리나라 여름이 <b class="k1">왜</b> 더워지고 있어?”</div></div>'
++     '</div>'
+
++     '<div class="r" data-v="2">'
++       '<div class="badge"><b>2</b><span>층</span></div>'
++       '<div class="body">'
++         '<div class="nm">까닭을 묻는 질문</div>'
++         '<div class="ds">왜 그런지, 무엇과 관련 있는지 물어요.</div>'
++         '<div class="ex">보기 · “인구가 한곳에 몰리면 왜 문제가 생겨?”</div>'
++       '</div>'
++       '<div class="up"><div><span class="lab">무엇을 할지 골라야 한다면</span>범위는 두고<br><b class="k2">“어떤 게 가장 좋을까?”</b>로 물어요.</div></div>'
++     '</div>'
+
++     '<div class="r" data-v="3">'
++       '<div class="badge"><b>3</b><span>층</span></div>'
++       '<div class="body">'
++         '<div class="nm">골라야 하는 질문</div>'
++         '<div class="ds">무엇이 더 나은지 기준을 세워 정해야 해요.</div>'
++         '<div class="ex">보기 · “우리 학교에서 더위를 줄이려면 어떤 방법이 가장 좋을까?”</div>'
++       '</div>'
++       '<div class="up"><div><span class="lab">근거까지 알고 싶다면</span><b class="k2">“왜 그렇게 생각해?”</b>를 덧붙여 근거까지 받아요.</div></div>'
++     '</div>'
+
++   '</div>'
++   '<div class="scope"><i>▣</i><b>범위를 좁혔나요?</b><span>언제 · 어디 · 어느 부분 · 어떤 경우 · 이것 · 무엇과 견주어</span></div>'
++   '<div class="foot">'
++     '<div class="st"><i>★</i><div><b>근거도 물었나요?</b><br>“왜 그런지도”, “근거도”, “출처는?”</div></div>'
++     '<div class="st"><i>◆</i><div><b>조건을 붙였나요?</b> <small>층은 그대로</small><br>“표로”, “세 가지만”, “쉽게”</div></div>'
++     '<div class="sig">층은 점수가<br>아니에요</div>'
++   '</div>'
++ '</div>';
+
+document.getElementById('sheet').innerHTML = CARD + CARD;
+
+var gray = false;
+function toggleGray(){
+  gray = !gray;
+  document.getElementById('sheet').style.filter = gray ? 'grayscale(1)' : '';
+  document.getElementById('gbtn').textContent = gray ? '색상으로 보기' : '흑백 미리보기';
+}
+
+/* ── 화면에서 점검하기 (2026.12.14 (341)) — 학생이 스스로 고르는 칸일 뿐, 규칙으로 판정하지 않는다 ── */
+function setMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('mCheck').setAttribute('aria-pressed', m === 'check' ? 'true' : 'false');
+  document.getElementById('mCard').setAttribute('aria-pressed', m === 'card' ? 'true' : 'false');
+}
+if (location.hash === '#card') setMode('card');
+var CK_KEY = 'prompt-card-check-v1';
+var CK = { q:'', f:null, m:{s:false,e:false,c:false}, prev:null, chg:'' };
+try { var ckRaw = localStorage.getItem(CK_KEY); if (ckRaw) { var ckO = JSON.parse(ckRaw); for (var ckK in ckO) CK[ckK] = ckO[ckK]; } } catch(e){}
+function ckSave(){ try { localStorage.setItem(CK_KEY, JSON.stringify(CK)); } catch(e){} }
+var NM = ['범위가 안 정해진 질문','묻는 게 정해진 질문','까닭을 묻는 질문','골라야 하는 질문'];
+var LV = ['#5f6c7b','#1f6fd6','#1f8a4c','#6f3fd6'];
+var TIP = [   /* 카드의 오른쪽 칸과 같은 말 */
+  ['무엇을 묻는지 정하려면', '묻는 <b class="k0">대상</b>을 정하고 <b class="k0">범위를 좁히는 말</b>(▣)을 붙여요.'],
+  ['까닭이 궁금하다면', '범위는 두고 <b class="k1">“왜”</b>를 붙여요. “우리나라 여름이 <b class="k1">왜</b> 더워지고 있어?”'],
+  ['무엇을 할지 골라야 한다면', '범위는 두고 <b class="k2">“어떤 게 가장 좋을까?”</b>로 물어요.'],
+  ['근거까지 알고 싶다면', '<b class="k2">“왜 그렇게 생각해?”</b>를 덧붙여 근거까지 받아요.']
+];
+function ckEsc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function ckTags(o){
+  var t = o.f === null || o.f === undefined ? '<span>층을 아직 안 골랐어요</span>' : '<span class="lv" style="background:' + LV[o.f] + '">' + o.f + '층 · ' + NM[o.f] + '</span>';
+  return '<div class="ck-tags">' + t + '<span class="' + (o.m.s ? 'on' : '') + '">▣ 범위</span><span class="' + (o.m.e ? 'on' : '') + '">★ 근거</span><span class="' + (o.m.c ? 'on' : '') + '">◆ 조건</span></div>';
+}
+function ckOne(k, o){ return '<div class="ck-one"><span class="k">' + k + '</span><div class="q">' + (o.q.trim() ? '“' + ckEsc(o.q.trim()) + '”' : '<span style="color:#8391a2">(아직 안 썼어요)</span>') + '</div>' + ckTags(o) + '</div>'; }
+function ckPaint(){
+  document.getElementById('ckQ').value = CK.q;
+  var fb = document.querySelectorAll('#ckFloors button');
+  for (var i = 0; i < fb.length; i++) fb[i].setAttribute('aria-pressed', +fb[i].getAttribute('data-v') === CK.f ? 'true' : 'false');
+  var mb = document.querySelectorAll('#ckMarks button');
+  for (var j = 0; j < mb.length; j++) mb[j].setAttribute('aria-pressed', CK.m[mb[j].getAttribute('data-m')] ? 'true' : 'false');
+  ckOut();
+}
+function ckOut(){
+  var box = document.getElementById('ckOut');
+  if (CK.f === null && !CK.prev) { box.hidden = true; return; }
+  var h = '<h3>내 점검 카드</h3>';
+  if (CK.prev) h += '<div class="ck-two">' + ckOne('고치기 전', CK.prev) + ckOne('고친 뒤', CK) + '</div>';
+  else h += ckOne('내 질문', CK);
+  if (CK.f !== null) h += '<div class="ck-next"><span class="lab">' + TIP[CK.f][0] + '</span>' + TIP[CK.f][1] + '</div>';
+  if (CK.f === 0 && CK.m.s) h += '<div class="ck-ask">▣를 눌렀는데 0층을 골랐어요. 범위를 좁히는 말이 정말 들어 있는지 다시 살펴봐요. 「이 그래프」처럼 자료 전체를 가리키는 말은 범위를 좁히지 못해요.</div>';
+  if (CK.prev) h += '<div class="ck-ask"><label for="ckChg"><b>무엇을 바꿨나요?</b> 한 문장으로 써 봐요.</label><input class="ck-chg" id="ckChg" type="text" autocomplete="off"></div>';
+  box.innerHTML = h; box.hidden = false;
+  var c = document.getElementById('ckChg');
+  if (c) { c.value = CK.chg || ''; c.addEventListener('input', function(){ CK.chg = c.value; ckSave(); }); }
+}
+document.getElementById('ckQ').addEventListener('input', function(){ CK.q = this.value; ckSave(); ckOut(); });
+(function(){
+  var fb = document.querySelectorAll('#ckFloors button');
+  for (var i = 0; i < fb.length; i++) fb[i].addEventListener('click', function(){ CK.f = +this.getAttribute('data-v'); ckSave(); ckPaint(); });
+  var mb = document.querySelectorAll('#ckMarks button');
+  for (var j = 0; j < mb.length; j++) mb[j].addEventListener('click', function(){ var k = this.getAttribute('data-m'); CK.m[k] = !CK.m[k]; ckSave(); ckPaint(); });
+})();
+document.getElementById('ckRe').addEventListener('click', function(){
+  if (!CK.q.trim()) { document.getElementById('ckQ').focus(); return; }
+  CK.prev = { q:CK.q, f:CK.f, m:{s:CK.m.s, e:CK.m.e, c:CK.m.c} };   /* 고치기 전 질문은 남기고, 글은 그대로 두어 고쳐 쓰게 한다 */
+  CK.f = null; CK.m = {s:false, e:false, c:false}; CK.chg = '';
+  ckSave(); ckPaint(); var t = document.getElementById('ckQ'); t.focus();
+});
+document.getElementById('ckNew').addEventListener('click', function(){
+  CK = { q:'', f:null, m:{s:false,e:false,c:false}, prev:null, chg:'' }; ckSave(); ckPaint(); document.getElementById('ckQ').focus();
+});
+document.getElementById('ckShowBtn').addEventListener('click', function(){
+  if (!CK.q.trim()) { document.getElementById('ckQ').focus(); return; }
+  var s = document.getElementById('ckShow'), h = '';
+  if (CK.prev) h += '<div class="before"><div class="lab">고치기 전' + (CK.prev.f !== null ? ' · ' + CK.prev.f + '층' : '') + '</div><div class="big">“' + ckEsc(CK.prev.q.trim()) + '”</div></div>';
+  h += '<div><div class="lab">' + (CK.prev ? '고친 뒤' : '내 질문') + (CK.f !== null ? ' · ' + CK.f + '층 · ' + NM[CK.f] : '') + '</div><div class="big">“' + ckEsc(CK.q.trim()) + '”</div></div>';
+  if (CK.chg && CK.chg.trim()) h += '<div><div class="lab">바꾼 것</div><div class="big" style="font-size:clamp(19px,3.4vw,30px)">' + ckEsc(CK.chg.trim()) + '</div></div>';
+  h += '<button type="button" class="close" onclick="document.getElementById(\'ckShow\').hidden=true">닫기</button>';
+  s.innerHTML = h; s.hidden = false;
+});
+ckPaint();
+</script>
+</body></html>

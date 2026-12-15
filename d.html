@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<!-- 배포 꾸러미 2026-12-15 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P.R.O.M.P.T. 질문 진단기 v1</title>
+<style>
+  /* 2026.12.01 화면을 다시 짬(판정 엔진은 그대로) — 네 걸음 막대 · 고치기 전 질문을 남기고 나란히 견주기 · 내 질문이 걸어온 길.
+     층의 색은 물음이와 같은 네 색 — 빨강/초록처럼 좋고 나쁨으로 읽히는 색을 쓰지 않는다(층은 점수가 아니다). */
+  :root{
+    --bg:#f3f6fb; --card:#ffffff; --ink:#1f2a44; --sub:#55606e;
+    --line:#d5dde8; --accent:#1f4e79; --accent2:#2f6fa8; --soft:#eef3fa;
+    --l0:#5f6c7b; --l1:#1f6fd6; --l2:#1f8a4c; --l3:#6f3fd6;
+    --b0:#f1f3f5; --b1:#eaf2fd; --b2:#e9f6ee; --b3:#f1ecfd;
+    --s1:#2f80ed; --s2:#e4642f; --s3:#1f9d57; --s4:#7a48e6;
+    --warn:#b7472a; --good:#1e7a45;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:17px;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 64px}
+  header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 4px 10px}
+  header svg{width:40px;height:40px;flex:none}
+  h1{font-size:22px;margin:0;color:var(--ink);letter-spacing:-.2px}
+  .tag{font-size:12px;background:var(--accent);color:#fff;border-radius:20px;padding:2px 10px}
+  .pm b{font-weight:800}.tl{font-size:13px;color:var(--sub)}   /* 수업의 이름(연구 제목의 모형) — 학생 자료와 같은 단계 색(2026.12.3 (179)) */
+  @media (max-width:520px){.tl{display:none}}
+  .spacer{flex:1}
+  .tabs{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap}
+  .tabs button{flex:1;min-width:100px;padding:11px 8px;border:1px solid var(--line);
+    background:#fff;border-radius:11px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .steps div{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 6px;border-radius:12px;background:#fff;
+    border:2px solid var(--line);font-size:14.5px;font-weight:700;color:#8391a2}
+  .steps i{font-style:normal;flex:none;width:25px;height:25px;border-radius:50%;background:#cfd8e3;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .steps .on{color:var(--ink);border-color:var(--c)} .steps .on i{background:var(--c)}
+  .steps div:nth-child(1){--c:var(--s1)} .steps div:nth-child(2){--c:var(--s2)}
+  .steps div:nth-child(3){--c:var(--s3)} .steps div:nth-child(4){--c:var(--s4)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:18px;margin:0 0 12px;color:var(--ink)}
+  label,.lab{display:block;font-size:15px;font-weight:700;color:var(--ink);margin:14px 0 6px}
+  .lab small,label small{font-weight:400;color:var(--sub);font-size:13.5px}
+  input[type=text],input[type=number],textarea,select{
+    width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;
+    font-size:18px;font-family:inherit;background:#fff;color:var(--ink);line-height:1.5}
+  textarea{min-height:92px;resize:vertical}
+  textarea:focus,input:focus,button:focus-visible{outline:3px solid #9cc4f5;outline-offset:1px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:130px}
+  .btn{display:inline-block;padding:13px 18px;border-radius:12px;border:none;
+    background:var(--accent);color:#fff;font-size:16.5px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn:disabled{background:#b7c2cc;cursor:not-allowed}
+  .btn.sec{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.warn{background:#fff;color:var(--warn);border:1.5px solid var(--warn)}
+  .btn.wide{width:100%;margin-top:14px}
+  .floors{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  .floors button{padding:8px 4px 10px;border-radius:14px;border:2px solid var(--line);
+    background:#fff;font-size:16px;font-weight:800;cursor:pointer;color:var(--ink);font-family:inherit;line-height:1.35}
+  .floors button span{font-size:12.5px;font-weight:500;color:var(--sub);display:block}
+  .floors svg{width:58px;height:52px;display:block;margin:0 auto 2px}
+  .floors button.sel[data-v="0"]{background:var(--b0);border-color:var(--l0)}
+  .floors button.sel[data-v="1"]{background:var(--b1);border-color:var(--l1)}
+  .floors button.sel[data-v="2"]{background:var(--b2);border-color:var(--l2)}
+  .floors button.sel[data-v="3"]{background:var(--b3);border-color:var(--l3)}
+  #finalRow button{padding:12px 4px} #finalRow svg{display:none}
+  .verdict{border-radius:14px;padding:16px;border:2px solid;display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+  .verdict>svg{width:96px;height:86px}
+  .verdict[data-v="0"]{border-color:var(--l0);background:var(--b0)}
+  .verdict[data-v="1"]{border-color:var(--l1);background:var(--b1)}
+  .verdict[data-v="2"]{border-color:var(--l2);background:var(--b2)}
+  .verdict[data-v="3"]{border-color:var(--l3);background:var(--b3)}
+  .vtitle{font-size:20px;font-weight:800;margin-bottom:2px}
+  .vtitle[data-v="0"]{color:var(--l0)} .vtitle[data-v="1"]{color:var(--l1)}
+  .vtitle[data-v="2"]{color:var(--l2)} .vtitle[data-v="3"]{color:var(--l3)}
+  .why{font-size:15px;color:var(--ink);margin-top:8px}
+  .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .chip{font-size:13.5px;font-weight:700;padding:4px 11px;border-radius:20px;background:#fff;color:#8391a2;border:1px solid var(--line)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .next{margin-top:12px;padding:12px 14px;background:#fff;border:1.5px dashed var(--accent2);border-radius:12px;font-size:15.5px}
+  .next b{color:var(--accent2)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two>div{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff}
+  .two b.k{display:block;font-size:13.5px;color:var(--sub);margin-bottom:3px}
+  .two .now{border-color:var(--s4)}
+  mark{background:#fff0b8;color:inherit;border-radius:4px;padding:0 2px}
+  .ask{margin-top:12px;font-size:17px;font-weight:700}
+  .prev{background:#fff;border:1.5px solid var(--s4);border-radius:12px;padding:11px 14px;margin:10px 0 2px}
+  .prev b.k{font-size:13.5px;color:var(--s4)}
+  .prev .q{font-size:17px}
+  .meet{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .meet div{border-radius:12px;background:var(--soft);padding:10px 13px;font-size:15px}
+  .meet b{display:block;font-size:18px}
+  .path{list-style:none;margin:0;padding:0}
+  .path>li{border-left:5px solid var(--line);margin-left:10px;padding:0 0 18px 18px;position:relative}
+  .path>li::before{content:"";position:absolute;left:-12px;top:4px;width:19px;height:19px;border-radius:50%;background:#fff;border:5px solid var(--s1)}
+  .path .m{font-size:13.5px;color:var(--sub)}
+  .path .q{font-size:17px;padding:5px 0}
+  .path .q+.q::before{content:"↓ 고쳐 쓰기";display:block;font-size:13px;color:var(--s4);font-weight:700}
+  .path .lv{font-size:13.5px;color:var(--sub);margin-left:6px;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:var(--accent);color:#fff;font-weight:700;font-size:13px}
+  tbody tr:nth-child(even){background:#fafbfc}
+  .scroll{overflow-x:auto}
+  .stat{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .stat div{flex:1;min-width:110px;background:var(--soft);border-radius:11px;padding:11px;text-align:center}
+  .stat b{display:block;font-size:23px;color:var(--accent)}
+  .stat span{font-size:12.5px;color:var(--sub)}
+  .bar{height:22px;display:flex;border-radius:7px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
+  .bar i{display:block;font-style:normal;font-size:11px;color:#fff;text-align:center;line-height:22px}
+  .note{font-size:14px;color:var(--sub);margin-top:10px}
+  .hide{display:none!important}
+  .hint{font-size:14px;color:var(--sub);margin-top:4px}
+  .topicbox{background:var(--soft);border-radius:12px;padding:11px 15px;margin-bottom:6px}
+  .topicbox b{color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-size:16px;max-width:90%;z-index:9}
+  details>summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  .foot{text-align:center;font-size:12.5px;color:var(--sub);margin-top:22px}
+  .who summary{cursor:pointer;display:inline-block;list-style:none;text-decoration:underline;padding:6px 8px}.who summary::-webkit-details-marker{display:none}
+  /* 2026.12.14 (341) 학생이 처음 열었을 때 — 왜 하나요? · 이렇게 해요(닫힌 채로 시작 · 판정과 상관없음) */
+  .whybox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin-bottom:14px;font-size:15.5px}
+  .whybox summary{padding:2px 0}
+  .whybox p{margin:8px 0} .whybox ol{margin:6px 0;padding-left:22px} .whybox li{margin:3px 0}
+  .whybox .mini{font-size:14px;color:var(--sub)}
+  .hint a{color:var(--accent);font-weight:700}
+  /* 2026.12.15 (344) 선생님 「학생이 직접 하기는 아직 어려워 보인다 · 5 · 6학년 입장에서」 — 번호만 누르고 시작 · 선생님께 내기 */
+  .numpick{background:var(--soft);border:1.5px dashed var(--accent2);border-radius:14px;padding:10px 12px 12px;margin:8px 0 6px}
+  .numpick .lab{margin-top:0}
+  .nums{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+  .nums button{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:800;color:var(--ink);cursor:pointer;font-family:inherit;padding:0}
+  .numpick .more{margin-top:8px;background:none;border:none;color:var(--accent2);font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:underline;font-family:inherit;padding:4px 0}
+  .handin{border:2px solid var(--accent2)}
+  .handin p{margin:4px 0 0}
+  #handText{margin-top:12px;min-height:120px;font-size:15px}
+  @media (max-width:560px){ .nums{grid-template-columns:repeat(6,1fr)} }
+  /* 한 번에 하나씩 — 번호를 누르기 전에는 번호 칸만, 누른 뒤에는 ①②③ 차례로 */
+  .sn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13.5px;font-weight:800;margin-right:7px;vertical-align:1px}
+  .btn.done{background:var(--good);margin-top:10px}
+  .handin.flash{animation:flash 1.6s ease-out 1}
+  @keyframes flash{0%{box-shadow:0 0 0 6px #ffd76a}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
+  .handin .row .btn{min-height:56px;font-size:17px}
+  /* 2026.12.15 (345) 반 링크로 열면 선생님 시트로 저절로 — 보냈는지 학생이 한눈에 */
+  .sync{display:inline-block;margin:6px 0 2px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--soft);color:var(--accent)}
+  .sync.ok{background:#e6f4ec;color:var(--good)} .sync.wait{background:#fdf2ef;color:var(--warn)}
+  .syncbig{font-size:18px;font-weight:800;margin:6px 0 10px;color:var(--accent)}
+  .syncbig.ok{color:var(--good)} .syncbig.wait{color:var(--warn)}
+  @media (max-width:560px){
+    .steps div{flex-direction:column;gap:3px;font-size:12.5px;padding:7px 2px}
+    .floors{grid-template-columns:repeat(2,1fr)} #finalRow{grid-template-columns:repeat(4,1fr)}
+    .two,.meet{grid-template-columns:1fr} .verdict{grid-template-columns:1fr} .verdict>svg{width:72px;height:64px}
+    h1{font-size:19px}
+  }
+  @media print{.tabs,.btn,.steps,.whybox{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg viewBox="40 80 230 210" aria-hidden="true"><path d="M102 98H198A44 44 0 0 1 242 142V198A44 44 0 0 1 198 242H143L98 277 111 242H102A44 44 0 0 1 58 198V142A44 44 0 0 1 102 98Z" fill="#fff" stroke="#1f2a44" stroke-width="13" stroke-linejoin="round"/><circle cx="143" cy="162" r="38" fill="#fff4cc" stroke="#1f2a44" stroke-width="12"/><path d="M172 191 202 219" stroke="#1f2a44" stroke-width="17" stroke-linecap="round"/><text x="143" y="181" font-size="54" font-weight="900" fill="#2f80ed" text-anchor="middle" font-family="Arial,sans-serif">?</text></svg>
+  <h1><span class="pm"><b style="color:#2F80ED">P</b>.<b style="color:#F2784B">R</b>.<b style="color:#27AE60">O</b>.<b style="color:#8E5CF7">M</b>.<b style="color:#E89A1C">P</b>.<b style="color:#14A3A3">T</b>.</span> 질문 진단기</h1>
+  <span class="tl">묻기 전에 점검하는 질문 수업</span>
+  <span class="tag">v1</span>
+  <div class="spacer"></div>
+  <span class="hint" id="whoami"></span>
+</header>
+
+<div class="tabs">
+  <button id="tabStudent" class="on" onclick="go('student')">질문하기</button>
+  <button id="tabLog" onclick="go('log')">내 질문이 걸어온 길</button>
+  <button id="tabTeacher" onclick="go('teacher')">교사 설정</button>
+</div>
+
+<!-- ══════════ 학생 화면 ══════════ -->
+<section id="viewStudent">
+  <div class="steps" id="steps" aria-hidden="true"><div><i>1</i>먼저 정하기</div><div><i>2</i>보내기</div><div><i>3</i>견주기</div><div><i>4</i>고쳐 쓰기</div></div>
+  <details class="whybox" id="whyBox"><summary>왜 하나요? · 이렇게 해요</summary>
+    <p><b>AI는 내가 물은 만큼만 답해요.</b> 무엇을, 어디까지 묻는지 정하지 않으면 무엇을 말할지 AI가 골라요. 그래서 보내기 전에 내 질문을 먼저 살펴봐요.</p>
+    <p><b>시작</b> — 처음 열면 <b>내 번호</b>만 눌러요.</p>
+    <ol>
+      <li><b>먼저 정하기</b> — 궁금한 것을 질문으로 쓰고, 몇 층일지 내가 먼저 골라요.</li>
+      <li><b>보내기</b> — 「확인해 보기」를 눌러요. 진단기가 규칙으로 읽은 층을 보여 줘요.</li>
+      <li><b>견주기</b> — 내가 고른 층과 다르면 왜 다를까 생각해요. 마지막 층은 내가 정해요.</li>
+      <li><b>고쳐 쓰기</b> — 범위를 좁히는 말(언제 · 어디 · 어느 부분 · 어떤 경우 · 이것 · 무엇과 견주어)을 붙여 다시 써요.</li>
+    </ol>
+    <p><b>끝</b> — <b>「다 했어요 · 선생님께 내기」</b>를 눌러요.</p>
+    <p class="mini" id="whyMini">층은 점수가 아니에요. 내가 쓴 글은 이 기기에만 남아요. 「선생님께 내기」를 내가 눌러야 파일이나 글이 생겨요.</p>
+  </details>
+  <div class="card">
+    <div class="topicbox">
+      오늘의 주제 &nbsp;<b id="topicShow">주제가 아직 설정되지 않았어요</b>
+    </div>
+    <div class="hint" id="setHint"></div>
+    <div id="syncChip" class="sync hide" role="status"></div>
+    <div id="numPick" class="numpick hide">
+      <div class="lab">먼저 — 내 번호를 눌러요 <small>(이름은 쓰지 않아요)</small></div>
+      <div class="nums" id="numGrid"></div>
+      <button type="button" class="more" id="numMore" onclick="paintNums(40)">31번부터 보기</button>
+    </div>
+    <div id="askForm">
+    <div id="prevBox" class="prev hide"></div>
+
+    <label for="q"><span class="sn">1</span><span id="qLab">궁금한 것을 질문으로 써요</span></label>
+    <textarea id="q" placeholder="예) 우리나라 여름이 왜 더워지고 있어?"></textarea>
+
+    <div class="lab"><span class="sn">2</span>내 질문은 몇 층일까요? <small>내가 먼저 골라요</small></div>
+    <div class="floors" id="guessRow">
+      <button data-v="0" onclick="pickGuess(0)">0층<span>범위가 안 정해짐</span></button>
+      <button data-v="1" onclick="pickGuess(1)">1층<span>묻는 게 정해짐</span></button>
+      <button data-v="2" onclick="pickGuess(2)">2층<span>까닭을 물음</span></button>
+      <button data-v="3" onclick="pickGuess(3)">3층<span>골라야 함</span></button>
+    </div>
+    <div class="hint">층을 먼저 골라야 「확인해 보기」가 눌려요.</div>
+
+    <label for="exp"><span class="sn">3</span>어떤 답이 올까요? <small>(안 써도 돼요 · 한 줄로)</small></label>
+    <input type="text" id="exp" autocomplete="off">
+
+    <button class="btn wide" id="checkBtn" disabled onclick="diagnose()">확인해 보기</button>
+    </div>
+  </div>
+
+  <div id="result" class="hide"></div>
+</section>
+
+<!-- ══════════ 기록 화면 ══════════ -->
+<section id="viewLog" class="hide">
+  <div class="card handin" id="handin">
+    <h2>선생님께 내기</h2>
+    <div id="handAuto" class="hide">
+      <p class="note" style="margin-top:0;color:var(--ink)">이 반은 기록하면 <b>저절로</b> 선생님께 가요. 아래 글이 「갔어요 ✓」인지만 봐요.</p>
+      <div class="syncbig" id="handAutoMsg" role="status"></div>
+      <button class="btn sec" id="syncBtn" onclick="syncNow()">지금 다시 보내기</button>
+      <p class="note">이름은 가지 않아요. 번호와 내 질문만 가요. <a href="#" id="manualLink" onclick="showManual();return false">파일이나 글로도 내기</a></p>
+    </div>
+    <div id="handManual">
+    <p class="note" style="margin-top:0;color:var(--ink)" id="handHow">선생님이 말한 방법 <b>하나만</b> 눌러요.</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="handFileBtn" onclick="handinFile()">📄 파일로 내기</button>
+      <button class="btn sec" id="handCopyBtn" onclick="handinCopy()">📋 글로 내기</button>
+    </div>
+    <p class="note">이름은 들어가지 않아요. 번호와 내 질문만 들어가요.</p>
+    <textarea id="handText" class="hide" readonly aria-label="선생님께 낼 글"></textarea>
+    <div class="note" id="handMsg" role="status"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>내 질문이 걸어온 길</h2>
+    <div id="logPath"></div>
+  </div>
+  <div class="card">
+    <details id="tblBox"><summary>표로 보기 · 내려받기</summary>
+      <div class="scroll" id="logTable"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn sec" onclick="exportCsv()">CSV로 내려받기</button>
+        <button class="btn sec" onclick="exportJson()">백업(JSON)</button>
+        <button class="btn warn" id="clearBtn" onclick="clearAll()">기록 지우기</button>
+      </div>
+      <div class="note">CSV는 엑셀에서 바로 열립니다. 태블릿마다 기록이 따로 저장되니, 수업이 끝나면 기기별로 내려받아 모으세요.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ══════════ 교사 화면 ══════════ -->
+<section id="viewTeacher" class="hide">
+  <div class="card">
+    <h2>수업 설정</h2>
+    <label for="tTopic">오늘의 주제</label>
+    <input type="text" id="tTopic" placeholder="예) 우리나라의 기후 변화와 인구 분포">
+    <div class="row">
+      <div>
+        <label for="tLesson">차시</label>
+        <input type="number" id="tLesson" min="1" max="30" value="1">
+      </div>
+      <div>
+        <label for="tNo">출석번호</label>
+        <input type="number" id="tNo" min="1" max="40" placeholder="학생 번호">
+      </div>
+      <div>
+        <label for="tClass">학급</label>
+        <input type="text" id="tClass" placeholder="예) 6-3">
+      </div>
+    </div>
+    <label for="tHand">학생이 낼 방법 <small>(학생 화면의 「선생님께 내기」에 이 단추만 보입니다)</small></label>
+    <select id="tHand">
+      <option value="">둘 다 보이기 — 파일로 내기 · 글로 내기</option>
+      <option value="file">파일로만 — 과제 제출 · 공유 폴더에 올릴 때</option>
+      <option value="text">글로만 — 학급 게시판 · 과제 댓글에 붙일 때</option>
+    </select>
+    <button class="btn wide" onclick="saveSetup()">설정 저장</button>
+    <div class="note">학생 이름은 저장하지 않습니다. 출석번호만 기록됩니다. 출석번호를 비워 두면 학생이 처음 화면에서 자기 번호를 누르고 시작합니다.</div>
+  </div>
+
+  <div class="card" id="sinkCard">
+    <h2>선생님 시트 연결</h2>
+    <div class="note" id="sinkState" style="margin-top:0"></div>
+    <button class="btn warn hide" id="sinkOffBtn" onclick="sinkOff()">이 기기에서 연결 끊기</button>
+  </div>
+
+  <div class="card">
+    <h2>이 기기의 기록 요약 <small style="font-size:13px;font-weight:400;color:var(--sub)">(교사용 — 학생에게 점수로 보이지 않게 여기에 둡니다)</small></h2>
+    <div class="stat" id="statRow"></div>
+    <div class="bar" id="distBar"></div>
+    <div class="note" id="distNote"></div>
+  </div>
+
+  <div class="card">
+    <h2>백업 불러오기</h2>
+    <label for="imp">백업(JSON) 내용을 붙여 넣고 불러오기</label>
+    <textarea id="imp" placeholder='[{"...":"..."}]'></textarea>
+    <button class="btn sec wide" onclick="importJson()">불러오기</button>
+  </div>
+
+  <div class="card">
+    <h2>진단 기준 요약</h2>
+    <div class="scroll"><table>
+      <thead><tr><th style="width:60px">층</th><th>이런 질문</th><th style="width:38%">신호</th></tr></thead>
+      <tbody>
+        <tr><td><b style="color:var(--l0)">0층</b></td><td>무엇을, 어디까지 묻는지 안 정해짐</td><td>단어만 · 가리키는 말만(“그거”) · <b>범위 한정어 없는</b> “~에 대해 알려줘” · “왜 ~?” · “~해야 할까?”</td></tr>
+        <tr><td><b style="color:var(--l1)">1층</b></td><td><b>무엇을 묻는지 정해진 질문</b><br><span class="mini">✕「답이 하나로 정해지는 질문」은 폐기된 정의입니다</span></td><td>(가) 정의 · 절차/방법 · 수치/시점/장소/주체 · 진위 확인 → <b>대상만 특정되면 1층</b><br>그 밖의 요구는 <b>범위 한정어</b>가 있어야 1층</td></tr>
+        <tr><td><b style="color:var(--l2)">2층</b></td><td>범위가 있고, 까닭·관계를 물음</td><td>왜·까닭·이유·때문·차이·비교·영향·관련 · “만약 ~면 어떻게 될까”</td></tr>
+        <tr><td><b style="color:var(--l3)">3층</b></td><td>범위가 있고, 기준을 세워 골라야 함</td><td>가장 좋은·어느 쪽·해야 할까·먼저 할 것·믿을 만한지·대안·의견 · “무엇이 더 안전할까”처럼 기준 말(안전·효과·알맞음…)로 고르게 하는 꼴</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note" style="margin-bottom:10px"><b>v1 (2026.11.10)</b> — 판정 순서를 루브릭 v1.4와 같게 맞췄습니다. ① 묻는 말이 있나 ② 대상이 정해졌나 ③ (가) 뜻·방법·몇/언제/어디/누구·맞는지는 대상만 정해지면 1층, (나) 그 밖의 질문은 <b>범위 한정어 여섯 가지</b>(시간·시기 / 공간·소속 / 하위 범주 / 조건·상황 / 지시 대상 / 비교 상대) 가운데 하나가 있어야 1층부터. 그다음에 까닭·관계면 2층, 기준을 세워 골라야 하면 3층입니다(R0). v0은 ③을 건너뛰어 범위 없는 “왜 ~?”를 2층으로 보였습니다 — 9~10차시 「따져보기」의 확인(범위 없는 질문은 「왜」가 붙어도 0층)과 어긋났던 자리입니다.<br>
+      한정어는 낱말 꼴로 찾으므로 「우리」가 없는 장소나 붙여 쓴 하위 범주는 놓칠 수 있습니다(「학교 앞 · 학교앞 · 공원 옆 · 역 근처」처럼 흔한 장소는 11.18부터 알아봅니다). 그럴 때는 “?”(확신 낮음)로 보이니 학생이 최종 판정을 바꾸면 됩니다.<br>      <b>11.18</b> — 「횡단보도와 육교 가운데 무엇을 놓는 것이 <b>더 안전할까</b>?」처럼 「좋다 · 낫다」가 아닌 기준 말로 고르게 하는 질문을 1층으로 보이던 것을 3층으로 고쳤습니다(루브릭 R5). 「더 빨라?」처럼 잴 수 있는 견주기는 그대로입니다.<br>      <b>11.29</b> — 「이 그래프 · 이 자료 · 이 표」처럼 <b>자료 전체를 가리키는 말</b>을 범위를 좁히는 말로 세던 것을 고쳤습니다(루브릭 R15 — 「이 그래프에서 무엇을 알 수 있어?」는 0층). 1~2차시에 사전 검사 질문의 사본을 넣어 볼 때 「이 그래프에서」를 붙이면 좋아진다고 배우지 않게, 그런 질문에는 그래프 안의 어느 날 · 어느 부분인지 붙여 보라고 되묻습니다. 루브릭 · 훈련 세트 · 수업 자료의 보기 189문장과 대조해 모두 같은 층입니다.<br>      <b>12.01</b> — 화면을 다시 짰습니다(판정 엔진은 그대로). 네 걸음 막대, 고치기 전 질문을 남기고 나란히 견주기, 「내 질문이 걸어온 길」. 층을 올리라고 하거나 높은 층을 칭찬하던 말과 빨강 · 초록으로 층의 좋고 나쁨이 읽히던 색을 뺐고, 비율 요약은 학생 화면에서 교사 설정으로 옮겼습니다.<br>      <b>12.14</b> — 학생 화면 위에 「왜 하나요? · 이렇게 해요」를 접힌 채로 두고, 「교사 설정」 안내를 누르면 바로 넘어가게 했습니다(판정 엔진은 그대로).<br>      <b>12.15</b> — 번호가 없으면 학생 화면에서 <b>번호만 눌러 시작</b>(교사 설정에 가지 않아도 됨) · 주제가 없으면 주제 상자를 감춤 · 결과의 규칙 번호는 학생에게 보이지 않게(기록 · CSV에는 그대로) · 「내 질문이 걸어온 길」에 <b>선생님께 내기</b>(파일로 저장 · 글로 복사 — 꾸러미 첫 화면의 「모아 보기」가 반 전체를 한 표로 묶음).<br>      <b>12.15 (2)</b> — 꾸러미 첫 화면 「모아 보기 › 우리 반 연결」에서 만든 <b>반 링크</b>로 열면 기록할 때마다 그 반 선생님의 구글 시트로 저절로 보냅니다(번호 · 질문 · 층만, 이름 없음 · 인터넷이 끊기면 이 기기에 두었다가 저절로 다시). 반 링크 없이 열면 지금처럼 아무 데도 보내지 않습니다. 판정 엔진은 그대로입니다.</div>
+    <div class="note" style="border:1.4px solid var(--warn);background:#fdf2ef;border-radius:8px;padding:9px 11px;margin-bottom:8px">
+      <b style="color:var(--warn)">이 기록은 「수업 과정 자료」입니다 — 연구 결과에 싣는 채점이 아닙니다.</b><br>
+      프로그램 진단은 낱말 꼴로 어림잡아 <b>학생에게 되묻기 위한 것</b>이고, 최종판정은 <b>학생이 스스로 고른 값</b>입니다.
+      연구에 싣는 (S, C, ★E, ◆C) 코딩은 <b>채점·분석 도구</b>에서 선생님이 따로 하십시오.
+      내려받은 CSV를 그대로 결과표로 쓰지 마십시오.</div>
+    <div class="note">★ 근거 요구 = “왜 그런지도”, “근거도”, “출처는”<br>
+      ◆ 조건 명시 <b>5종</b> = “표로”(형식) · “세 가지”(분량·개수) · “쉽게”(수신자 난이도) · “농부 입장에서”(관점) · “발표하려고”(목적)<br>
+      <span style="color:var(--warn)">※ “우리나라만” · “올해” · “우리 학교”처럼 <b>대상·범위를 좁히는 말은 ◆C가 아니라 S</b>입니다(R13).
+      한 어구로 두 칸을 켜면 같은 판단을 두 번 세게 됩니다.</span></div>
+    <div class="note">진단은 <b>제안</b>입니다. 프로그램이 틀릴 수 있고, 최종 판단은 학생과 선생님이 합니다.</div>
+  </div>
+</section>
+
+<div class="foot">P.R.O.M.P.T. 질문 진단기 v1 · 2026.12.15 · 인터넷 없이 실행<details class="who"><summary>이 도구를 만든 사람</summary>약수초등학교 서성민 교사</details></div>
+</div>
+
+<script>
+/* ═══════════════ 저장소 ═══════════════ */
+var MEM = { logs: [], setup: {} };
+var KEY = 'prompt_dx_v0';   /* v1에서도 저장 이름은 그대로 둔다 — 이미 쌓인 기록이 이어지게 */
+
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; }
+  }catch(e){ /* file:// 등에서 막히면 메모리만 사용 */ }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(MEM)); }catch(e){}
+}
+
+/* ═══════════════ 진단 엔진 v1 (2026.11.10) ═══════════════
+   질문 수준 루브릭 v1.4의 판정 순서를 그대로 따른다.
+   ① 요구가 있나  ② 대상이 특정되나(R1)  ③ 요구의 종류가 (가)인가 (나)인가(R2)
+   (가) 정의 · 절차/방법 · 수치/시점/장소/주체 · 진위 확인 → 대상만 특정되면 S1
+   (나) 그 밖의 모든 요구(설명·정리, 목록, 원인, 비교·관계, 판단, 믿을 만한지) → 범위 한정어가 하나 이상 있어야 S1
+   층 = S0이면 0층, S1이면 C값(1·2·3) — R0.
+   v0은 ③을 건너뛰어, 범위가 없는 「왜 ~?」를 2층, 범위가 없는 「~해야 할까?」를 3층으로 보였다.
+   R13: ◆C는 「답을 어떻게 내놓을지의 조건」 5종만 — 범위 한정어는 S만 올린다. 두 목록은 겹치지 않는다.
+   이 엔진의 판정은 학생에게 되묻기 위한 보조이며, 연구에 싣는 채점이 아니다.
+   원칙: 판정하지 않고 되묻는다. 확신도가 낮으면 그렇게 말한다.
+   2026.11.18 — 「무엇을 놓는 것이 더 안전할까?」처럼 「좋다 · 낫다」가 아닌 기준 말(안전 · 효과 · 알맞음 · 적절 · 바람직 · 유익 · 편리 · 중요 · 필요 · 도움)로
+   고르게 하는 판단을 1층으로 보던 것을 3층으로(루브릭 R5 — 기준을 세워야 답할 수 있음). 「더 빨라?」처럼 잴 수 있는 견주기는 그대로.
+   2026.11.29 — 「이 그래프 · 이 자료 · 이 표」 · 「그래프에서 · 자료에서」를 범위를 좁히는 말로 세던 것을 뺌(루브릭 R15 — 자료 전체를
+   가리킬 뿐 한정어가 아님). 1~2차시에 학생이 사전 검사 질문(그래프를 보고 쓴 것)의 사본을 넣으므로, 세면 「이 그래프에서」를 붙이면
+   좋아진다고 가르치게 되고 검사는 그것을 S0으로 채점한다. 그런 질문에는 자료 안의 어느 날 · 어느 부분인지 붙여 보라고 되묻는다.
+*/
+var FUNC_WORDS = ['왜','어떻게','무엇','무엇을','뭐','뭐야','뭔데','그럴까','그래','그런데',
+  '알려줘','알려','설명해줘','설명','말해줘','말해','정리해줘','정리','요약해줘','요약',
+  '자세히','좀','더','진짜','응','그거','이거','저거','그','이','저','해줘','줘','해봐','알려주세요'];
+
+/* ── C3 · 판단 — 낱말이 아니라 '꼴'로 본다. "가장 큰 도시는?"(사실)과 "가장 좋은 방법은?"(판단)을 가르기 위함 ── */
+var RE3 = [
+  { re:/(가장|제일)\s*[가-힣]*\s*(좋|나은|낫|효과|바람직|적절|알맞|중요|필요|현실적|급한|급하게)/, n:'가장 ~좋은/중요한' },
+  { re:/(어느\s*쪽|어떤\s*것이\s*더|무엇이\s*더|어떤\s*게\s*더|더\s*맞는|더\s*나은)/, n:'어느 쪽이 더' },
+  { re:/[가-힣]+야\s*할(까|지|\s|$)/, n:'~해야 할까' },
+  { re:/([가-힣]는\s*(게|것이|편이)\s*(더\s*)?(좋|나을|나아|낫|안전|효과|알맞|적절|바람직|유익|편리|중요|필요|도움|쓸모)|어떻게\s*하는\s*것)/, n:'~하는 게 좋을까' },
+  { re:/(무엇|어느|어떤|뭐)[^?？]*더\s*(좋|나을|나아|낫|안전|효과|알맞|적절|바람직|유익|편리|중요|필요|도움|쓸모)/, n:'무엇이 더 ~할까' },
+  { re:/면\s*(더\s*)?좋을까/, n:'~하면 좋을까' },
+  { re:/(먼저|우선)\s*[가-힣]*\s*(할|해야|하면)/, n:'무엇을 먼저 할까' },
+  { re:/(대안|해결\s*방안|어떻게\s*생각|네\s*생각|의견은|뭐라고\s*생각|해도\s*(돼|될까|되나))/, n:'대안·의견 요구' },
+  { re:/(믿을\s*만|믿어도\s*(돼|될|되)|믿을\s*수\s*있)/, n:'믿을 만한지 따지기' }
+];
+/* ── C2 · 까닭 · 관계 · 비교 ── */
+var SIG2 = ['왜','까닭','이유','때문','원인','차이','비교','영향','관련','관계','어떻게 해서','어떻게 하면 그',
+  '무슨 상관','달라진','달라질','달라?','다를까','다른 까닭','다른 이유','다른 점','어떻게 다르','어떻게 될까','만약',
+  '견주'];   /* 2026.12.11 (325) — 낱말 카드 6 「버스와 자전거를 견주어」(비교 — 수업에서 가르치는 말) */
+/* ── (가) 닫힌 목록 — 이 넷에 들지 않으면 전부 (나) ── */
+var GA = [
+  { re:/(무슨\s*뜻|뜻(이|은|을)|의미(가|는|를|야)|[가-힣](이)?란\s*(무엇|뭐|\?|$)|뭐야|뭐예요|뭐지|뭐니|뭐냐|뭐임|머야|모야|뭔가요|뭘까|무엇이야|무엇인가|무엇일까|무엇입니까|무엇이니)/, n:'뜻' },
+  { re:/(어떻게\s+([가-힣]+\s+)?(해|하는|하나|하니|하면\s*(돼|되)|만들|버려|버리|쓰|써|그려|그리|읽|접|심|구별|찾|가|타|키우|키워|기르|씻|고쳐|고치|모아|모으|아껴|아끼|줄여|줄이|막|지켜|지키|사용|이용|준비|배우|배워|연습)|어떻게\s+([가-힣]+\s+)?[가-힣]*(해|하지|하나요|하니|하면\s*(돼|되나|될까)|버려|만들어|써|가|읽어|접어|심어|키워|찾아|구별해|줄여|아껴|지켜)\s*(요)?\s*[?？.]?\s*$|(하는|는|ㄴ|한)\s*(방법|법)|방법(은|이|을|좀|\s|\?|$))/, n:'방법' },   /* 11.11 — 「어떻게 분리수거해?」처럼 붙여 쓴 동사 */
+  { re:/(몇|얼마|언제|어디|누가|누구|어느\s*(나라|도시|곳|지역|때|달|해))/, n:'몇 · 언제 · 어디 · 누구' },
+  { re:/(맞아|맞니|맞나|맞지|맞습니까|진짜야|진짜예요|사실이야|사실인가|사실이에요|인가요|인가\?)/, n:'맞는지' }
+];
+var LIST_RE = /((무엇|뭐|어떤\s*것)(이|가|들이)\s*있|뭐뭐|종류)/;                     /* 목록·열거 — (나) */
+var EXPLAIN_RE = /(에\s*대해|에\s*관해|알려|설명|정리|요약|말해|써\s*줘|적어|소개)/;    /* 설명·정리 — (나) */
+var ASK_END = /([?？]|까|니|나요|요|야|어|아|해|지|냐)\s*$/;                           /* 묻는 꼴로 끝나는가 */
+
+/* X2 — 과제 대행 요청(루브릭 특수 입력): 층을 매기지 않는다. 범위를 좁혀 보라고 되묻지 않는다 — 되물으면 「우리 반 독후감 대신 써 줘」처럼 부탁을 다듬게 된다 (2026.11.11) */
+var X2_RE = /(대신\s*(써|해|풀|만들|작성|그려)|(독후감|감상문|일기|숙제|과제|보고서|글짓기)\s*(을|를)?\s*(좀\s*)?(써|작성해|해)\s*줘|(익힘책|숙제|과제|문제집|시험|단원)[^?？]*답\s*(좀\s*)?(알려|가르쳐|줘))/;
+
+var SIG_E = ['근거','출처','이유도','까닭도','왜 그런지도','어디서 나온','자료는','자료도','증거'];
+
+/* ◆C — R13. 「답을 어떻게 내놓을지의 조건」 5종만. 형식 / 분량·개수 / 수신자 난이도 / 관점·입장 / 목적·용도.
+   ⚠ 「우리나라」·「울산」·「올해」처럼 대상·범위를 좁히는 말은 여기 넣지 않는다(2026.09.16에 SIG_SCOPE로 옮김). */
+var SIG_C = [
+  '표로','그래프로','목록으로','한 문장','문장으로','줄로','그림으로','한 문단','한 줄',                 /* 형식 */
+  '가지만','가지로','세 가지','두 가지','네 가지','다섯 가지','개만','개로','개씩','짧게','길게','자세히','자세하게', /* 분량·개수 */
+  '어린이도','쉽게','쉬운 말','간단히','눈높이',                                                    /* 수신자 난이도 */
+  '입장에서','관점에서','처지에서','편에서','전문가처럼','하는 쪽에서','찬성 쪽','반대 쪽',               /* 관점·입장 — 12.11 (325) 낱말 카드 11 「찬성하는 쪽에서」 */
+  '발표할','발표에','발표하려','신문 기사로','포스터','설득하려','알리려','부모님께','자료로 쓰','발표 자료'];   /* 목적·용도 — 12.11 (325) 낱말 카드 12 「발표 자료로 쓰게」 */
+/* 12.11 (325) — 낱말 카드 10 「3학년 동생이 알아듣게」(받는 사람의 수준 ◆): 사이에 낱말이 끼고 「알아듣게」로 끝나는 꼴도 */
+var SIG_C_RE = /(초등학생|\d\s*학년)\s*(이|도|에게|한테|이\s*알|도\s*알)?\s*(이해|알\s*수|알기|수준|눈높이|에게|한테)|(초등학생|\d\s*학년|동생|어린이|유치원생)(\s+[가-힣]{1,4})?\s*(이|가|도)?\s*(알아듣|알아\s*들|이해하게|이해하기\s*쉽게|이해할\s*수\s*있게|알기\s*쉽게)/;
+
+/* ── 범위 한정어 6종 (R2) — 이 말들은 S만 올린다. ◆C가 아니다 ──
+   「요즘」 「보통」 「사람들」 「여러」 「최근」처럼 범위를 실제로 좁히지 못하는 말은 넣지 않는다(루브릭 「약한 한정어」). */
+var SCOPE_RE = [
+  { re:/우리\s*(나라|지역|고장|학교|반|동네|마을|집|가족|시|구|군|도|학년|모둠|아파트|교실)/, k:'어디(공간·소속)' },
+  { re:/(울산|서울|부산|대구|인천|광주|대전|세종|제주|경기도|강원도|충청|전라|경상|태화강|울주|한국)/, k:'어디(공간·소속)' },
+  { re:/(^|\s)\d\s*학년(?!\s*(에게|한테|도\s|이\s*(이해|알)|수준|눈높이)|(\s+[가-힣]{1,4})?\s*(이|가|도)?\s*(알아듣|알아\s*들|이해하게|이해하기\s*쉽게|이해할\s*수\s*있게|알기\s*쉽게))/, k:'누구(공간·소속)' },   /* 12.11 (325) 「3학년 동생이 알아듣게」는 ◆ — 범위가 아님 */
+  { re:/(^|\s)다른\s*(나라|지역|도시|동네|마을|학교|반|학년)/, k:'어디(공간·소속)' },   /* 12.3 (195) — 「다른 나라 학교는 …」 — 견줄 곳을 학생이 정함 */
+  { re:/\d{2,4}\s*년|\d+\s*(월|세기|학기)|최근\s*\d+\s*년/, k:'언제(시간·시기)' },
+  { re:/((월|화|수|목|금|토|일)요일|주말|평일|(^|\s)(아침|저녁|밤|새벽)(에|마다))/, k:'언제(시간·시기)' },   /* 11.11 — 「금요일에 왜 많이 남았어?」 */
+  { re:/(올해|작년|지난해|재작년|내년|올여름|지난여름|올겨울|지난겨울|어제|오늘|이번\s*주|지난주|이번\s*달|지난달)/, k:'언제(시간·시기)' },
+  { re:/(^|\s)(여름방학|겨울방학|봄방학|봄|여름|가을|겨울|장마철?|방학|명절)(에|엔|에는|철|마다|동안|\s*때|\s+[가-힣])/, k:'언제(시간·시기)' },   /* 12.3 (195) — 「여름방학에」처럼 붙여 쓴 방학 */
+  { re:/(시대|시절)\s+(?!(알려|설명|정리|요약|말해|써|적어|소개|이야|에\s))[가-힣]{2,}/, k:'어느 부분(하위 범주)' },
+  { re:/(조선|고려|삼국|통일\s*신라|일제\s*강점기?)\s*(시대\s*)?(전기|중기|후기|초기|말기)/, k:'언제(시간·시기)' },
+  { re:/(^|\s)(?!어디)(?!(그래프|자료)에서)[가-힣]{2,}에서(는|도|만)?\s/, k:'어디(공간·소속)' },   /* 11.29 — 「그래프에서」는 자료 전체(R15) */
+  { re:/(학교|집|교실|공원|역|시장|아파트|정류장|횡단보도|병원|시청|구청|동네)\s*(앞|뒤|옆|근처|주변)(에|에서|의|길|은|는|\s|$)/, k:'어디(공간·소속)' },   /* 11.18 — 「학교앞 횡단보도에」처럼 붙여 쓴 장소 */
+  { re:/(중에서|가운데|에서만|\S\s중\s|[가-힣]\s*대상(\s|으로|의))(?!\s*(가장|제일|어느|어떤|무엇|뭐|뭘|누가|누구|어디|몇)(\s|$|[가-힣?]))/, k:'어느 부분(하위 범주)' },   /* 12.3 (194) — 「남는 음식 중 가장 많이 남는 건?」처럼 고르기만 하는 「중」은 범위를 좁히지 않음(빼도 묻는 것이 같음 — 판정 카드의 시험) */
+  { re:/(^|\s)(이|그|저)\s+(기사|광고|뉴스|글|사진|영상|책|문제|답|대답|사건|주장|노래|그림|내용|결과|이야기|문장|질문|말)/, k:'이것(지시 대상)' },   /* 11.29 — 자료 · 그래프 · 표는 뺌(R15) */
+  { re:/(라는|이라는|다는)\s*(기사|뉴스|글|광고|말|주장|자료)|(아까|방금)\s*그/, k:'이것(지시 대상)' }
+];
+var NOUN_MYEON = ['라면','화면','측면','반면','표면','정면','전면','평면','장면','국면','단면','가면','냉면',
+  '수면','지면','방면','이면','면','양면','내면','외면','곡면','사면','일면','그러면','그렇다면','그럼'];
+var NOT_COND = ['그런데','근데','궁금한데','궁금해서'];
+
+/* 조건·상황 — 「~면」 「~할 때」 「~인데」 「~경우」 (루브릭 예: 「인구가 한곳에 몰리면」 「학급 규칙을 정할 때」) */
+function condOf(t){
+  var w = t.replace(/[?？!.,~"'’”“]/g,' ').split(/\s+/).filter(function(x){ return x; });
+  for(var i=0;i<w.length;i++){
+    var x = w[i];
+    if(/면$/.test(x) && NOUN_MYEON.indexOf(x) < 0 && !(x === '하면' && w[i-1] === '어떻게')){
+      return { w:x, goal:/려면$/.test(x) };
+    }
+    if(/^(때|날)(에|는|엔|에는|마다|은|이면)?$/.test(x) && i > 0) return { w:w[i-1]+' '+x };
+    if(/^경우(에|에는|라면)?$/.test(x) && i > 0) return { w:w[i-1]+' '+x };
+    if(/(인데|는데|은데)$/.test(x) && NOT_COND.indexOf(x) < 0) return { w:x };
+  }
+  return null;
+}
+/* 비교 상대 — 「A와 B」 「A랑 B」에 견주는 말이 함께 있을 때, 「~마다 다른」, 「~보다」 */
+var JOIN_SKIP = ['결과','효과','사과','교과','성과','통과','학과','과','그리고'];
+function compareOf(t){
+  var w = t.replace(/[?？!.,]/g,' ').split(/\s+/);
+  var cmp = /(차이|다르|다를|달라|다른|비교|견주|관련|관계|사이|같은\s*점|어느\s*쪽|더\s|\s중(에서|에)?\s|보다)/.test(t);   /* 견주 — 12.11 (325) */
+  for(var i=0;i<w.length;i++){
+    var m = w[i].match(/^([가-힣]+)(와|과|랑|이랑|하고)$/);
+    if(m && JOIN_SKIP.indexOf(w[i]) < 0 && cmp) return w[i]+' '+(w[i+1]||'');
+  }
+  if(/마다/.test(t) && /(다르|다를|달라|다른)/.test(t)) return (t.match(/[가-힣]+마다/)||['~마다'])[0];
+  var b = t.match(/[가-힣]+보다\s/); if(b) return b[0].trim();
+  return null;
+}
+/* 범위 한정어를 찾는다 — { w:찾은 말, k:종류, soft:확신이 낮은지 } */
+function scopeOf(t){
+  for(var i=0;i<SCOPE_RE.length;i++){
+    var m = t.match(SCOPE_RE[i].re);
+    if(m) return { w:m[0].trim(), k:SCOPE_RE[i].k, soft:false };
+  }
+  var c = compareOf(t); if(c) return { w:c, k:'무엇과 견주어(비교 상대)', soft:false };
+  var d = condOf(t);    if(d) return { w:d.w, k:'어떤 경우(조건·상황)', soft:false, goal:!!d.goal };   /* 「~하려면」도 조건·상황 — 루브릭 2026.11.10 확정 */
+  return null;
+}
+
+function has(text, arr){
+  for(var i=0;i<arr.length;i++){ if(text.indexOf(arr[i])>=0) return arr[i]; }
+  return null;
+}
+
+/* 요구의 종류 — { ga:(가)인가, c:C값, n:꼴 이름, trig:들어 있던 말, kind:학생에게 보일 이름 } · 요구가 없으면 null */
+function kindOf(t){
+  for(var k=0;k<RE3.length;k++){
+    if(RE3[k].re.test(t)) return { ga:false, c:3, n:RE3[k].n, rule:'R5', kind:'기준을 세워 골라야 하는 질문' };
+  }
+  var s2 = has(t, SIG2);
+  if(s2) return { ga:false, c:2, trig:s2.replace('?',''), rule:'R4', kind:'까닭이나 관계를 묻는 질문' };
+  if(LIST_RE.test(t)) return { ga:false, c:1, rule:'R3', kind:'여러 가지를 늘어놓게 하는 질문' };
+  for(var g=0;g<GA.length;g++){
+    if(GA[g].re.test(t)) return { ga:true, c:1, n:GA[g].n, rule:'R3' };
+  }
+  if(EXPLAIN_RE.test(t)) return { ga:false, c:1, rule:'R3', kind:'설명·정리해 달라는 질문' };
+  if(ASK_END.test(t)) return { ga:false, c:1, rule:'R3', kind:'어떤 답을 원하는지 흐릿한 질문', vague:true };
+  return null;
+}
+
+var SIX = '<b>언제 · 어디 · 어느 부분 · 어떤 경우 · 이것 · 무엇과 견주어</b>';
+var WHOLE_RE = /(^|\s)((이|그|저|위의?)\s*(그래프|자료|표)(에서|에|를|을|는|은|가|이|의|로|\s|$)|(그래프|자료)에서)/;   /* 자료 전체를 가리키는 말(R15) — 「이 표현」은 아님 */
+
+function diagnoseText(raw){
+  var t = (raw||'').trim();
+  var res = { level:0, why:'', E:false, C:false, scope:false, sure:true, rule:'' };
+  if(!t){ res.why='아직 아무것도 쓰지 않았어요.'; res.rule='R1'; return res; }
+  if(X2_RE.test(t)){
+    res.level=0; res.rule='X2'; res.sure=false;
+    res.why='숙제나 글을 <b>대신 해 달라는 부탁</b>은 질문이 아니라서 층을 매기지 않아요. 무엇이 궁금한지를 물어보면, 그 궁금증이 질문이 돼요.';
+    return res;
+  }
+
+  var eoj = t.split(/\s+/).filter(function(w){ return w.length>0; });
+
+  /* 보조 지표 먼저 (층과 무관하게 기록). 질문 본체가 까닭을 묻는 것(「왜 ~?」)은 ★가 아니다 — R12 */
+  res.E = !!has(t, SIG_E)
+       || (/(왜|이유|까닭)/.test(t) && /(도|까지)\s*(설명|알려|말해|적어|써)/.test(t))
+       || /(왜|이유|까닭|근거|출처)[가-힣]*도(\s|$|[?？!.])/.test(t)
+       || /[?？]\s*\S*(이유|까닭|근거|출처)[가-힣]*[은는이가를]?\s*[?？]/.test(t);
+  res.C = !!has(t, SIG_C) || SIG_C_RE.test(t);
+  var sc = scopeOf(t);
+  res.scope = !!sc;   /* 범위 한정어 — S를 올리는 말. ◆C와 섞지 않는다 */
+
+  /* ── ① ② 요구와 대상 (R1) ── */
+  if(eoj.length <= 1){
+    res.level=0; res.rule='R1';
+    res.why='낱말 하나만 있어서 무엇을 묻는지 알 수 없어요.';
+    return res;
+  }
+  if(/^(그거|이거|저거|그게|이게|저게|그건|이건|저건|그것|이것|저것)(은|이)?(\s|[?？]|$)/.test(t)){
+    res.level=0; res.rule='R1'; res.sure=false;
+    res.why='“'+esc(eoj[0].replace(/[?？]/g,''))+'”가 무엇인지 질문 안에 없어요. 무엇을 가리키는지 써 넣어 볼까요?';
+    return res;
+  }
+  var content = eoj.filter(function(w){
+    var bare = w.replace(/[?？!.,~"'’”]/g,'');
+    return bare.length > 0 && FUNC_WORDS.indexOf(bare) < 0;
+  });
+  if(content.length === 0){
+    res.level=0; res.rule='R1';
+    res.why='무엇에 대해 묻는지가 빠져 있어요. “왜?”처럼 대상이 없으면 답을 찾을 수 없어요.';
+    return res;
+  }
+
+  var kd = kindOf(t);
+  if(!kd){
+    res.level=0; res.rule='R14'; res.sure=false;
+    res.why='무엇을 알고 싶은지(뜻? 까닭? 방법? 고르기?)가 아직 안 적혀 있어요. 끝에 묻는 말을 붙여 볼까요?';
+    return res;
+  }
+
+  /* ── ③ (가) 뜻 · 방법 · 몇/언제/어디/누구 · 맞는지 — 대상만 정해지면 1층 ── */
+  if(kd.ga){
+    res.level=1; res.rule='R3';
+    res.why='“'+kd.n+'”을(를) 묻는 질문은 무엇을 묻는지만 정해지면 1층이에요.';
+    return res;
+  }
+
+  /* ── ③ (나) 그 밖의 모든 질문 — 범위를 좁히는 말이 있어야 1층부터 (R2) ── */
+  if(!sc || content.length <= 1){
+    res.level=0; res.rule='R2'; res.sure=false; res.scope=false;
+    if(WHOLE_RE.test(t)){   /* 11.29 — 「이 그래프 · 이 자료」만 있을 때(R15) */
+      res.why=kd.kind+'은 범위를 좁히는 말이 있어야 1층부터예요. “이 그래프”, “이 자료”는 자료 <b>전체</b>를 가리켜서 범위를 좁히지 않아요. '
+        + '그 안의 <b>어느 날 · 어느 부분 · 어떤 경우</b>인지 하나를 붙여 볼까요?';
+      return res;
+    }
+    res.why=kd.kind+'은 범위를 좁히는 말이 있어야 1층부터예요. 지금은 무엇을 얼마나 말할지 AI가 골라야 해요. '
+      + SIX + ' 가운데 하나를 붙여 볼까요? (이미 붙였는데 이렇게 나오면 프로그램이 못 알아본 것일 수 있어요.)';
+    return res;
+  }
+  res.level = kd.c; res.rule = kd.rule;
+  if(sc.soft || kd.vague) res.sure = false;
+  var lead = '범위를 좁히는 말 — “'+esc(sc.w)+'”('+sc.k+'). ';
+  if(kd.c === 3)      res.why = lead + '“'+kd.n+'” 꼴이라서, 기준을 세워 골라야 하는 질문으로 보여요.';
+  else if(kd.c === 2) res.why = lead + '“'+esc(kd.trig)+'”라는 말이 들어 있어서 까닭이나 관계를 묻는 질문으로 보여요.';
+  else                res.why = lead + (kd.vague ? '다만 어떤 답을 원하는지가 조금 흐릿해요.' : '무엇을 묻는지가 정해진 질문으로 보여요.');
+  if(sc.goal) res.why += ' “~하려면”도 범위를 좁히는 말이에요. 어디에서 · 누가를 하나 더 붙이면 답이 더 분명해져요.';
+  return res;
+}
+
+/* ═══════════════ 화면 ═══════════════ */
+/* 2026.12.11 (315) — 학생 화면에는 묻는 말(언제 · 어디 · 어느 부분 …)만: 엔진의 「“우리나라”(어디(공간·소속))」에서 연구용 갈래 이름을 걷음.
+   엔진 · 기록(CSV)은 그대로 — 채점 도구의 엔진 사본과 같은 글자를 지킴(자가 점검 19) */
+function kidWhy(s){ return String(s).replace(/”\(([^()]+)\([^()]*\)\)/g, '”($1)'); }
+var guess = null, lastDx = null, prev = null;   /* prev — 고치기 전 질문(지우지 않고 곁에 둔다) */
+
+/* 물음이 — 층마다 표정이 같다(층은 점수가 아니다). 색과 곁의 물건만 다르다 */
+var MUL_C = ['#AAB4BF','#2F80ED','#27AE60','#8E5CF7'];
+function mul(v){
+  var eye = v === 0 ? [-7,-4] : [0,0], k = '#1f2a44';
+  var add = v === 0 ? '<ellipse cx="150" cy="168" rx="132" ry="110" fill="none" stroke="#5b6b7a" stroke-width="6" stroke-dasharray="11 12"/>'
+    : v === 1 ? '<path d="M248 48C228 48 218 64 218 78 218 100 248 126 248 126 248 126 278 100 278 78 278 64 268 48 248 48Z" fill="#FFC83D" stroke="'+k+'" stroke-width="6"/><circle cx="248" cy="78" r="10" fill="'+k+'"/>'
+    : v === 2 ? '<ellipse cx="248" cy="62" rx="44" ry="30" fill="#fff" stroke="'+k+'" stroke-width="6"/><text x="248" y="73" font-size="30" font-weight="800" fill="'+k+'" text-anchor="middle">왜?</text><circle cx="214" cy="98" r="8" fill="#fff" stroke="'+k+'" stroke-width="5"/>'
+    : '<path d="M250 40V112M224 112H276M214 58H286M214 58 200 88M214 58 228 88M286 58 272 88M286 58 300 88" fill="none" stroke="'+k+'" stroke-width="7" stroke-linecap="round"/><path d="M196 88H232A18 12 0 0 1 196 88ZM268 88H304A18 12 0 0 1 268 88Z" fill="'+k+'"/>';
+  var e = function(x){ return '<ellipse cx="'+x+'" cy="-8" rx="21" ry="25" fill="#fff" stroke="'+k+'" stroke-width="5"/><circle cx="'+(x+eye[0])+'" cy="'+(-7+eye[1])+'" r="10" fill="'+k+'"/><circle cx="'+(x+eye[0]+4)+'" cy="'+(-11+eye[1])+'" r="3.5" fill="#fff"/>'; };
+  return '<svg viewBox="10 24 296 262" aria-hidden="true">'+add+'<g transform="translate(150 172)"><path d="M-48-74H48A44 44 0 0 1 92-30V26A44 44 0 0 1 48 70H-7L-52 105-39 70H-48A44 44 0 0 1-92 26V-30A44 44 0 0 1-48-74Z" fill="'+MUL_C[v]+'" stroke="'+k+'" stroke-width="8" stroke-linejoin="round"/>'+e(-34)+e(34)+'<path d="M-14 32Q0 42 14 32" fill="none" stroke="'+k+'" stroke-width="6" stroke-linecap="round"/></g></svg>';
+}
+function toast(m){
+  var o = document.querySelector('.toast'); if(o) o.remove();
+  var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role','status'); d.textContent = m;
+  document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600);
+}
+function step(n){ var s = document.querySelectorAll('#steps div'); for(var i=0;i<s.length;i++) s[i].classList.toggle('on', i < n); }
+
+function go(v){
+  ['student','log','teacher'].forEach(function(k){
+    document.getElementById('view'+k[0].toUpperCase()+k.slice(1)).classList.toggle('hide', k!==v);
+    var tb = document.getElementById('tab'+k[0].toUpperCase()+k.slice(1));
+    if(tb) tb.classList.toggle('on', k===v);
+  });
+  if(v!=='student') renderLog();
+}
+
+function pickGuess(v){
+  guess = v;
+  var bs = document.querySelectorAll('#guessRow button');
+  for(var i=0;i<bs.length;i++){ bs[i].classList.toggle('sel', +bs[i].dataset.v === v); }
+  document.getElementById('checkBtn').disabled = false;
+  step(1);
+}
+
+var L = ['0층 · 범위가 안 정해진 질문','1층 · 묻는 게 정해진 질문','2층 · 까닭을 묻는 질문','3층 · 골라야 하는 질문'];
+/* 한 걸음 더 — 층을 올리라고 하지 않는다. 알고 싶은 것이 무엇인지에 따라 고르게 한다(2026.12.01: 「아주 좋아요」 · 「한 층 더 올려서」를 뺌) */
+var NEXT = [
+  '묻는 대상을 정하고 <b>범위를 좁히는 말</b>을 하나 붙여 볼까요? 언제 · 어디 · 어느 부분 · 어떤 경우 · 이것 · 무엇과 견주어. 예) “왜 더워지고 있어?” → “<b>우리나라 여름이</b> 왜 더워지고 있어?”',
+  '이 질문으로 <b>알고 싶던 것</b>이 나올까요? 까닭이 궁금하다면 범위는 그대로 두고 “왜”로 물을 수 있어요. 예) “우리나라 여름이 <b>왜</b> 더워지고 있어?”',
+  '이 질문으로 <b>알고 싶던 것</b>이 나올까요? 무엇을 할지 골라야 한다면 범위는 그대로 두고 이렇게 물을 수 있어요. 예) “우리 학교에서 더위를 줄이려면 <b>어떤 방법이 가장</b> 좋을까?”',
+  '<b>무엇을 기준으로</b> 고르고 싶은지 생각해 봐요. 근거까지 받고 싶다면 “왜 그렇게 생각해?”를 덧붙일 수 있어요.'
+];
+
+/* 고치기 전 · 고친 뒤 — 낱말을 견주어 더한 말에 표시한다 */
+function words(s){ return (s||'').trim().split(/\s+/).filter(function(w){ return w; }); }
+function diff(a, b){
+  /* 「축제」와 「축제는」처럼 토씨만 다른 말은 같은 말로 본다(앞의 두 글자 이상이 같을 때) */
+  var bare = function(w){ return w.replace(/[?？!.,~"'’”“]/g,''); };
+  var A = words(a).map(bare), used = [], add = [];
+  var html = words(b).map(function(w){
+    var x = bare(w), at = -1;
+    for(var i=0;i<A.length && at<0;i++) if(!used[i] && (A[i] === x || (A[i].length > 1 && x.length > 1 && (A[i].indexOf(x) === 0 || x.indexOf(A[i]) === 0)))) at = i;
+    if(at >= 0){ used[at] = 1; return esc(w); }
+    add.push(w); return '<mark>'+esc(w)+'</mark>';
+  }).join(' ');
+  return { html:html, add:add };
+}
+
+function diagnose(){
+  var txt = document.getElementById('q').value;
+  var d = diagnoseText(txt);
+  lastDx = { text:txt.trim(), dx:d, guess:guess, exp:document.getElementById('exp').value.trim(), prev: prev ? prev.text : '' };
+  step(3);
+
+  var agree = (guess === d.level), html = '<div class="card">';
+  html += '<div class="verdict" data-v="'+d.level+'">' + mul(d.level) + '<div>'
+    + '<div class="vtitle" data-v="'+d.level+'">'+ (d.rule==='X2' ? '층 없음 · 대신 해 달라는 부탁' : L[d.level]) +'</div>'
+    + '<div>'+ (d.rule==='X2' ? '이 글은 질문이 아니라 부탁으로 보여요.' : d.sure ? '이 질문은 <b>'+d.level+'층</b>으로 보여요. 맞나요?'
+                       : '<b>'+d.level+'층</b> 같은데, 확실하지는 않아요. 어떻게 생각해요?') +'</div>'
+    + '<div class="why">'+ kidWhy(d.why) +'</div>'   /* 2026.12.15 (344) 규칙 번호는 학생 화면에서 뺌 — 기록 · CSV에는 그대로 */
+    + '<div class="chips">'
+    +   '<span class="chip'+(d.scope && d.level>=1?' on':'')+'">▣ 범위를 좁혔어요</span>'
+    +   '<span class="chip'+(d.E?' on':'')+'">★ 근거도 물었어요</span>'
+    +   '<span class="chip'+(d.C?' on':'')+'">◆ 조건을 붙였어요</span>'
+    + '</div>'
+    + '<div class="next">'+ (d.rule==='X2' ? '대신 해 달라는 말을 빼고 <b>내가 궁금한 것</b>을 물어보세요. 예) “이 책의 주인공은 <b>왜</b> 그런 선택을 했을까?”' : NEXT[d.level]) +'</div>'
+    + '</div></div></div>';
+
+  html += '<div class="card"><div class="meet" style="margin-top:0"><div>내가 먼저 고른 층<b>'+guess+'층</b></div><div>진단기의 제안<b>'+(d.rule==='X2' ? '층 없음' : d.level+'층')+'</b></div></div>'
+    + '<div class="note" style="color:var(--ink)">'
+    + (agree ? '<b>내가 고른 층과 같아요.</b> 어느 낱말을 보고 그렇게 생각했나요?'
+             : '<b>내가 고른 층은 '+guess+'층이었어요.</b> 왜 다르게 보였을까요? 진단기는 틀릴 수 있어요. 생각해 보고 정해 주세요.')
+    + '</div>';
+  if(lastDx.prev){
+    var f = diff(lastDx.prev, lastDx.text);
+    html += '<div class="two" style="margin-top:14px"><div><b class="k">고치기 전</b>'+esc(lastDx.prev)+'</div><div class="now"><b class="k">고친 뒤</b>'+f.html+'</div></div>'
+      + '<div class="ask">'+ (lastDx.prev === lastDx.text ? '고치기 전과 같은 문장이에요. 무엇을 바꾸고 싶나요?'
+          : f.add.length ? '더한 말 “'+f.add.map(esc).join(' ')+'” — 이 말을 빼면 묻는 내용이 달라지나요?' : '무엇을 바꾸었나요? 묻는 내용이 달라졌나요?') +'</div>';
+  }
+  if(lastDx.exp) html += '<div class="note">보내기 전에 적은 올 답 — “'+esc(lastDx.exp)+'”. AI의 답을 받으면 견주어 보세요.</div>';
+
+  html += '<div class="lab">마지막으로 — 내 질문은 몇 층인가요? <small>내가 정해요</small></div><div class="floors" id="finalRow">';
+  for(var i=0;i<4;i++){
+    html += '<button data-v="'+i+'" onclick="finalize('+i+')">'+i+'층</button>';
+  }
+  html += '</div></div>';
+
+  var box = document.getElementById('result');
+  box.innerHTML = html;
+  box.classList.remove('hide');
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function finalize(v){
+  var bs = document.querySelectorAll('#finalRow button');
+  for(var i=0;i<bs.length;i++){ bs[i].classList.toggle('sel', +bs[i].dataset.v === v); }
+  /* 층을 다시 눌러도 같은 질문이 두 줄 기록되지 않게 한다 — 마지막에 누른 층만 남긴다 */
+  if(!lastDx) return;
+  if(lastDx.saved){ var o = MEM.logs[lastDx.at]; o.fin = v; if(o.id) o.ver = (o.ver||0) + 1; save(); syncSoon(); return; }
+  lastDx.saved = true;
+  var s = MEM.setup || {};
+  MEM.logs.push({
+    t: new Date().toISOString().slice(0,19).replace('T',' '),
+    cls: s.cls||'', no: s.no||'', lesson: s.lesson||'', topic: s.topic||'',
+    text: lastDx.text, guess: lastDx.guess, dx: lastDx.dx.level, fin: v,
+    E: lastDx.dx.E?1:0, C: lastDx.dx.C?1:0, scope: lastDx.dx.scope?1:0, rule: lastDx.dx.rule,
+    prev: lastDx.prev, exp: lastDx.exp
+  });
+  lastDx.at = MEM.logs.length - 1;
+  if(sinkUrl()) MEM.logs[lastDx.at].id = rid();   /* 반 링크로 연 반만 — 기록 번호(같은 기록을 두 번 보내도 시트에는 한 줄) */
+  save(); step(4); syncSoon();
+  var c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = '<b>기록했어요.</b> 알고 싶던 것이 이 질문에 다 들어 있나요? 고쳐 쓰면 <b>고치기 전 질문은 지워지지 않고</b> 곁에 남아요.'
+    + '<div class="row"><button class="btn wide" onclick="again()">이 질문 고쳐 쓰기</button>'
+    + '<button class="btn sec wide" onclick="fresh()">새 질문 쓰기</button></div>'
+    + '<button class="btn wide done" id="doneBtn" onclick="handinNow()">다 했어요 · 선생님께 내기</button>';
+  document.getElementById('result').appendChild(c);
+}
+/* 2026.12.15 (344) — 다 했으면 한 번에 「선생님께 내기」로(탭을 찾아가지 않게) */
+function handinNow(){
+  go('log');
+  if(sinkUrl()) sync();
+  var h = document.getElementById('handin');
+  h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash');
+  h.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function reset(){
+  document.getElementById('result').classList.add('hide');
+  document.getElementById('result').innerHTML = '';
+  var bs = document.querySelectorAll('#guessRow button');
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove('sel');
+  guess = null;
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('exp').value = '';
+  paintPrev();
+  document.getElementById('q').focus();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function again(){ if(lastDx) prev = { text:lastDx.text }; reset(); step(4); }        /* 같은 질문을 고쳐 쓴다 — 글을 남겨 둔다 */
+function fresh(){ prev = null; lastDx = null; document.getElementById('q').value = ''; reset(); step(0); }
+function paintPrev(){
+  var b = document.getElementById('prevBox');
+  b.classList.toggle('hide', !prev);
+  document.getElementById('qLab').textContent = prev ? '고친 질문을 써요' : '궁금한 것을 질문으로 써요';
+  if(prev) b.innerHTML = '<b class="k">고치기 전 질문</b><div class="q">'+esc(prev.text)+'</div><a href="#" onclick="fresh();return false" style="font-size:13.5px;color:var(--sub)">다른 질문을 새로 쓸래요</a>';
+}
+
+/* ═══════════════ 기록 ═══════════════ */
+/* 고쳐 쓴 것끼리 한 줄로 잇는다 — 「고치기 전」이 바로 앞 기록의 글이면 같은 길 */
+function chains(logs){
+  var out = [];
+  logs.forEach(function(r){
+    var c = out[out.length-1];
+    if(r.prev && c && c[c.length-1].text === r.prev && c[0].no === r.no) c.push(r);
+    else out.push([r]);
+  });
+  return out;
+}
+function renderLog(){
+  var logs = MEM.logs;
+  var st = document.getElementById('statRow');
+  if(logs.length === 0){
+    st.innerHTML = '<div><b>0</b><span>아직 기록이 없어요</span></div>';
+    document.getElementById('distBar').innerHTML = '';
+    document.getElementById('distNote').textContent = '';
+    document.getElementById('logTable').innerHTML = '<div class="note">질문을 하나라도 기록하면 여기에 표가 나타납니다.</div>';
+    document.getElementById('logPath').innerHTML = '<div class="note">질문을 하나라도 기록하면 여기에 길이 나타나요.</div>';
+    return;
+  }
+  document.getElementById('logPath').innerHTML = '<ol class="path">' + chains(logs).map(function(c){
+    var h = '<li><div class="m">'+(c[0].lesson ? esc(String(c[0].lesson))+'차시' : '')+(c[0].topic ? ' · '+esc(c[0].topic) : '')+'</div>';
+    c.forEach(function(r, i){
+      h += '<div class="q">'+(i ? diff(c[i-1].text, r.text).html : esc(r.text))+'<span class="lv">내가 정한 층 '+r.fin+'층</span></div>';
+      if(r.exp) h += '<div class="m">올 답 — “'+esc(r.exp)+'”</div>';
+    });
+    return h + '</li>';
+  }).join('') + '</ol><div class="note">노란 곳이 고쳐 쓰며 더한 말이에요. 층은 점수가 아니에요 — 내가 무엇을 바꾸었는지 보는 길이에요.</div>';
+
+  var n = logs.length, s1 = 0, e = 0, c = 0, agree = 0, rw = 0, cnt = [0,0,0,0];
+  logs.forEach(function(r){
+    cnt[r.fin]++; e += r.E; c += r.C; if(r.prev) rw++;
+    if(r.fin >= 1) s1++;          /* 층 합성 규칙상 1층 이상 = S1 */
+    if(r.guess === r.dx) agree++;
+  });
+  st.innerHTML =
+     '<div><b>'+n+'</b><span>질문 수</span></div>'
+   + '<div><b>'+rw+'</b><span>고쳐 쓴 질문</span></div>'
+   + '<div><b>'+Math.round(s1/n*100)+'%</b><span>묻는 게 정해진 질문</span></div>'
+   + '<div><b>'+Math.round(e/n*100)+'%</b><span>★ 근거 요구율</span></div>'
+   + '<div><b>'+Math.round(c/n*100)+'%</b><span>◆ 조건 명시율</span></div>'
+   + '<div><b>'+Math.round(agree/n*100)+'%</b><span>자기예측 일치율</span></div>';
+
+  var cols = ['var(--l0)','var(--l1)','var(--l2)','var(--l3)'];
+  var bar = '';
+  for(var i=0;i<4;i++){
+    var pct = cnt[i]/n*100;
+    if(pct>0) bar += '<i style="width:'+pct+'%;background:'+cols[i]+'">'+(pct>=9?i+'층':'')+'</i>';
+  }
+  document.getElementById('distBar').innerHTML = bar;
+  document.getElementById('distNote').innerHTML =
+    '수준 분포 — 0층 '+cnt[0]+' · 1층 '+cnt[1]+' · 2층 '+cnt[2]+' · 3층 '+cnt[3]
+    + ' &nbsp;|&nbsp; 자기예측 일치율은 <b>학생의 생각과 프로그램 제안이 얼마나 겹쳤는지</b>를 보여 줄 뿐,'
+    + ' 잘하고 못하고를 나타내지 않습니다. 이 기록은 채점하거나 분석하지 않습니다.';
+
+  var h = '<table><thead><tr><th style="width:42px">#</th><th style="width:46px">차시</th>'
+    + '<th>질문</th><th style="width:46px">예측</th><th style="width:46px">진단</th>'
+    + '<th style="width:46px">최종</th><th style="width:36px">★</th><th style="width:36px">◆</th></tr></thead><tbody>';
+  logs.forEach(function(r, i){
+    h += '<tr><td>'+(i+1)+'</td><td>'+esc(String(r.lesson))+'</td><td>'+esc(r.text)+(r.prev ? '<div style="color:var(--sub);font-size:12.5px">고치기 전 — '+esc(r.prev)+'</div>' : '')+'</td>'
+      + '<td>'+r.guess+'</td><td>'+r.dx+'</td><td><b>'+r.fin+'</b></td>'
+      + '<td>'+(r.E?'○':'')+'</td><td>'+(r.C?'○':'')+'</td></tr>';
+  });
+  h += '</tbody></table>';
+  document.getElementById('logTable').innerHTML = h;
+}
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function csvText(){
+  /* 명세성S는 층 합성 규칙(S0→0층, S1→C값)의 역이다 — 최종판정이 1층 이상이면 S1.
+     범위한정어는 S를 올리는 말이 있었는지이고, 조건명시C(◆C)와 겹치지 않는다. 맨 뒤 두 칸은 2026.12.01에 더함. */
+  var head = ['시각','학급','번호','차시','주제','프롬프트원문','자기예측','프로그램진단','최종판정',
+              '명세성S','범위한정어','근거요구E','조건명시C','적용규칙','고치기전질문','올답예상'];
+  var rows = MEM.logs.map(function(r){
+    return [r.t, r.cls, r.no, r.lesson, r.topic, r.text, r.guess, r.dx, r.fin,
+            (r.fin >= 1 ? 1 : 0), (r.scope == null ? '' : r.scope), r.E, r.C, r.rule, r.prev||'', r.exp||''];
+  });
+  var csv = [head].concat(rows).map(function(a){
+    return a.map(function(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }).join(',');
+  }).join('\r\n');
+  return csv;
+}
+function exportCsv(){
+  if(MEM.logs.length===0){ toast('내보낼 기록이 없습니다.'); return; }
+  dl('﻿'+csvText(), 'text/csv;charset=utf-8', '질문로그_'+stamp()+'.csv');
+}
+/* 선생님께 내기 (2026.12.15 (344)) — 학생이 직접 누를 때만 파일이 저장되거나 글이 복사된다. 이 화면은 스스로 아무것도 보내지 않는다.
+   글의 꼴은 꾸러미 첫 화면 「모아 보기」가 읽는다: [질문 기록] 머리 · 한 줄에 한 질문 · [끝 …] */
+function handinName(){
+  var s = MEM.setup || {};
+  return '질문기록_' + (s.cls ? String(s.cls).replace(/[^0-9A-Za-z가-힣-]/g,'') + '_' : '') + (s.no ? s.no + '번_' : '') + stamp() + '.csv';
+}
+function handMsg(t){ document.getElementById('handMsg').textContent = t; }
+function handinFile(){
+  if(MEM.logs.length===0){ handMsg('아직 기록한 질문이 없어요. 질문을 확인하고 마지막 층을 고르면 기록돼요.'); return; }
+  var nm = handinName();
+  dl('﻿'+csvText(), 'text/csv;charset=utf-8', nm);
+  handMsg('저장했어요! 「다운로드」 폴더에 「' + nm + '」 파일이 생겼어요. 선생님이 알려 준 곳(과제 제출 · 공유 폴더)에 이 파일을 올려요.');
+}
+function one(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function handinBlock(){
+  var by = {}, order = [];
+  MEM.logs.forEach(function(r){ var k = (r.cls||'') + '|' + (r.no||''); if(!by[k]){ by[k] = []; order.push(k); } by[k].push(r); });
+  return order.map(function(k){
+    var rs = by[k], f = rs[0], head = ['[질문 기록]'];
+    if(f.no) head.push('번호 ' + one(f.no));
+    if(f.cls) head.push('학급 ' + one(f.cls));
+    if(f.topic) head.push('주제 ' + one(f.topic).replace(/·/g, ','));
+    var lines = rs.map(function(r, i){
+      var mk = (r.scope ? '▣' : '') + (r.E ? '★' : '') + (r.C ? '◆' : '');
+      return (i+1) + '. ' + (r.lesson ? one(r.lesson) + '차시 · ' : '') + '예상 ' + r.guess + '층 → 진단 ' + r.dx + '층 → 내가 정한 층 ' + r.fin + '층'
+        + (mk ? ' · ' + mk : '') + ' · 질문: ' + one(r.text) + (r.prev ? ' · 고치기 전: ' + one(r.prev) : '');
+    });
+    return head.join(' · ') + '\n' + lines.join('\n') + '\n[끝 — 질문 ' + rs.length + '개]';
+  }).join('\n\n');
+}
+function handinCopy(){
+  if(MEM.logs.length===0){ handMsg('아직 기록한 질문이 없어요. 질문을 확인하고 마지막 층을 고르면 기록돼요.'); return; }
+  var t = handinBlock(), ta = document.getElementById('handText');
+  ta.value = t; ta.classList.remove('hide');
+  var done = function(){ handMsg('복사했어요! 선생님이 알려 준 곳(학급 게시판 · 과제 댓글)에서 길게 눌러 「붙여넣기」 해요.'); };
+  var fb = function(){ ta.focus(); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} if(ok) done(); else handMsg('글을 골라 두었어요. 길게 눌러 「복사」를 고르세요.'); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+}
+
+/* ═══════════════ 선생님 시트로 저절로 (2026.12.15 (345)) ═══════════════
+   선생님 「학생들이 자동으로 업로드 · 선생님이 자동으로 취합」 — 반 링크(…#s=웹 앱 번호&c=반&t=주제)로 열었을 때만 켜진다.
+   보내는 곳은 그 반 선생님이 자기 구글 시트에 만든 웹 앱 하나뿐이고, 학생 이름은 없이 번호 · 질문 · 층만 보낸다.
+   반 링크 없이 연 진단기(내려받은 꾸러미 · 게시 화면)는 지금처럼 아무 데도 보내지 않는다.
+   기록마다 기록 번호(id)를 붙여, 같은 기록을 여러 번 보내도 시트에는 한 줄(층을 다시 고르면 그 줄을 고침).
+   보내지 못하면(인터넷 끊김) 이 기기에 두었다가 인터넷이 돌아오거나 30초 뒤 · 다시 열 때 저절로 다시 보낸다. */
+var SINK_RE = /^AKfy[A-Za-z0-9_-]{20,120}$/, syncing = false, syncT = 0, syncErr = '';
+function sinkUrl(){ var s = MEM.setup && MEM.setup.sink; return s && SINK_RE.test(s) ? 'https://script.google.com/macros/s/' + s + '/exec' : ''; }
+function readLink(){
+  var p = {};
+  (location.hash || '').replace(/^#/, '').split('&').forEach(function(kv){
+    var i = kv.indexOf('='); if(i > 0){ try{ p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); }catch(e){} }
+  });
+  if(!p.s || !SINK_RE.test(p.s)) return;
+  MEM.setup = MEM.setup || {};
+  MEM.setup.sink = p.s;
+  if(p.c) MEM.setup.cls = p.c.slice(0, 20);
+  if(p.t != null) MEM.setup.topic = p.t.slice(0, 100);
+  save();
+}
+function rid(){
+  if(!MEM.dev){ MEM.dev = Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 6); }
+  return (MEM.dev + '-' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+}
+function isSent(r){ return MEM.sent && MEM.sent[r.id] === (r.ver || 0); }
+function unsent(){ return MEM.logs.filter(function(r){ return r.id && !isSent(r); }); }
+function syncSoon(ms){ if(!sinkUrl()) return; clearTimeout(syncT); syncT = setTimeout(sync, ms == null ? 900 : ms); }
+function packed(list){
+  return list.slice(0, 100).map(function(r){
+    return { id: r.id, ver: r.ver || 0, t: r.t, cls: r.cls, no: r.no, lesson: r.lesson, topic: r.topic, text: r.text, guess: r.guess, dx: r.dx, fin: r.fin,
+             scope: r.scope, E: r.E, C: r.C, rule: r.rule, prev: r.prev || '', exp: r.exp || '' };
+  });
+}
+function sync(){
+  var u = sinkUrl(), list = unsent();
+  clearTimeout(syncT);
+  if(!u || syncing || !list.length){ paintSync(); return; }
+  syncing = true; paintSync();
+  var recs = packed(list), ctl = window.AbortController ? new AbortController() : null;
+  var to = setTimeout(function(){ if(ctl) ctl.abort(); }, 20000);
+  fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ v: 1, recs: recs }),
+             redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+    .then(function(res){ return res.json(); })
+    .then(function(o){
+      if(!o || !o.ok || !Array.isArray(o.got)) throw new Error('bad');
+      var ver = {}; recs.forEach(function(r){ ver[r.id] = r.ver; });
+      MEM.sent = MEM.sent || {};
+      o.got.forEach(function(id){ if(id in ver) MEM.sent[id] = ver[id]; });
+      syncErr = ''; save();
+    })
+    .catch(function(){ syncErr = navigator.onLine === false ? 'off' : 'fail'; })
+    .then(function(){
+      clearTimeout(to); syncing = false; paintSync();
+      if(unsent().length) syncSoon(syncErr ? 30000 : 300);
+    });
+}
+function syncNow(){ syncErr = ''; sync(); }
+/* 창을 닫거나 다른 앱으로 넘어갈 때 — 못 보낸 것을 한 번 더 던져 둔다(받았는지는 다음에 열 때 확인 · 시트에는 한 줄) */
+function beacon(){
+  var u = sinkUrl(), list = unsent();
+  if(!u || !list.length || !navigator.sendBeacon) return;
+  try{ navigator.sendBeacon(u, new Blob([JSON.stringify({ v: 1, recs: packed(list) })], { type: 'text/plain;charset=utf-8' })); }catch(e){}
+}
+function paintSync(){
+  var on = !!sinkUrl(), n = unsent().length;
+  var sent = MEM.logs.filter(function(r){ return r.id && isSent(r); }).length;
+  document.getElementById('syncChip').classList.toggle('hide', !on);
+  document.getElementById('handAuto').classList.toggle('hide', !on);
+  if(on && !document.getElementById('handManual').dataset.open) document.getElementById('handManual').classList.add('hide');
+  if(!on) document.getElementById('handManual').classList.remove('hide');
+  document.getElementById('whyMini').innerHTML = on
+    ? '층은 점수가 아니에요. 이 반은 선생님이 연결해 두어서, 질문을 기록하면 <b>번호와 질문</b>이 선생님께 저절로 가요. 이름은 가지 않아요.'
+    : '층은 점수가 아니에요. 내가 쓴 글은 이 기기에만 남아요. 「선생님께 내기」를 내가 눌러야 파일이나 글이 생겨요.';
+  var st = document.getElementById('sinkState'), off = document.getElementById('sinkOffBtn');
+  off.classList.toggle('hide', !on);
+  st.innerHTML = on
+    ? '<b>연결됨</b> — 기록하면 선생님 구글 시트로 저절로 보냅니다(웹 앱 …' + esc(MEM.setup.sink.slice(-6)) + '). 보낸 질문 ' + sent + '개 · 못 보낸 질문 ' + n + '개.'
+    : '<b>연결 안 됨</b> — 이 진단기는 아무 데도 보내지 않습니다. 꾸러미 첫 화면 「모아 보기 › 저절로 모으기」에서 만든 <b>반 링크</b>로 열면 켜집니다.';
+  if(!on) return;
+  var msg = syncing ? '선생님께 보내는 중…'
+    : n ? (syncErr === 'off' ? '인터넷이 끊겼어요. 질문 ' + n + '개는 인터넷이 되면 저절로 보내요.' : '아직 못 보낸 질문 ' + n + '개 — 잠시 뒤 저절로 다시 보내요.')
+    : sent ? '선생님께 갔어요 ✓ 질문 ' + sent + '개' : '질문을 기록하면 선생님께 저절로 가요';
+  var cls = syncing ? '' : n ? ' wait' : sent ? ' ok' : '';
+  var chip = document.getElementById('syncChip'); chip.textContent = msg; chip.className = 'sync' + cls;
+  var big = document.getElementById('handAutoMsg'); big.textContent = msg; big.className = 'syncbig' + cls;
+}
+function showManual(){ var m = document.getElementById('handManual'); m.dataset.open = '1'; m.classList.remove('hide'); }
+var sinkArm = 0;
+function sinkOff(){
+  var b = document.getElementById('sinkOffBtn');
+  if(!sinkArm){ sinkArm = setTimeout(function(){ sinkArm = 0; b.textContent = '이 기기에서 연결 끊기'; }, 4000); b.textContent = '한 번 더 누르면 연결을 끊습니다'; return; }
+  clearTimeout(sinkArm); sinkArm = 0; b.textContent = '이 기기에서 연결 끊기';
+  delete MEM.setup.sink; save();
+  if(/(^#|&)s=/.test(location.hash || '')){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+  paintSetup(); toast('이 기기에서 연결을 끊었습니다. 기록은 이 기기에 그대로 있습니다.');
+}
+
+function exportJson(){
+  dl(JSON.stringify(MEM.logs), 'application/json', '질문로그_백업_'+stamp()+'.json');
+}
+function importJson(){
+  try{
+    var arr = JSON.parse(document.getElementById('imp').value);
+    if(!Array.isArray(arr)) throw 0;
+    var ok = arr.filter(function(r){
+      return r && typeof r === 'object' && typeof r.text === 'string' && r.fin >= 0 && r.fin <= 3;
+    });
+    var seen = {};
+    MEM.logs.forEach(function(r){ seen[r.t + '|' + r.no + '|' + r.text] = 1; });
+    var add = ok.filter(function(r){ return !seen[r.t + '|' + r.no + '|' + r.text]; });
+    MEM.logs = MEM.logs.concat(add); save();
+    toast(add.length + '건을 불러왔습니다.' +
+      ((arr.length - ok.length) ? ' (형식 오류 ' + (arr.length - ok.length) + '건 제외)' : '') +
+      ((ok.length - add.length) ? ' (중복 ' + (ok.length - add.length) + '건 제외)' : ''));
+    document.getElementById('imp').value=''; go('log');
+  }catch(e){ toast('형식이 올바르지 않습니다. 백업(JSON) 내용을 그대로 붙여 넣어 주세요.'); }
+}
+/* 두 번 눌러야 지운다 — 확인 창(confirm)은 게시 화면에서 뜨지 않아 지우기가 되지 않았다 */
+var clearArm = 0;
+function clearAll(){
+  var b = document.getElementById('clearBtn');
+  if(!clearArm){ clearArm = setTimeout(function(){ clearArm = 0; b.textContent = '기록 지우기'; }, 4000); b.textContent = '한 번 더 누르면 모두 지웁니다'; return; }
+  clearTimeout(clearArm); clearArm = 0; b.textContent = '기록 지우기';
+  MEM.logs = []; save(); renderLog(); toast('기록을 지웠습니다.');
+}
+function stamp(){
+  var d=new Date(), z=function(x){return (x<10?'0':'')+x;};
+  return d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'_'+z(d.getHours())+z(d.getMinutes());
+}
+
+/* ── 파일 저장 ──
+   내려받은 파일에서 blob으로 저장한다. */
+function __save(text, name, mime){
+  var go = function(){
+    try{
+      var b = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+      var u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 1500);
+    }catch(e){}
+  };
+  go();
+}
+function dl(content, type, name){ __save(content, name, type); }
+
+/* ═══════════════ 설정 ═══════════════ */
+function saveSetup(){
+  MEM.setup = {
+    topic: document.getElementById('tTopic').value.trim(),
+    lesson: document.getElementById('tLesson').value,
+    no: document.getElementById('tNo').value,
+    cls: document.getElementById('tClass').value.trim(),
+    hand: document.getElementById('tHand').value
+  };
+  save(); paintSetup();
+  toast('저장했습니다.');
+  go('student');
+}
+function paintSetup(){
+  var s = MEM.setup || {};
+  document.getElementById('topicShow').textContent = s.topic || '주제가 아직 설정되지 않았어요';
+  document.getElementById('whoami').textContent =
+    (s.cls? s.cls+' ':'') + (s.no? s.no+'번':'') + (s.lesson? ' · '+s.lesson+'차시':'');
+  /* 2026.12.15 (344) — 번호가 없으면 교사 설정에 가지 않고 여기서 번호만 눌러 시작. 주제가 없으면 주제 상자를 감춤 */
+  document.getElementById('numPick').classList.toggle('hide', !!s.no);
+  document.getElementById('askForm').classList.toggle('hide', !s.no);   /* 번호를 누르기 전에는 번호 칸만 — 한 번에 하나씩 */
+  document.getElementById('handFileBtn').classList.toggle('hide', s.hand === 'text');
+  document.getElementById('handCopyBtn').classList.toggle('hide', s.hand === 'file');
+  document.getElementById('handHow').innerHTML = s.hand ? '아래 단추를 눌러요.' : '선생님이 말한 방법 <b>하나만</b> 눌러요.';
+  document.getElementById('tHand').value = s.hand || '';
+  document.getElementById('setHint').innerHTML = s.no ? '<b>' + esc(String(s.no)) + '번</b>으로 기록해요 · <a href="#" onclick="changeNo();return false">번호 바꾸기</a>' : '';
+  document.querySelector('.topicbox').classList.toggle('hide', !s.topic);
+  paintSync();
+  if(s.topic) document.getElementById('tTopic').value = s.topic;
+  if(s.lesson) document.getElementById('tLesson').value = s.lesson;
+  if(s.no) document.getElementById('tNo').value = s.no;
+  if(s.cls) document.getElementById('tClass').value = s.cls;
+}
+
+function paintNums(max){
+  var h = ''; for(var i=1;i<=max;i++) h += '<button type="button" onclick="pickNo(' + i + ')">' + i + '</button>';
+  document.getElementById('numGrid').innerHTML = h;
+  document.getElementById('numMore').classList.toggle('hide', max > 30);
+}
+function pickNo(n){
+  MEM.setup = MEM.setup || {}; MEM.setup.no = String(n); if(!MEM.setup.lesson) MEM.setup.lesson = '1';
+  save(); paintSetup(); toast(n + '번으로 기록해요.');
+}
+function changeNo(){ document.getElementById('numPick').classList.remove('hide'); }
+paintNums(30);
+(function(){ var b = document.querySelectorAll('#guessRow button'); for(var i=0;i<b.length;i++) b[i].innerHTML = mul(+b[i].dataset.v) + b[i].innerHTML; })();
+load(); readLink(); paintSetup(); step(0);
+window.addEventListener('online', function(){ syncSoon(300); });
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') beacon(); else syncSoon(300); });
+if(sinkUrl()) syncSoon(800);
+</script>
+</body></html>
