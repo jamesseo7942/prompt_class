@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 배포 꾸러미 2026-12-15 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
+<!-- 배포 꾸러미 2026-12-17 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -142,11 +142,16 @@
   .handin.flash{animation:flash 1.6s ease-out 1}
   @keyframes flash{0%{box-shadow:0 0 0 6px #ffd76a}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
   .handin .row .btn{min-height:56px;font-size:17px}
-  /* 2026.12.15 (345) 반 링크로 열면 선생님 시트로 저절로 — 보냈는지 학생이 한눈에 */
+  /* 2026.12.15 (345) · (346) 반 코드로 열면 선생님께 저절로 — 보냈는지 학생이 한눈에 */
   .sync{display:inline-block;margin:6px 0 2px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--soft);color:var(--accent)}
   .sync.ok{background:#e6f4ec;color:var(--good)} .sync.wait{background:#fdf2ef;color:var(--warn)}
   .syncbig{font-size:18px;font-weight:800;margin:6px 0 10px;color:var(--accent)}
   .syncbig.ok{color:var(--good)} .syncbig.wait{color:var(--warn)}
+  .codebox{background:var(--soft);border-radius:12px;padding:9px 12px 10px;margin:8px 0 4px;font-size:14.5px}
+  .codebox label{display:block;margin:0 0 6px;font-weight:400}
+  .coderow{display:flex;gap:8px;align-items:center}
+  .coderow input{flex:1;min-width:0;font-size:20px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  .coderow .btn{flex:none;margin:0}
   @media (max-width:560px){
     .steps div{flex-direction:column;gap:3px;font-size:12.5px;padding:7px 2px}
     .floors{grid-template-columns:repeat(2,1fr)} #finalRow{grid-template-columns:repeat(4,1fr)}
@@ -195,6 +200,11 @@
     </div>
     <div class="hint" id="setHint"></div>
     <div id="syncChip" class="sync hide" role="status"></div>
+    <div id="codeBox" class="codebox hide">
+      <label for="codeIn">선생님이 <b>우리 반 코드</b>를 알려 주었으면 넣어요 <small>(QR로 열었으면 안 넣어도 돼요)</small></label>
+      <div class="coderow"><input type="text" id="codeIn" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-2345"><button type="button" class="btn sec" onclick="joinCode()">들어가기</button></div>
+      <div class="hint" id="codeMsg" role="status"></div>
+    </div>
     <div id="numPick" class="numpick hide">
       <div class="lab">먼저 — 내 번호를 눌러요 <small>(이름은 쓰지 않아요)</small></div>
       <div class="nums" id="numGrid"></div>
@@ -233,7 +243,7 @@
       <p class="note" style="margin-top:0;color:var(--ink)">이 반은 기록하면 <b>저절로</b> 선생님께 가요. 아래 글이 「갔어요 ✓」인지만 봐요.</p>
       <div class="syncbig" id="handAutoMsg" role="status"></div>
       <button class="btn sec" id="syncBtn" onclick="syncNow()">지금 다시 보내기</button>
-      <p class="note">이름은 가지 않아요. 번호와 내 질문만 가요. <a href="#" id="manualLink" onclick="showManual();return false">파일이나 글로도 내기</a></p>
+      <p class="note" id="handNote">이름은 가지 않아요. 내 질문은 잠가서 우리 선생님께만 가요. 몇 층인지 같은 숫자는 진단기를 만든 선생님도 봐요. <a href="#" id="manualLink" onclick="showManual();return false">파일이나 글로도 내기</a></p>
     </div>
     <div id="handManual">
     <p class="note" style="margin-top:0;color:var(--ink)" id="handHow">선생님이 말한 방법 <b>하나만</b> 눌러요.</p>
@@ -294,9 +304,9 @@
   </div>
 
   <div class="card" id="sinkCard">
-    <h2>선생님 시트 연결</h2>
+    <h2>우리 반 코드</h2>
     <div class="note" id="sinkState" style="margin-top:0"></div>
-    <button class="btn warn hide" id="sinkOffBtn" onclick="sinkOff()">이 기기에서 연결 끊기</button>
+    <button class="btn warn hide" id="sinkOffBtn" onclick="sinkOff()">이 기기에서 반 코드 지우기</button>
   </div>
 
   <div class="card">
@@ -325,7 +335,7 @@
       </tbody>
     </table></div>
     <div class="note" style="margin-bottom:10px"><b>v1 (2026.11.10)</b> — 판정 순서를 루브릭 v1.4와 같게 맞췄습니다. ① 묻는 말이 있나 ② 대상이 정해졌나 ③ (가) 뜻·방법·몇/언제/어디/누구·맞는지는 대상만 정해지면 1층, (나) 그 밖의 질문은 <b>범위 한정어 여섯 가지</b>(시간·시기 / 공간·소속 / 하위 범주 / 조건·상황 / 지시 대상 / 비교 상대) 가운데 하나가 있어야 1층부터. 그다음에 까닭·관계면 2층, 기준을 세워 골라야 하면 3층입니다(R0). v0은 ③을 건너뛰어 범위 없는 “왜 ~?”를 2층으로 보였습니다 — 9~10차시 「따져보기」의 확인(범위 없는 질문은 「왜」가 붙어도 0층)과 어긋났던 자리입니다.<br>
-      한정어는 낱말 꼴로 찾으므로 「우리」가 없는 장소나 붙여 쓴 하위 범주는 놓칠 수 있습니다(「학교 앞 · 학교앞 · 공원 옆 · 역 근처」처럼 흔한 장소는 11.18부터 알아봅니다). 그럴 때는 “?”(확신 낮음)로 보이니 학생이 최종 판정을 바꾸면 됩니다.<br>      <b>11.18</b> — 「횡단보도와 육교 가운데 무엇을 놓는 것이 <b>더 안전할까</b>?」처럼 「좋다 · 낫다」가 아닌 기준 말로 고르게 하는 질문을 1층으로 보이던 것을 3층으로 고쳤습니다(루브릭 R5). 「더 빨라?」처럼 잴 수 있는 견주기는 그대로입니다.<br>      <b>11.29</b> — 「이 그래프 · 이 자료 · 이 표」처럼 <b>자료 전체를 가리키는 말</b>을 범위를 좁히는 말로 세던 것을 고쳤습니다(루브릭 R15 — 「이 그래프에서 무엇을 알 수 있어?」는 0층). 1~2차시에 사전 검사 질문의 사본을 넣어 볼 때 「이 그래프에서」를 붙이면 좋아진다고 배우지 않게, 그런 질문에는 그래프 안의 어느 날 · 어느 부분인지 붙여 보라고 되묻습니다. 루브릭 · 훈련 세트 · 수업 자료의 보기 189문장과 대조해 모두 같은 층입니다.<br>      <b>12.01</b> — 화면을 다시 짰습니다(판정 엔진은 그대로). 네 걸음 막대, 고치기 전 질문을 남기고 나란히 견주기, 「내 질문이 걸어온 길」. 층을 올리라고 하거나 높은 층을 칭찬하던 말과 빨강 · 초록으로 층의 좋고 나쁨이 읽히던 색을 뺐고, 비율 요약은 학생 화면에서 교사 설정으로 옮겼습니다.<br>      <b>12.14</b> — 학생 화면 위에 「왜 하나요? · 이렇게 해요」를 접힌 채로 두고, 「교사 설정」 안내를 누르면 바로 넘어가게 했습니다(판정 엔진은 그대로).<br>      <b>12.15</b> — 번호가 없으면 학생 화면에서 <b>번호만 눌러 시작</b>(교사 설정에 가지 않아도 됨) · 주제가 없으면 주제 상자를 감춤 · 결과의 규칙 번호는 학생에게 보이지 않게(기록 · CSV에는 그대로) · 「내 질문이 걸어온 길」에 <b>선생님께 내기</b>(파일로 저장 · 글로 복사 — 꾸러미 첫 화면의 「모아 보기」가 반 전체를 한 표로 묶음).<br>      <b>12.15 (2)</b> — 꾸러미 첫 화면 「모아 보기 › 우리 반 연결」에서 만든 <b>반 링크</b>로 열면 기록할 때마다 그 반 선생님의 구글 시트로 저절로 보냅니다(번호 · 질문 · 층만, 이름 없음 · 인터넷이 끊기면 이 기기에 두었다가 저절로 다시). 반 링크 없이 열면 지금처럼 아무 데도 보내지 않습니다. 판정 엔진은 그대로입니다.</div>
+      한정어는 낱말 꼴로 찾으므로 「우리」가 없는 장소나 붙여 쓴 하위 범주는 놓칠 수 있습니다(「학교 앞 · 학교앞 · 공원 옆 · 역 근처」처럼 흔한 장소는 11.18부터 알아봅니다). 그럴 때는 “?”(확신 낮음)로 보이니 학생이 최종 판정을 바꾸면 됩니다.<br>      <b>11.18</b> — 「횡단보도와 육교 가운데 무엇을 놓는 것이 <b>더 안전할까</b>?」처럼 「좋다 · 낫다」가 아닌 기준 말로 고르게 하는 질문을 1층으로 보이던 것을 3층으로 고쳤습니다(루브릭 R5). 「더 빨라?」처럼 잴 수 있는 견주기는 그대로입니다.<br>      <b>11.29</b> — 「이 그래프 · 이 자료 · 이 표」처럼 <b>자료 전체를 가리키는 말</b>을 범위를 좁히는 말로 세던 것을 고쳤습니다(루브릭 R15 — 「이 그래프에서 무엇을 알 수 있어?」는 0층). 1~2차시에 사전 검사 질문의 사본을 넣어 볼 때 「이 그래프에서」를 붙이면 좋아진다고 배우지 않게, 그런 질문에는 그래프 안의 어느 날 · 어느 부분인지 붙여 보라고 되묻습니다. 루브릭 · 훈련 세트 · 수업 자료의 보기 189문장과 대조해 모두 같은 층입니다.<br>      <b>12.01</b> — 화면을 다시 짰습니다(판정 엔진은 그대로). 네 걸음 막대, 고치기 전 질문을 남기고 나란히 견주기, 「내 질문이 걸어온 길」. 층을 올리라고 하거나 높은 층을 칭찬하던 말과 빨강 · 초록으로 층의 좋고 나쁨이 읽히던 색을 뺐고, 비율 요약은 학생 화면에서 교사 설정으로 옮겼습니다.<br>      <b>12.14</b> — 학생 화면 위에 「왜 하나요? · 이렇게 해요」를 접힌 채로 두고, 「교사 설정」 안내를 누르면 바로 넘어가게 했습니다(판정 엔진은 그대로).<br>      <b>12.15</b> — 번호가 없으면 학생 화면에서 <b>번호만 눌러 시작</b>(교사 설정에 가지 않아도 됨) · 주제가 없으면 주제 상자를 감춤 · 결과의 규칙 번호는 학생에게 보이지 않게(기록 · CSV에는 그대로) · 「내 질문이 걸어온 길」에 <b>선생님께 내기</b>(파일로 저장 · 글로 복사 — 꾸러미 첫 화면의 「모아 보기」가 반 전체를 한 표로 묶음).<br>      <b>12.15 (2)</b> — 꾸러미 사이트에서 선생님이 주제를 고르고 「수업 열기」를 누르면 생기는 <b>반 QR</b>로 열거나 <b>우리 반 코드</b>를 넣으면, 기록할 때마다 그 반 선생님 기기만 여는 자물쇠로 잠가 저절로 보냅니다(번호 · 질문 · 층만, 이름 없음 · 받는 자리에는 잠긴 글만 7일 · 인터넷이 끊기면 이 기기에 두었다가 저절로 다시). 반 코드 없이 열면 지금처럼 아무 데도 보내지 않습니다. 판정 엔진은 그대로입니다.</div>
     <div class="note" style="border:1.4px solid var(--warn);background:#fdf2ef;border-radius:8px;padding:9px 11px;margin-bottom:8px">
       <b style="color:var(--warn)">이 기록은 「수업 과정 자료」입니다 — 연구 결과에 싣는 채점이 아닙니다.</b><br>
       프로그램 진단은 낱말 꼴로 어림잡아 <b>학생에게 되묻기 위한 것</b>이고, 최종판정은 <b>학생이 스스로 고른 값</b>입니다.
@@ -350,7 +360,7 @@ var KEY = 'prompt_dx_v0';   /* v1에서도 저장 이름은 그대로 둔다 —
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; }
+    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; MEM.qk = o.qk || {}; }
   }catch(e){ /* file:// 등에서 막히면 메모리만 사용 */ }
 }
 function save(){
@@ -709,7 +719,7 @@ function finalize(v){
     prev: lastDx.prev, exp: lastDx.exp
   });
   lastDx.at = MEM.logs.length - 1;
-  if(sinkUrl()) MEM.logs[lastDx.at].id = rid();   /* 반 링크로 연 반만 — 기록 번호(같은 기록을 두 번 보내도 시트에는 한 줄) */
+  if(sinkUrl()) MEM.logs[lastDx.at].id = rid();   /* 반 코드로 연 반만 — 기록 번호(같은 기록을 두 번 보내도 한 줄) */
   save(); step(4); syncSoon();
   var c = document.createElement('div');
   c.className = 'card';
@@ -877,25 +887,53 @@ function handinCopy(){
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
 }
 
-/* ═══════════════ 선생님 시트로 저절로 (2026.12.15 (345)) ═══════════════
-   선생님 「학생들이 자동으로 업로드 · 선생님이 자동으로 취합」 — 반 링크(…#s=웹 앱 번호&c=반&t=주제)로 열었을 때만 켜진다.
-   보내는 곳은 그 반 선생님이 자기 구글 시트에 만든 웹 앱 하나뿐이고, 학생 이름은 없이 번호 · 질문 · 층만 보낸다.
-   반 링크 없이 연 진단기(내려받은 꾸러미 · 게시 화면)는 지금처럼 아무 데도 보내지 않는다.
-   기록마다 기록 번호(id)를 붙여, 같은 기록을 여러 번 보내도 시트에는 한 줄(층을 다시 고르면 그 줄을 고침).
-   보내지 못하면(인터넷 끊김) 이 기기에 두었다가 인터넷이 돌아오거나 30초 뒤 · 다시 열 때 저절로 다시 보낸다. */
-var SINK_RE = /^AKfy[A-Za-z0-9_-]{20,120}$/, syncing = false, syncT = 0, syncErr = '';
-function sinkUrl(){ var s = MEM.setup && MEM.setup.sink; return s && SINK_RE.test(s) ? 'https://script.google.com/macros/s/' + s + '/exec' : ''; }
+/* ═══════════════ 우리 반 코드로 저절로 (2026.12.15 (346)) ═══════════════
+   선생님 「절차가 번거롭다 — 주제만 고르면 저절로 모이게」 — 선생님이 첫 화면에서 주제를 고르고 「수업 열기」를 누르면 우리 반 코드와 QR이 생긴다.
+   반 QR(…d.html#r=코드)로 열거나 코드를 넣으면 켜진다. 기록은 그 반 선생님 기기만 여는 자물쇠(공개 열쇠)로 잠가 받는 자리에 맡긴다(글이 아닌 숫자만 함께 — (347) nums) —
+   받는 자리에는 잠긴 글만 7일 머물고, 그 반 선생님 기기만 열 수 있다. 학생 이름은 보내지 않는다(번호 · 질문 · 층).
+   반 코드 없이 연 진단기(내려받은 꾸러미 · 게시 화면)는 지금처럼 아무 데도 보내지 않는다.
+   기록마다 기록 번호(id) — 같은 기록을 여러 번 보내도 한 줄(층을 다시 고르면 그 줄의 판을 올림). 못 보내면 이 기기에 두었다가 저절로 다시. */
+var RELAY = '';   /* 받는 자리(웹 앱) 번호 — 꾸러미를 만든 교사가 한 번 놓은 뒤 채움. 비어 있으면 반 코드 기능이 꺼짐 */
+var RELAY_RE = /^AKfy[A-Za-z0-9_-]{20,120}$/, ROOM_RE = /^[A-HJ-NP-Z2-9]{8}$/, syncing = false, syncT = 0, syncErr = '', metaBusy = false, LOCK = null;
+var ONLINE = /^https?:$/.test(location.protocol) && (function(){ try{ return window.self === window.top; }catch(e){ return false; } })();
+function relayUrl(){ return ONLINE && RELAY_RE.test(RELAY) ? 'https://script.google.com/macros/s/' + RELAY + '/exec' : ''; }
+function roomOf(){ var r = MEM.setup && MEM.setup.room; return relayUrl() && r && ROOM_RE.test(r.code) ? r : null; }
+function sinkUrl(){ return roomOf() ? relayUrl() : ''; }
+function codeShow(c){ return c.slice(0, 4) + '-' + c.slice(4); }
+function setRoom(code){
+  MEM.setup = MEM.setup || {};
+  var old = MEM.setup.room;
+  MEM.setup.room = (old && old.code === code) ? old : { code: code, pub: '', topic: '' };
+  delete MEM.setup.sink;
+  save(); roomMeta();
+}
 function readLink(){
   var p = {};
   (location.hash || '').replace(/^#/, '').split('&').forEach(function(kv){
     var i = kv.indexOf('='); if(i > 0){ try{ p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); }catch(e){} }
   });
-  if(!p.s || !SINK_RE.test(p.s)) return;
-  MEM.setup = MEM.setup || {};
-  MEM.setup.sink = p.s;
-  if(p.c) MEM.setup.cls = p.c.slice(0, 20);
-  if(p.t != null) MEM.setup.topic = p.t.slice(0, 100);
-  save();
+  var c = String(p.r || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if(relayUrl() && ROOM_RE.test(c)) setRoom(c);
+}
+function joinCode(){
+  var c = document.getElementById('codeIn').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if(!ROOM_RE.test(c)){ document.getElementById('codeMsg').textContent = '코드 8자리를 그대로 넣어요(예: ABCD-2345).'; return; }
+  document.getElementById('codeMsg').textContent = '';
+  setRoom(c); paintSetup();
+}
+/* 수업 정보(주제 · 자물쇠)를 받는 자리에서 받아 온다 — 처음 들어올 때와, 아직 못 받았을 때 */
+function roomMeta(){
+  var r = roomOf(); if(!r || metaBusy) return;
+  metaBusy = true;
+  fetch(relayUrl() + '?a=room&r=' + r.code, { redirect: 'follow', credentials: 'omit' })
+    .then(function(res){ return res.json(); })
+    .then(function(o){
+      if(o && o.ok && o.pub){ r.pub = o.pub; r.topic = o.topic || ''; r.share = o.share ? 1 : 0; r.bad = 0; if(r.topic) MEM.setup.topic = r.topic; LOCK = null; }
+      else if(o && o.err === 'room'){ r.bad = 1; }
+      save();
+    })
+    .catch(function(){})
+    .then(function(){ metaBusy = false; paintSetup(); syncSoon(300); });
 }
 function rid(){
   if(!MEM.dev){ MEM.dev = Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 6); }
@@ -903,63 +941,122 @@ function rid(){
 }
 function isSent(r){ return MEM.sent && MEM.sent[r.id] === (r.ver || 0); }
 function unsent(){ return MEM.logs.filter(function(r){ return r.id && !isSent(r); }); }
-function syncSoon(ms){ if(!sinkUrl()) return; clearTimeout(syncT); syncT = setTimeout(sync, ms == null ? 900 : ms); }
-function packed(list){
-  return list.slice(0, 100).map(function(r){
-    return { id: r.id, ver: r.ver || 0, t: r.t, cls: r.cls, no: r.no, lesson: r.lesson, topic: r.topic, text: r.text, guess: r.guess, dx: r.dx, fin: r.fin,
-             scope: r.scope, E: r.E, C: r.C, rule: r.rule, prev: r.prev || '', exp: r.exp || '' };
+function syncSoon(ms){ if(!sinkUrl()) return; clearTimeout(syncT); syncT = setTimeout(sync, ms == null ? 600 : ms); }
+function b64u(buf){ var a = new Uint8Array(buf), s = ''; for(var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(t){ t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while(t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+/* 자물쇠 — 선생님의 공개 열쇠와 이 기기의 한때 열쇠로 AES 열쇠를 만든다(ECDH P-256). 여는 쪽은 선생님 기기의 비밀 열쇠뿐 */
+function lockKey(pub){
+  if(LOCK && LOCK.pub === pub) return Promise.resolve(LOCK);
+  var C = crypto.subtle, tp;
+  return C.importKey('raw', unb64u(pub), { name: 'ECDH', namedCurve: 'P-256' }, false, [])
+    .then(function(k){ tp = k; return C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']); })
+    .then(function(eph){ return Promise.all([C.exportKey('raw', eph.publicKey), C.deriveKey({ name: 'ECDH', public: tp }, eph.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt'])]); })
+    .then(function(x){ LOCK = { pub: pub, e: b64u(x[0]), key: x[1] }; return LOCK; });
+}
+function plain(r){
+  var cut = function(v, n){ return String(v == null ? '' : v).slice(0, n); };
+  return { t: r.t, no: r.no, lesson: r.lesson, topic: cut(r.topic, 100), text: cut(r.text, 600), guess: r.guess, dx: r.dx, fin: r.fin,
+           scope: r.scope, E: r.E, C: r.C, rule: r.rule, prev: cut(r.prev, 600), exp: cut(r.exp, 300) };
+}
+/* (347) 선생님 「1번과 2번을 조합해서 내가 직접 볼 수 있고 자동으로 채워지게」 — 글은 그대로 잠그고, 글이 아닌 숫자만 함께 보낸다
+   (번호 · 예상 층 · 진단 층 · 마지막 층 · ▣★◆ · 고쳐 쓴 질문인지 · 쓴 시각). 꾸러미를 만든 교사의 시트 「한눈에」가 이것으로 저절로 채워진다 */
+function nums(r){
+  return { no: r.no, g: r.guess, d: r.dx, f: r.fin, sc: r.scope ? 1 : 0, e: r.E ? 1 : 0, c: r.C ? 1 : 0, w: r.prev ? 1 : 0, t: r.t };
+}
+/* (348) 선생님 「2번(질문 글도 직접 보기) — 보호자 동의 없이」 — 수업을 연 선생님이 「질문 글 나누기」를 켠 반만, 누구 것인지 알 수 없는 질문 글을
+   따로 보낸다. 번호 · 시각 없이, 아래 규칙으로 가린 질문과 고치기 전 질문, 그리고 받는 자리가 줄을 섞는 데 쓰는 「섞는 열쇠」(기록마다 아무렇게나 —
+   기록 번호와 이어지지 않게 백업 파일에도 넣지 않음). 가리는 규칙은 받는 자리(relay_gs.js의 mask_)와 같은 글자(자가 점검 43) */
+function maskQ(s) {
+  var SUR = '김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진나지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국은편용예봉경사부';
+  return String(s == null ? '' : s).replace(/\r\n?/g, '\n').slice(0, 300)
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '○○')
+    .replace(/0\d{1,2}[\s.-]?\d{3,4}[\s.-]?\d{4}|\d{9,}/g, '○○')
+    .replace(/([가-힣]{2,})(\s?)(초등학교|중학교|고등학교|초교)/g, function (m, a, sp, t) { return /^(우리|저희|다른|어느|모든|같은|옆)$/.test(a) ? m : '○○' + t; })
+    .replace(/([가-힣]{2,})(초|학교)(?=$|[\s.,!?·)」』'"0-9]|학년)/g, function (m, a, t) { return /^(우리|저희|다른|어느|모든|같은|초등|중등|고등)$/.test(a) ? m : '○○' + t; })
+    .replace(/\d+\s*학년\s*\d+\s*반(\s*\d+\s*번)?/g, '○학년 ○반')
+    .replace(/\d+\s*반(\s*\d+\s*번)?/g, '○반')
+    .replace(/([가-힣A-Za-z0-9]{2,})(\s?)(아파트|빌라)/g, '○○$3')
+    .replace(/(내|제)(\s?)이름은(\s*)[가-힣]{2,4}/g, '$1$2이름은 ○○')
+    .replace(/([가-힣]{2,3})(\s?)(선생님|쌤)/g, function (m, a, sp, t) { return a.length === 3 && SUR.indexOf(a.charAt(0)) >= 0 && !/^(하지만|이번에|이렇게|이제는|이번엔|주말에|마지막|반에서|기다린|우리반|도덕과|사회과|과학과)$/.test(a) ? '○○' + sp + t : m; });
+}
+function qkey(id){
+  MEM.qk = MEM.qk || {};
+  if(!MEM.qk[id]){ MEM.qk[id] = b64u(crypto.getRandomValues(new Uint8Array(12))); save(); }
+  return MEM.qk[id];
+}
+function sealed(list, pub, share){
+  return lockKey(pub).then(function(L){
+    return Promise.all(list.map(function(r){
+      var iv = crypto.getRandomValues(new Uint8Array(12));
+      return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, L.key, new TextEncoder().encode(JSON.stringify(plain(r))))
+        .then(function(ct){
+          var o = { id: r.id, ver: r.ver || 0, b: L.e + '.' + b64u(iv) + '.' + b64u(ct), s: nums(r) };
+          if(share && maskQ(r.text)) o.q = { k: qkey(r.id), q: maskQ(r.text), p: maskQ(r.prev) };
+          return o;
+        });
+    }));
   });
 }
 function sync(){
-  var u = sinkUrl(), list = unsent();
+  var u = sinkUrl(), room = roomOf(), list = unsent();
   clearTimeout(syncT);
   if(!u || syncing || !list.length){ paintSync(); return; }
+  if(room.bad){ paintSync(); return; }
+  if(!room.pub){ roomMeta(); paintSync(); return; }
   syncing = true; paintSync();
-  var recs = packed(list), ctl = window.AbortController ? new AbortController() : null;
-  var to = setTimeout(function(){ if(ctl) ctl.abort(); }, 20000);
-  fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ v: 1, recs: recs }),
-             redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+  var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 20000), recs;
+  sealed(list.slice(0, 60), room.pub, room.share === 1)
+    .then(function(x){
+      recs = x;
+      return fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'put', r: room.code, recs: recs }),
+                        redirect: 'follow', credentials: 'omit', signal: ctl ? ctl.signal : undefined });
+    })
     .then(function(res){ return res.json(); })
     .then(function(o){
-      if(!o || !o.ok || !Array.isArray(o.got)) throw new Error('bad');
+      if(o && o.ok === false && o.err === 'room'){ room.bad = 1; save(); throw 'room'; }
+      if(!o || !o.ok || !Array.isArray(o.got)) throw 'bad';
       var ver = {}; recs.forEach(function(r){ ver[r.id] = r.ver; });
       MEM.sent = MEM.sent || {};
       o.got.forEach(function(id){ if(id in ver) MEM.sent[id] = ver[id]; });
       syncErr = ''; save();
     })
-    .catch(function(){ syncErr = navigator.onLine === false ? 'off' : 'fail'; })
+    .catch(function(e){ syncErr = e === 'room' ? 'room' : (navigator.onLine === false ? 'off' : 'fail'); })
     .then(function(){
       clearTimeout(to); syncing = false; paintSync();
-      if(unsent().length) syncSoon(syncErr ? 30000 : 300);
+      if(unsent().length && syncErr !== 'room') syncSoon(syncErr ? 30000 : 300);
     });
 }
-function syncNow(){ syncErr = ''; sync(); }
-/* 창을 닫거나 다른 앱으로 넘어갈 때 — 못 보낸 것을 한 번 더 던져 둔다(받았는지는 다음에 열 때 확인 · 시트에는 한 줄) */
-function beacon(){
-  var u = sinkUrl(), list = unsent();
-  if(!u || !list.length || !navigator.sendBeacon) return;
-  try{ navigator.sendBeacon(u, new Blob([JSON.stringify({ v: 1, recs: packed(list) })], { type: 'text/plain;charset=utf-8' })); }catch(e){}
-}
+function syncNow(){ syncErr = ''; var r = roomOf(); if(r && (r.bad || !r.pub)){ r.bad = 0; roomMeta(); } else sync(); }
 function paintSync(){
-  var on = !!sinkUrl(), n = unsent().length;
+  var room = roomOf(), on = !!room, n = unsent().length;
   var sent = MEM.logs.filter(function(r){ return r.id && isSent(r); }).length;
   document.getElementById('syncChip').classList.toggle('hide', !on);
   document.getElementById('handAuto').classList.toggle('hide', !on);
+  document.getElementById('codeBox').classList.toggle('hide', on || !relayUrl());
   if(on && !document.getElementById('handManual').dataset.open) document.getElementById('handManual').classList.add('hide');
   if(!on) document.getElementById('handManual').classList.remove('hide');
-  document.getElementById('whyMini').innerHTML = on
-    ? '층은 점수가 아니에요. 이 반은 선생님이 연결해 두어서, 질문을 기록하면 <b>번호와 질문</b>이 선생님께 저절로 가요. 이름은 가지 않아요.'
-    : '층은 점수가 아니에요. 내가 쓴 글은 이 기기에만 남아요. 「선생님께 내기」를 내가 눌러야 파일이나 글이 생겨요.';
+  var share = on && room.share === 1;
+  document.getElementById('whyMini').innerHTML = !on
+    ? '층은 점수가 아니에요. 내가 쓴 글은 이 기기에만 남아요. 「선생님께 내기」를 내가 눌러야 파일이나 글이 생겨요.'
+    : share
+    ? '층은 점수가 아니에요. 이 반은 선생님이 수업을 열어 두어서, 질문을 기록하면 저절로 가요. <b>내 질문</b>은 잠가서 우리 선생님께 가요. 진단기를 만든 선생님은 <b>누가 썼는지 모르게</b> 질문과 층만 봐요. 이름이나 학교 이름은 쓰지 마요(써도 ○○로 가려요).'
+    : '층은 점수가 아니에요. 이 반은 선생님이 수업을 열어 두어서, 질문을 기록하면 저절로 가요. <b>내 질문</b>은 잠가서 우리 선생님께만, 몇 층인지 같은 <b>숫자</b>는 진단기를 만든 선생님께도 가요. 이름은 가지 않아요.';
+  document.getElementById('handNote').firstChild.nodeValue = share
+    ? '이름은 가지 않아요. 내 질문은 잠가서 우리 선생님께 가요. 진단기를 만든 선생님은 누가 썼는지 모르게 질문과 층만 봐요. '
+    : '이름은 가지 않아요. 내 질문은 잠가서 우리 선생님께만 가요. 몇 층인지 같은 숫자는 진단기를 만든 선생님도 봐요. ';
   var st = document.getElementById('sinkState'), off = document.getElementById('sinkOffBtn');
   off.classList.toggle('hide', !on);
   st.innerHTML = on
-    ? '<b>연결됨</b> — 기록하면 선생님 구글 시트로 저절로 보냅니다(웹 앱 …' + esc(MEM.setup.sink.slice(-6)) + '). 보낸 질문 ' + sent + '개 · 못 보낸 질문 ' + n + '개.'
-    : '<b>연결 안 됨</b> — 이 진단기는 아무 데도 보내지 않습니다. 꾸러미 첫 화면 「모아 보기 › 저절로 모으기」에서 만든 <b>반 링크</b>로 열면 켜집니다.';
+    ? '<b>우리 반 코드 ' + codeShow(room.code) + '</b> — 기록하면 번호 · 질문은 선생님 기기만 여는 자물쇠로 잠가 저절로 보냅니다. 글이 아닌 숫자(번호 · 층 · ▣★◆ · 고쳐 썼는지)는 꾸러미를 만든 교사의 집계표에도 갑니다.' + (share ? ' 질문 글도 번호 · 반 · 학교 · 시각 없이, 학교 이름 · 학년 반 · 전화번호 · 선생님 이름을 ○○로 가려 그 교사에게 갑니다(수업을 연 선생님이 끌 수 있음).' : '') + ' 보낸 질문 ' + sent + '개 · 못 보낸 질문 ' + n + '개.'
+    : '<b>반 코드 없음</b> — 이 진단기는 아무 데도 보내지 않습니다.' + (relayUrl() ? ' 꾸러미 첫 화면 「모아 보기」에서 주제를 고르고 「수업 열기」를 누르면 생기는 <b>반 QR</b>로 열면 켜집니다.' : '');
   if(!on) return;
   var msg = syncing ? '선생님께 보내는 중…'
-    : n ? (syncErr === 'off' ? '인터넷이 끊겼어요. 질문 ' + n + '개는 인터넷이 되면 저절로 보내요.' : '아직 못 보낸 질문 ' + n + '개 — 잠시 뒤 저절로 다시 보내요.')
+    : room.bad ? '반 코드를 찾지 못했어요. 선생님께 코드를 다시 물어봐요.'
+    : n ? (syncErr === 'off' ? '인터넷이 끊겼어요. 질문 ' + n + '개는 인터넷이 되면 저절로 보내요.'
+           : syncErr ? '아직 못 보낸 질문 ' + n + '개 — 잠시 뒤 저절로 다시 보내요.'
+           : '곧 선생님께 가요 — 질문 ' + n + '개')   /* 아직 한 번도 보내 보지 않은 때는 걱정할 말을 쓰지 않음 */
     : sent ? '선생님께 갔어요 ✓ 질문 ' + sent + '개' : '질문을 기록하면 선생님께 저절로 가요';
-  var cls = syncing ? '' : n ? ' wait' : sent ? ' ok' : '';
+  var cls = syncing ? '' : (room.bad || (n && syncErr)) ? ' wait' : n ? '' : sent ? ' ok' : '';
   var chip = document.getElementById('syncChip'); chip.textContent = msg; chip.className = 'sync' + cls;
   var big = document.getElementById('handAutoMsg'); big.textContent = msg; big.className = 'syncbig' + cls;
 }
@@ -967,11 +1064,11 @@ function showManual(){ var m = document.getElementById('handManual'); m.dataset.
 var sinkArm = 0;
 function sinkOff(){
   var b = document.getElementById('sinkOffBtn');
-  if(!sinkArm){ sinkArm = setTimeout(function(){ sinkArm = 0; b.textContent = '이 기기에서 연결 끊기'; }, 4000); b.textContent = '한 번 더 누르면 연결을 끊습니다'; return; }
-  clearTimeout(sinkArm); sinkArm = 0; b.textContent = '이 기기에서 연결 끊기';
-  delete MEM.setup.sink; save();
-  if(/(^#|&)s=/.test(location.hash || '')){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
-  paintSetup(); toast('이 기기에서 연결을 끊었습니다. 기록은 이 기기에 그대로 있습니다.');
+  if(!sinkArm){ sinkArm = setTimeout(function(){ sinkArm = 0; b.textContent = '이 기기에서 반 코드 지우기'; }, 4000); b.textContent = '한 번 더 누르면 반 코드를 지웁니다'; return; }
+  clearTimeout(sinkArm); sinkArm = 0; b.textContent = '이 기기에서 반 코드 지우기';
+  delete MEM.setup.room; delete MEM.setup.sink; save();
+  if(/(^#|&)r=/.test(location.hash || '')){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+  paintSetup(); toast('이 기기에서 반 코드를 지웠습니다. 기록은 이 기기에 그대로 있습니다.');
 }
 
 function exportJson(){
@@ -1000,7 +1097,7 @@ function clearAll(){
   var b = document.getElementById('clearBtn');
   if(!clearArm){ clearArm = setTimeout(function(){ clearArm = 0; b.textContent = '기록 지우기'; }, 4000); b.textContent = '한 번 더 누르면 모두 지웁니다'; return; }
   clearTimeout(clearArm); clearArm = 0; b.textContent = '기록 지우기';
-  MEM.logs = []; save(); renderLog(); toast('기록을 지웠습니다.');
+  MEM.logs = []; MEM.qk = {}; save(); renderLog(); toast('기록을 지웠습니다.');
 }
 function stamp(){
   var d=new Date(), z=function(x){return (x<10?'0':'')+x;};
@@ -1071,7 +1168,7 @@ paintNums(30);
 (function(){ var b = document.querySelectorAll('#guessRow button'); for(var i=0;i<b.length;i++) b[i].innerHTML = mul(+b[i].dataset.v) + b[i].innerHTML; })();
 load(); readLink(); paintSetup(); step(0);
 window.addEventListener('online', function(){ syncSoon(300); });
-document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') beacon(); else syncSoon(300); });
-if(sinkUrl()) syncSoon(800);
+document.addEventListener('visibilitychange', function(){ syncSoon(document.visibilityState === 'hidden' ? 0 : 300); });   /* 다른 앱으로 넘어갈 때도 바로 한 번 */
+if(sinkUrl()){ var rr = roomOf(); if(!rr.pub || rr.bad) roomMeta(); else syncSoon(800); }
 </script>
 </body></html>

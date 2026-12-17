@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 배포 꾸러미 2026-12-15 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
+<!-- 배포 꾸러미 2026-12-17 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <title>P.R.O.M.P.T. 질문 수업 꾸러미</title>
 <style>
   /* 꾸러미 첫 화면 (2026.12.14 (341)) — 받으신 선생님이 맨 먼저 여는 한 파일. 무엇 · 왜 → 선생님 준비와 40분 → 학생 네 걸음 → 회신.
-     배치: 위에 네 걸음 탭(순서가 곧 하실 일의 차례), 아래에 그 탭 하나만. 인터넷 · 계정 · 설치 없이 열리고 밖으로 아무것도 보내지 않는다(2026.12.15 (345) — 인터넷 주소로 열어 「우리 반 연결」을 한 선생님만, 그 선생님 구글 시트와 주고받음).
+     배치: 위에 네 걸음 탭(순서가 곧 하실 일의 차례), 아래에 그 탭 하나만. 인터넷 · 계정 · 설치 없이 열리고 밖으로 아무것도 보내지 않는다(2026.12.15 (346) — 인터넷 주소로 열어 「수업 열기」를 한 선생님만, 잠긴 학생 글을 받는 자리와 주고받음 · 여는 열쇠는 그 선생님 기기에만).
      색은 학생 자료와 같은 남색과 층의 네 색(좋고 나쁨으로 읽히는 빨강 · 초록 짝을 쓰지 않음), 글꼴은 기기에 깔린 한글 글꼴. */
   :root{
     --bg:#f2f5f9; --surface:#ffffff; --ink:#17222c; --sub:#53616e; --line:#d4dce5;
@@ -118,6 +118,8 @@
   .btn.quiet{border-color:var(--line);background:var(--surface);color:var(--sub)}
   .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+  #filePanel.fold>:not(h2):not(#fileFold){display:none}   /* 저절로 모으기를 쓸 수 있으면 접어 둠 — 화면을 짧게 */
+  #filePanel.fold>h2{margin-bottom:4px}
   details.box{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:10px}
   details.box>summary{cursor:pointer;font-weight:700;padding:12px 14px;list-style-position:inside}
   details.box>div{padding:0 14px 12px}
@@ -212,11 +214,15 @@
   .ctable td.n{font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
   .ctable .lv{display:inline-block;font-size:11.5px;font-weight:800;border-radius:5px;padding:0 6px;color:var(--on-floor);margin-left:4px;white-space:nowrap}
   .ctable .arrow{color:var(--sub);font-size:12px}
-  /* 저절로 모으기 — 우리 반 연결 (2026.12.15 (345)) */
-  .setup{margin:6px 0 0;padding-left:24px;display:flex;flex-direction:column;gap:12px}
-  .setup li{padding-left:4px}
-  .setup li small{display:block;color:var(--sub);font-size:13.5px;margin-top:3px}
-  .setup .btn{min-height:40px;padding:7px 13px;font-size:14.5px;margin:5px 0 0}
+  /* 저절로 모으기 — 주제 고르기 · 수업 열기 (2026.12.15 (345) · (346)) */
+  .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .topics button{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;font-family:inherit;cursor:pointer;min-height:64px}
+  .topics button b{display:block;font-size:15.5px;line-height:1.35}
+  .topics button small{display:block;color:var(--sub);font-size:13px;margin-top:3px;line-height:1.35}
+  .topics button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
+  .roomcode{font-size:14px;color:var(--sub)}
+  .roomcode b{display:block;font-size:40px;letter-spacing:3px;color:var(--ink);font-family:ui-monospace,Consolas,monospace;line-height:1.15}
+  .qrfull .bigcode{font-size:44px;font-weight:800;letter-spacing:4px;color:#111;font-family:ui-monospace,Consolas,monospace}
   .inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
   .inrow input{flex:1 1 260px;min-width:0}
   input[type=text],input[type=url]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;font-family:inherit;font-size:15.5px;background:var(--surface);color:var(--ink)}
@@ -238,6 +244,7 @@
     .cstats{grid-template-columns:repeat(3,minmax(0,1fr))}
     .ladder,.scope{grid-template-columns:repeat(2,minmax(0,1fr))}
     nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:560px){
     .grid2,.kidsteps,.flow3{grid-template-columns:minmax(0,1fr)}
@@ -282,7 +289,7 @@
 </header>
 <div class="facts">
   <span><b>계정</b> 없음</span><span><b>설치</b> 없음</span><span><b>인터넷</b> 없이 열림</span>
-  <span>학생 글은 <b>선생님이 정한 곳으로만</b> — 「선생님께 내기」나 선생님 구글 시트</span><span>준비 <b>5분</b> · 수업 <b>40분</b> · 모으기 <b>1분</b> · 회신 <b>2분</b></span>
+  <span>학생 글은 <b>선생님께만</b> — 「선생님께 내기」나 잠긴 채 저절로</span><span>준비 <b>5분</b> · 수업 <b>40분</b> · 모으기 <b>1분</b> · 회신 <b>2분</b></span>
   <span id="siteKit" hidden><a href="kit.zip" download>인터넷 없이 쓸 <b>꾸러미 파일</b> 받기</a></span>
 </div>
 
@@ -349,7 +356,7 @@
         <span class="who-t">학생</span>
         <h3>질문 진단기</h3>
         <span class="fn">질문진단기.html</span>
-        <dl><dt>언제</dt><dd>40분 중 13분 + 10분</dd><dt>무엇을</dt><dd>질문을 쓰고 몇 층일지 먼저 고르면, 규칙으로 읽은 층과 나란히 보여 줍니다. 고치기 전 질문도 옆에 남습니다.</dd><dt>알아 둘 것</dt><dd>AI를 부르지 않습니다. 기록은 그 기기에 남고, <b>반 링크</b>로 열면 선생님 구글 시트로도 갑니다(4번).</dd></dl>
+        <dl><dt>언제</dt><dd>40분 중 13분 + 10분</dd><dt>무엇을</dt><dd>질문을 쓰고 몇 층일지 먼저 고르면, 규칙으로 읽은 층과 나란히 보여 줍니다. 고치기 전 질문도 옆에 남습니다.</dd><dt>알아 둘 것</dt><dd>AI를 부르지 않습니다. 기록은 그 기기에 남고, 선생님이 연 수업의 <b>반 QR · 코드</b>로 열면 선생님께도 저절로 갑니다(4번).</dd></dl>
         <a class="btn go kitlink" id="diagLink" href="d.html">질문 진단기 열기</a>
       </div>
       <div class="file">
@@ -375,7 +382,7 @@
       <div class="dev">
         <div><b>컴퓨터 · 크롬북 · 전자칠판</b>압축을 먼저 풀고, 파일을 두 번 누릅니다. 압축 안에서 바로 열면 다른 파일로 넘어가는 단추가 움직이지 않을 수 있습니다.</div>
         <div><b>안드로이드 태블릿</b>파일을 기기에 저장한 뒤 「내 파일」에서 누르고, 열 앱으로 크롬이나 삼성 인터넷을 고릅니다. 기기마다 메뉴가 조금씩 다르니, 수업 전에 선생님 기기에서 한 번 먼저 열어 보십시오.</div>
-        <div><b>아이패드</b>「파일」 앱에서 누르면 미리 보기로만 열려 단추가 움직이지 않습니다. 아이패드 교실이라면 꾸러미를 <b>인터넷 주소</b>로 여시고 4번 「모아 보기」의 <b>반 링크 · QR</b>로 학생 화면을 여십시오. 그것이 어려우면 선생님 컴퓨터에서 진단기를 띄워 함께 하시거나 자기점검 카드를 인쇄해 쓰십시오.</div>
+        <div><b>아이패드</b>「파일」 앱에서 누르면 미리 보기로만 열려 단추가 움직이지 않습니다. 아이패드 교실이라면 꾸러미를 <b>인터넷 주소</b>로 여시고 4번 「모아 보기」에서 수업을 열어 생긴 <b>반 QR · 코드</b>로 학생 화면을 여십시오. 그것이 어려우면 선생님 컴퓨터에서 진단기를 띄워 함께 하시거나 자기점검 카드를 인쇄해 쓰십시오.</div>
       </div>
       <p class="small" style="margin-top:10px">공유 드라이브 앱 안에서 바로 누르면 글자만 보일 수 있습니다. 기기에 내려받아 저장한 뒤 여십시오.</p>
     </div>
@@ -389,9 +396,9 @@
     <h2>수업 전 — 5분 준비</h2>
     <p class="small">눌러서 표시해 두면 이 기기에 남습니다.</p>
     <ul class="check">
-      <li><label><input type="checkbox" id="prep1"><span>학생 기기마다 <b>질문진단기.html</b>을 저장하고 한 번 열어 봅니다.<small>꾸러미를 인터넷 주소로 쓰시면 저장 대신 4번 「모아 보기」에서 만든 <b>반 링크 · QR</b>만 주시면 됩니다(아이패드도). 아이패드는 1번 탭의 「기기에서 여는 법」도 보십시오.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep1"><span>학생 기기마다 <b>질문진단기.html</b>을 저장하고 한 번 열어 봅니다.<small>꾸러미를 인터넷 주소로 쓰시면 저장 대신 4번 「모아 보기」에서 주제를 고르고 「수업 열기」 — 생긴 <b>반 QR · 코드</b>만 주시면 됩니다(아이패드도). 아이패드는 1번 탭의 「기기에서 여는 법」도 보십시오.</small></span></label></li>
       <li><label><input type="checkbox" id="prep2"><span><b>(선택)</b> 진단기 위쪽 <b>「교사 설정」</b>에 오늘의 주제와 차시를 넣으면 학생 화면 위에 보입니다.<small>안 넣어도 됩니다 — 학생은 처음 화면에서 <b>자기 번호만 누르면</b> 시작합니다. 이름은 저장하지 않습니다.</small></span></label></li>
-      <li><label><input type="checkbox" id="prep5"><span>학생이 기록을 <b>낼 곳 하나</b>를 정해 칠판에 적습니다.<small>쓰시던 곳 그대로 — 클래스룸 과제 · 공유 폴더(파일로 내기), 학급 게시판 · 과제 댓글(글로 내기). 학생은 끝에 <b>「다 했어요 · 선생님께 내기」</b> 한 번만 누릅니다. 진단기 「교사 설정」에서 내는 방법을 하나로 정하면 학생 화면에 그 단추만 보입니다. <b>반 링크로 연결한 반</b>은 낼 곳을 정하지 않아도 됩니다 — 기록할 때마다 선생님 구글 시트로 저절로 갑니다(4번).</small></span></label></li>
+      <li><label><input type="checkbox" id="prep5"><span>학생이 기록을 <b>낼 곳 하나</b>를 정해 칠판에 적습니다.<small>쓰시던 곳 그대로 — 클래스룸 과제 · 공유 폴더(파일로 내기), 학급 게시판 · 과제 댓글(글로 내기). 학생은 끝에 <b>「다 했어요 · 선생님께 내기」</b> 한 번만 누릅니다. 진단기 「교사 설정」에서 내는 방법을 하나로 정하면 학생 화면에 그 단추만 보입니다. <b>4번에서 수업을 연 반</b>은 낼 곳을 정하지 않아도 됩니다 — 기록할 때마다 선생님 화면으로 저절로 모입니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep3"><span>첫 5분에 띄울 <b>같은 주제를 다르게 물은 답 두 개</b>를 준비합니다.<small>교육청이 제공하는 학생용 AI를 선생님이 함께 쓰시거나, 미리 받아 둔 답 두 개를 화면에 띄우셔도 같습니다. 아이들에게 상용 AI 계정을 만들게 하지 마십시오.</small></span></label></li>
       <li><label><input type="checkbox" id="prep4"><span>기기가 모자라면 <b>자기점검 카드</b>를 인쇄합니다.<small>A4 한 장에 2매. 모둠에 한 대만 있어도 됩니다 — 질문은 각자 공책에, 입력만 돌아가며.</small></span></label></li>
     </ul>
@@ -420,7 +427,7 @@
   <div class="panel">
     <h2>수업 뒤</h2>
     <div class="grid2">
-      <div><h3>학생 기록 모으기 (선택 · 1분)</h3><b>반 링크로 연결한 반</b>은 할 일이 없습니다 — 4번 <b>「모아 보기」</b>를 열면 선생님 시트의 기록이 번호별 한 표로 저절로 보입니다. 내려받은 파일로 하신 반은 학생이 <b>「다 했어요 · 선생님께 내기」</b>로 낸 파일을 한꺼번에 고르거나 글을 통째로 복사해 넣으십시오.<div class="btnrow"><a class="btn sec" href="#collect">모아 보기로 가기</a></div></div>
+      <div><h3>학생 기록 모으기 (선택 · 1분)</h3><b>4번에서 수업을 연 반</b>은 할 일이 없습니다 — <b>「모아 보기」</b>에 학생 기록이 번호별 한 표로 저절로 들어옵니다. 내려받은 파일로 하신 반은 학생이 <b>「다 했어요 · 선생님께 내기」</b>로 낸 파일을 한꺼번에 고르거나 글을 통째로 복사해 넣으십시오.<div class="btnrow"><a class="btn sec" href="#collect">모아 보기로 가기</a></div></div>
       <div><h3>회신 2분</h3>어디가 잘 안 됐는지 두세 줄만 적어 복사해 자료실 댓글에 붙이시면 됩니다.<div class="btnrow"><a class="btn" href="#reply">회신하기로 가기</a></div></div>
     </div>
   </div>
@@ -432,8 +439,8 @@
       <div><b>진단이 이상하게 나오면요?</b>그것이 오히려 좋은 재료입니다. 진단기가 보여 주는 층은 규칙으로 읽은 결과일 뿐이고, 마지막 판단은 아이가 합니다. “왜 다르게 봤을까?”가 가장 좋은 수업 대화입니다.</div>
       <div><b>시간을 따로 빼야 하나요?</b>아닙니다. 국어의 매체 단원이나 사회의 자료 읽기 단원 위에 그대로 얹힙니다. 한 차시만 해 보셔도 됩니다.</div>
       <div><b>태블릿이 모자라는데요?</b>모둠에 한 대로도 됩니다. 질문은 각자 공책에 쓰고 입력만 돌아가며 하면 됩니다. 기기가 없으면 자기점검 카드만으로도 됩니다.</div>
-      <div><b>기록이 사라지지 않나요?</b>그 기기의 브라우저 안에만 저장되므로, 기기를 초기화하거나 방문 기록을 지우면 사라집니다. 남기실 것은 그날 학생이 「다 했어요 · 선생님께 내기」로 내게 하고, 4번 「모아 보기」에서 한 파일로 저장하십시오. 반 링크로 연결한 반은 기록할 때마다 선생님 시트에 바로 남습니다.</div>
-      <div><b>학생 자료를 연구나 발표에 쓰시려면?</b>이름 대신 번호만 쓰시고, 보호자 동의를 받아 동의하지 않은 학생의 자료는 빼십시오. 진단기는 선생님이 <b>우리 반 연결</b>을 하신 반만 그 선생님의 구글 시트로 보내고, 그 밖에는 어디로도 보내지 않습니다. 이 꾸러미를 만든 사람에게는 아무것도 오지 않습니다.</div>
+      <div><b>기록이 사라지지 않나요?</b>그 기기의 브라우저 안에만 저장되므로, 기기를 초기화하거나 방문 기록을 지우면 사라집니다. 남기실 것은 그날 학생이 「다 했어요 · 선생님께 내기」로 내게 하고, 4번 「모아 보기」에서 한 파일로 저장하십시오. 4번에서 수업을 연 반은 기록할 때마다 선생님 기기의 표에 들어옵니다(받는 자리에는 잠긴 채 7일).</div>
+      <div><b>학생 자료를 연구나 발표에 쓰시려면?</b>이름 대신 번호만 쓰시고, 보호자 동의를 받아 동의하지 않은 학생의 자료는 빼십시오. 진단기는 선생님이 <b>수업을 연</b> 반만 보내고, 그 밖에는 어디로도 보내지 않습니다. 보내는 글은 <b>그 선생님 기기의 열쇠로만 열리게 잠겨</b> 받는 자리에 7일 머문 뒤 지워집니다 — 이 꾸러미를 만든 사람도 읽을 수 없습니다. 함께 가는 <b>글이 아닌 숫자</b>(번호 · 층 · 고쳐 썼는지)는 꾸러미를 만든 교사가 쓰임을 살피는 집계표에 남습니다 — 학교 · 반 이름 · 학생 글은 없습니다. 수업을 열 때 <b>「질문 글 나누기」</b>를 켜 두시면 질문 글도 번호 · 반 · 학교 · 시각 없이, 학교 이름 · 전화번호 · 선생님 이름을 ○○로 가려 꾸러미를 만든 교사에게 갑니다 — 누가 썼는지 알 수 없는 글이라 질문 예시를 모으는 데만 씁니다. 연구에 쓰시면 동의서에 「번호와 질문이 잠긴 채 7일 보관, 층 숫자는 이름 없이 집계」를 적어 두십시오.</div>
     </div>
   </div>
   <div class="btnrow"><a class="btn" href="#student">다음 — 학생에게 보여 줄 화면</a></div>
@@ -467,7 +474,7 @@
         <div class="mock" aria-hidden="true"><div class="before">축제 알려줘</div><div class="field"><mark>우리 구 가을</mark> 축제는 어디에서 열려?</div></div>
       </li>
     </ol>
-    <div class="kidend"><span class="tag">끝</span><span><span class="pill">다 했어요 · 선생님께 내기</span>를 눌러요. 선생님이 준 <b>반 링크</b>로 열었으면 저절로 가요.</span></div>
+    <div class="kidend"><span class="tag">끝</span><span><span class="pill">다 했어요 · 선생님께 내기</span>를 눌러요. 선생님이 띄운 <b>반 QR</b>로 열었으면 저절로 가요.</span></div>
   </div>
   <div class="panel">
     <h2>범위를 좁히는 말</h2>
@@ -480,7 +487,7 @@
       <div><b>무엇과 견주어</b>작년과 · 다른 나라와</div>
     </div>
     <div class="note">「표로」 「세 가지만」 「쉽게」는 답의 모양을 정하는 말이에요. 무엇을 묻는지는 그대로예요.</div>
-    <div class="note"><b>층은 점수가 아니에요.</b> 내가 쓴 글은 이 기기에 남아요. 선생님께는 「선생님께 내기」를 누르거나, 선생님이 준 <b>반 링크</b>로 열었을 때만 가요. 이름은 가지 않아요.</div>
+    <div class="note"><b>층은 점수가 아니에요.</b> 내가 쓴 글은 이 기기에 남아요. 선생님께는 「선생님께 내기」를 누르거나, 선생님이 띄운 <b>반 QR · 코드</b>로 열었을 때만 가요. 이름은 가지 않아요.</div>
     <div class="btnrow"><a class="btn kitlink" href="d.html">질문 진단기 열기</a><a class="btn sec kitlink" href="card.html">자기점검 카드 열기</a></div>
   </div>
 </section>
@@ -488,40 +495,40 @@
 <!-- ═══════════ 4. 회신 ═══════════ -->
 <section class="view" id="collect" aria-label="모아 보기">
   <div class="panel" id="autoPanel">
-    <h2>저절로 모으기 — 학생이 기록하면 선생님 구글 시트에 바로 쌓입니다</h2>
-    <p class="lead">처음 한 번만 <b>우리 반 연결</b>을 해 두면(10분) 학생은 <b>반 링크</b>로 진단기를 열기만 하면 됩니다. 기록할 때마다 선생님 시트로 가고, 아래 표도 저절로 바뀝니다.</p>
+    <h2>저절로 모으기 — 주제를 고르고 「수업 열기」만 누르면 됩니다</h2>
+    <p class="lead">따로 준비할 것이 없습니다. 주제를 고르고 <b>「수업 열기」</b>를 누르면 <b>우리 반 코드와 QR</b>이 생깁니다. 학생이 QR로 진단기를 열어 기록하면 아래 표가 <b>저절로</b> 채워집니다.</p>
     <div class="note" id="autoWhere" hidden></div>
-    <div id="autoSetup">
-      <ol class="setup">
-        <li><b>새 구글 시트를 엽니다.</b> 시트 이름을 「질문 기록 5-2」처럼 바꿔 두면 찾기 쉽습니다.<br><a class="btn sec" href="https://sheets.new" target="_blank" rel="noopener">새 구글 시트 열기</a></li>
-        <li><b>코드를 붙여 넣습니다.</b> 시트 위 메뉴 <b>「확장 프로그램 › Apps Script」</b> → 열린 창의 글을 모두 지우고 붙여 넣기 → 저장(Ctrl+S).<br><button class="btn sec" type="button" id="gsCopy">코드 복사</button><small>이 시트 하나에만 쓰고 읽는 코드입니다. 고칠 곳은 없습니다.</small></li>
-        <li><b>웹 앱으로 배포합니다.</b> 오른쪽 위 <b>「배포 › 새 배포」</b> → 「유형 선택」 옆 톱니 › <b>「웹 앱」</b> → 실행: <b>나</b> · 액세스 권한: <b>모든 사용자</b> → 「배포」 → 「액세스 승인」에서 내 계정을 고르고 「허용」.<small>「Google에서 확인하지 않은 앱」 창이 뜨면 「고급」 › 「…(으)로 이동」을 누릅니다 — 선생님이 방금 붙인 코드라서 뜨는 창입니다. 학교 계정에 「모든 사용자」가 없으면 개인 구글 계정으로 만드십시오.</small></li>
-        <li><b>주소를 붙여 넣고 연결합니다.</b> 배포가 끝나면 보이는 「웹 앱」 주소(…/exec)를 「복사」해 아래에 붙여 넣습니다.
-          <div class="inrow"><input type="url" id="sinkIn" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" aria-label="웹 앱 주소"><button class="btn" type="button" id="sinkGo">연결하기</button></div>
-          <div class="inrow" id="keyRow" hidden><input type="text" id="keyIn" placeholder="시트 「안내」 탭의 선생님 열쇠" autocomplete="off" aria-label="선생님 열쇠"><button class="btn sec" type="button" id="keyGo">열쇠 넣기</button></div>
-        </li>
-      </ol>
-      <p class="small" id="sinkMsg" role="status" style="margin-top:10px"></p>
+    <div id="roomPick">
+      <span class="field-l" id="lbTopic">① 오늘의 주제 <small>(하나를 누르거나 직접 씁니다 — 학생 화면 위에 보입니다)</small></span>
+      <div class="topics" role="group" aria-labelledby="lbTopic" id="topicGrid"></div>
+      <input type="text" id="topicOwn" maxlength="40" autocomplete="off" placeholder="직접 쓰기 — 예: 우리 동네 가을 축제" aria-label="주제 직접 쓰기" style="margin-top:8px">
+      <label class="field-l" for="roomCls">② 반 이름 <small>(선택 · 이 기기의 표에만 씁니다)</small></label>
+      <input type="text" id="roomCls" maxlength="20" autocomplete="off" placeholder="예: 5-2">
+      <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" id="roomShare" checked style="width:18px;height:18px;margin:2px 0 0;flex:none"><span>학생 질문 글도 <b>누가 썼는지 모르게</b> 나누기 <span style="color:var(--sub)">— 번호 · 반 · 학교 · 시각 없이, 학교 이름 · 전화번호 · 선생님 이름은 ○○로 가려 꾸러미를 만든 교사에게 갑니다. 다른 학교의 질문 예시를 모으는 데만 씁니다. 원하지 않으시면 끄십시오.</span></span></label>
+      <div class="btnrow"><button class="btn" type="button" id="roomOpen">③ 수업 열기</button></div>
+      <p class="small" id="roomWhat" style="margin-top:8px">학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와 <b>누가 썼는지 모르게 가린 질문 글</b>이 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.</p>
+      <p class="small" id="roomMsg" role="status" style="margin-top:8px"></p>
+      <details class="box" id="pastBox" hidden style="margin-top:8px"><summary>지난 수업 다시 열기 <small>(7일 안)</small></summary><div id="pastList"></div></details>
     </div>
-    <div id="autoOn" hidden>
-      <div class="okline">연결됨 — <b id="sinkName">구글 시트</b> · 학생 기록이 이 시트의 「기록」 탭에 쌓입니다. 학생 이름은 없고 번호와 질문만 갑니다.</div>
+    <div id="roomOn" hidden>
       <div class="grid2">
         <div>
-          <label class="field-l" for="linkCls">반 이름 <small>(선택 · 예: 5-2)</small></label><input type="text" id="linkCls" maxlength="20" autocomplete="off">
-          <label class="field-l" for="linkTopic">오늘의 주제 <small>(선택 · 짧게 — 학생 화면 위에 보입니다)</small></label><input type="text" id="linkTopic" maxlength="60" autocomplete="off">
-          <label class="field-l" for="classLink">반 링크 <small>학생에게 이 주소를 주거나 QR을 띄웁니다</small></label>
-          <input type="text" id="classLink" readonly>
-          <div class="btnrow"><button class="btn" type="button" id="linkCopy">반 링크 복사</button><a class="btn sec" id="linkOpen" href="#" target="_blank" rel="noopener">학생 화면 열어 보기</a><button class="btn quiet" type="button" id="qrBig">QR 칠판에 크게</button></div>
+          <div class="roomcode">우리 반 코드<b id="roomCode"></b></div>
+          <p class="small" style="margin:6px 0 0">주제 <b id="roomTopic"></b><span id="roomClsShow"></span></p>
+          <p class="small" style="margin:6px 0 0">학생은 <b>QR을 찍거나</b>, 진단기(<span id="dAddr"></span>)를 열고 <b>코드를 넣습니다.</b></p>
+          <div class="btnrow"><button class="btn" type="button" id="qrBig">QR · 코드 칠판에 크게</button><button class="btn sec" type="button" id="linkCopy">반 링크 복사</button><a class="btn sec" id="linkOpen" href="#" target="_blank" rel="noopener">학생 화면 열어 보기</a></div>
         </div>
-        <div class="qrbox"><div id="qr" role="img" aria-label="반 링크 QR"></div><small>태블릿 카메라로 찍으면 진단기가 열립니다</small></div>
+        <div class="qrbox"><div id="qr" role="img" aria-label="반 QR"></div><small>태블릿 카메라로 찍으면 진단기가 열립니다</small></div>
       </div>
-      <div class="btnrow"><button class="btn sec" type="button" id="sheetRead">시트에서 지금 읽기</button><button class="btn quiet" type="button" id="sinkOff">이 기기에서 연결 끊기</button></div>
-      <p class="small" id="sheetMsg" role="status" style="margin-top:8px"></p>
-      <details class="box" style="margin-top:8px"><summary>다른 기기(집 컴퓨터 · 휴대폰)에서도 모아 보기</summary><div><p class="small">아래 주소를 그 기기의 책갈피로 두면 연결된 채로 열립니다. <b>선생님 열쇠가 들어 있으니 학생에게 주지 마십시오.</b> 열쇠는 시트의 「안내」 탭에도 있습니다.</p><input type="text" id="teachLink" readonly aria-label="선생님용 모아 보기 주소"></div></details>
+      <div class="okline" id="roomLive" role="status" style="margin-top:12px">아직 들어온 질문이 없습니다.</div>
+      <div class="btnrow"><button class="btn sec" type="button" id="roomRead">지금 확인</button><button class="btn quiet" type="button" id="roomClose">수업 닫기</button></div>
+      <details class="box" style="margin-top:8px"><summary>다른 기기(집 컴퓨터 · 휴대폰)에서도 이 표 보기</summary><div><p class="small">아래 주소를 그 기기에서 열면 이 수업의 표가 열립니다. <b>여는 열쇠가 들어 있으니 학생에게 주지 마십시오.</b></p><input type="text" id="teachLink" readonly aria-label="선생님용 주소"></div></details>
+      <div class="note"><span id="roomNote">학생 글은 <b>잠긴 채</b> 받는 자리에 7일 동안 머문 뒤 저절로 지워집니다. 여는 열쇠는 <b>이 기기에만</b> 있어서, 이 꾸러미를 만든 사람도 읽을 수 없습니다. 꾸러미를 만든 교사에게는 <b>글이 아닌 숫자</b>(학생 수 · 질문 수 · 층)만 갑니다.</span> 표는 이 기기에 남습니다 — 오래 두실 것은 「한 파일로 저장(CSV)」을 누르십시오.</div>
     </div>
   </div>
   <div class="panel" id="filePanel">
     <h2>파일이나 글로 모으기 — 넣기만 하면 한 표로</h2>
+    <p class="small" id="fileFold" hidden>내려받은 파일로 하신 반만 씁니다. 위 「수업 열기」로 하시면 필요 없습니다. <button class="btn quiet" type="button" id="fileUnfold">펴기</button></p>
     <p class="lead">내려받은 파일로 하신 반은 학생이 진단기 끝에서 <b>「다 했어요 · 선생님께 내기」</b>를 누르면 파일이나 글이 생깁니다. 그것을 여기에 넣으면 번호별로 묶어 반 전체 표를 만듭니다.</p>
     <div class="flow3">
       <div><b>① 학생이 내기</b>「다 했어요 · 선생님께 내기」 › 「파일로 내기」 또는 「글로 내기」</div>
@@ -561,7 +568,7 @@
     <div class="flow3">
       <div><b>① 고르고 쓰기</b>아래 칸을 채웁니다(빈칸이 있어도 됩니다)</div>
       <div><b>② 글 복사하기</b>「보낼 글」이 저절로 만들어집니다</div>
-      <div><b>③ 붙여 넣기</b>꾸러미를 받으신 자료실 글의 댓글에 붙여 넣거나 메일로 보내십니다</div>
+      <div><b>③ 보내기</b>인터넷 주소로 여셨으면 「바로 보내기」 한 번 — 아니면 복사해 자료실 댓글이나 메일로</div>
     </div>
 
     <span class="field-l" id="lbUse">어떻게 써 보셨나요?</span>
@@ -591,128 +598,22 @@
     <label class="field-l" for="out">보낼 글 <small>— 위 칸을 채우면 저절로 바뀝니다</small></label>
     <textarea id="out" readonly></textarea>
     <div class="btnrow">
+      <button class="btn" type="button" id="sendBtn" hidden>바로 보내기</button>
       <button class="btn" type="button" id="copyBtn">글 복사하기</button>
       <a class="btn sec" id="mailBtn" href="#">메일 앱으로 보내기</a>
       <button class="btn sec" type="button" id="printBtn">종이로 인쇄</button>
       <button class="btn quiet" type="button" id="clearBtn">모두 지우기</button>
     </div>
+    <p class="small" id="sendMsg" role="status" style="margin-top:8px"></p>
+    <p class="small" id="sendNote" hidden style="margin-top:6px">「바로 보내기」로 가는 것 — 위에서 고르고 쓴 것, 이 기기의 표에서 센 <b>학생 수 · 질문 수(숫자만)</b>, 연 수업의 주제. 학생 글과 학교 · 성함은 가지 않습니다.</p>
     <p class="small" style="margin-top:10px">메일로 보내실 곳 <span class="addr">ssm0112@usedu.ai.kr</span> · 메일 앱이 열리지 않으면 글을 복사해 이 주소로 보내 주십시오.</p>
     <div class="note">학교 · 성함 · 학생 이름과 학생이 쓴 글은 적지 않으셔도 됩니다. 「○학년 교사」면 충분합니다. 적어 주신 내용은 이 자료를 고치는 데에만 쓰며, 연구 보고서에 인용할 때는 학교와 성함 없이 「○학년 교사」로만 적습니다. 고친 판과, 정리되는 대로 결과 한 장을 같은 자료실 글에 올리겠습니다.</div>
-    <p class="small" style="margin-top:8px">적는 동안의 글은 이 기기에만 잠시 저장됩니다. 복사하거나 메일을 보내기 전에는 어디로도 나가지 않습니다.</p>
+    <p class="small" style="margin-top:8px">적는 동안의 글은 이 기기에만 잠시 저장됩니다. 복사 · 메일 · 「바로 보내기」를 누르기 전에는 어디로도 나가지 않습니다.</p>
   </div>
 </section>
 
 <div id="replyPrint" aria-hidden="true"></div>
 
-<!-- 저절로 모으기 — 선생님이 자기 구글 시트의 Apps Script에 붙여 넣는 코드(「코드 복사」가 이 글을 복사함). 2026.12.15 (345) -->
-<script type="text/plain" id="gsCode">/**
- * P.R.O.M.P.T. 질문 기록 모으기 v1 (2026.12)
- * 학생 진단기가 보낸 기록이 이 시트의 「기록」 탭에만 쌓입니다. 이 코드를 만든 사람에게는 아무것도 가지 않습니다.
- * 고칠 곳은 없습니다. 저장한 뒤 「배포 › 새 배포 › 웹 앱」(실행: 나 · 액세스 권한: 모든 사용자)만 하시면 됩니다.
- * 학생 이름은 받지 않습니다 — 번호 · 질문 · 층만.
- * @OnlyCurrentDoc
- */
-var TAB = '기록', INFO = '안내', MAX_ROWS = 20000;
-var HEAD = ['받은 시각', '학급', '번호', '차시', '주제', '질문', '내 예상', '진단', '내가 정한 층',
-            '▣ 범위', '★ 근거', '◆ 조건', '규칙', '고치기 전 질문', '올 답 예상', '기록 시각', '기록 번호'];
-var KEYS = ['cls', 'no', 'lesson', 'topic', 'text', 'guess', 'dx', 'fin', 'scope', 'E', 'C', 'rule', 'prev', 'exp', 't', 'id'];
-var LEN = { text: 500, prev: 500, exp: 200, topic: 100 };
-
-function out_(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-function clip_(v, n) {
-  v = (v === null || v === undefined) ? '' : String(v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
-  return /^[=+\-@]/.test(v) ? "'" + v : v;    // 시트가 수식으로 읽지 않게
-}
-function key_() { return PropertiesService.getScriptProperties().getProperty('KEY') || ''; }
-function sheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TAB);
-  if (!sh) {
-    var all = ss.getSheets();
-    sh = (all.length === 1 && all[0].getLastRow() === 0) ? all[0].setName(TAB) : ss.insertSheet(TAB, 0);
-    sh.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#1f4e79').setFontColor('#ffffff');
-    sh.setFrozenRows(1);
-    sh.setColumnWidth(6, 380);
-    sh.setColumnWidth(14, 260);
-  }
-  return sh;
-}
-function info_(k) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(INFO) || ss.insertSheet(INFO);
-  sh.clear();
-  sh.getRange(1, 1, 6, 2).setValues([
-    ['P.R.O.M.P.T. 질문 기록 모으기', '연결되었습니다.'],
-    ['학생 기록', '「' + TAB + '」 탭에 저절로 쌓입니다. 학생 이름은 없고 번호와 질문만 있습니다.'],
-    ['선생님 열쇠', k],
-    ['열쇠는 어디에', '꾸러미 첫 화면 「모아 보기」가 이 시트를 읽을 때 씁니다. 학생에게 보여 주지 마십시오.'],
-    ['기록 지우기', '「' + TAB + '」 탭의 줄을 지우면 됩니다. 새 학년에는 새 시트를 만드시는 편이 깔끔합니다.'],
-    ['받기 멈추기', 'Apps Script 「배포 › 배포 관리」에서 이 배포를 보관하면 더는 받지 않습니다.']
-  ]);
-  sh.setColumnWidth(1, 150);
-  sh.setColumnWidth(2, 560);
-}
-
-function doGet(e) {
-  var p = (e && e.parameter) || {};
-  if (p.a === 'claim') {
-    var lock = LockService.getScriptLock();
-    lock.waitLock(20000);
-    try {
-      sheet_();
-      var name = SpreadsheetApp.getActiveSpreadsheet().getName();
-      if (key_()) return out_({ ok: true, app: 'prompt-collect', v: 1, claimed: true, sheet: name });
-      var k = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
-      PropertiesService.getScriptProperties().setProperty('KEY', k);
-      info_(k);
-      return out_({ ok: true, app: 'prompt-collect', v: 1, key: k, sheet: name });
-    } finally { lock.releaseLock(); }
-  }
-  if (p.a === 'read') {
-    var k2 = key_();
-    if (!k2 || p.k !== k2) return out_({ ok: false, app: 'prompt-collect', err: 'key' });
-    var sh = sheet_(), n = sh.getLastRow() - 1;
-    var rows = n > 0 ? sh.getRange(2, 1, n, HEAD.length).getDisplayValues() : [];
-    return out_({ ok: true, app: 'prompt-collect', recs: rows.map(function (r) {
-      var o = { got: r[0] };
-      KEYS.forEach(function (key, i) { o[key] = r[i + 1]; });
-      return o;
-    }) });
-  }
-  if (p.a === 'ping') return out_({ ok: true, app: 'prompt-collect', v: 1 });
-  return ContentService.createTextOutput('P.R.O.M.P.T. 질문 기록 모으기 — 연결되어 있습니다. 이 창은 닫으셔도 됩니다.');
-}
-
-function doPost(e) {
-  var body;
-  try { body = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, err: 'json' }); }
-  var recs = body && body.recs;
-  if (!Array.isArray(recs) || recs.length > 300) return out_({ ok: false, err: 'recs' });
-  var lock = LockService.getScriptLock();
-  lock.waitLock(25000);
-  try {
-    var sh = sheet_(), last = sh.getLastRow(), W = HEAD.length;
-    if (last > MAX_ROWS) return out_({ ok: false, err: 'full' });
-    var ids = last > 1 ? sh.getRange(2, W, last - 1, 1).getDisplayValues() : [], at = {};
-    ids.forEach(function (r, i) { if (r[0]) at[r[0]] = i + 2; });
-    var now = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm:ss');
-    var add = [], pend = {}, got = [], upd = 0;
-    recs.forEach(function (r) {
-      if (!r || typeof r !== 'object') return;
-      var id = String(r.id || '');
-      if (!/^[A-Za-z0-9_-]{6,40}$/.test(id) || !String(r.text || '').trim()) return;
-      var row = [now].concat(KEYS.map(function (key) { return clip_(r[key], LEN[key] || 40); }));
-      row[W - 1] = id;
-      if (at[id]) { sh.getRange(at[id], 1, 1, W).setNumberFormat('@').setValues([row]); upd++; }
-      else if (pend[id] !== undefined) add[pend[id]] = row;
-      else { pend[id] = add.length; add.push(row); }
-      got.push(id);
-    });
-    if (add.length) sh.getRange(last + 1, 1, add.length, W).setNumberFormat('@').setValues(add);
-    return out_({ ok: true, app: 'prompt-collect', got: got, added: add.length, updated: upd });
-  } finally { lock.releaseLock(); }
-}
-</script>
 
 <footer>
   <span><span class="pm"><b>P</b>.<b>R</b>.<b>O</b>.<b>M</b>.<b>P</b>.<b>T</b>.</span> 질문 수업 꾸러미 · 첫 화면 v1 · 2026.12</span>
@@ -730,19 +631,22 @@ function doPost(e) {
   function $(id){ return document.getElementById(id); }
   function toast(t){ var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role','status'); d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
 
-  /* 저절로 모으기의 연결(2026.12.15 (345)) — 선생님 시트의 웹 앱 번호와 선생님 열쇠만 이 기기에 둔다 */
-  var SITE = '';   /* 꾸러미 사이트 주소 — 깃허브에 올린 뒤 채움(내려받은 파일에서 「인터넷 주소로 열기」에 씀) */
+  /* 저절로 모으기(2026.12.15 (346)) — 이 기기에 연 수업(코드 · 공개 열쇠 · 비밀 열쇠 · 주제 · 반 이름)만 둔다 */
+  var SITE = 'https://jamesseo7942.github.io/prompt_class/';   /* 꾸러미 사이트 주소(2026.12.15 (345) 선생님 저장소 prompt_class) — 내려받은 파일 · 게시본에서 「인터넷 주소로 열기」에 씀 */
+  var RELAY = '';   /* 받는 자리(웹 앱) 번호 — 꾸러미를 만든 교사가 한 번 놓은 뒤 채움. 비어 있으면 「저절로 모으기」는 「준비 중」 */
   var hosted = /^https?:$/.test(location.protocol) && !framed;
-  var SKEY = 'prompt-kit-sink-v1', SK = {}, IDRE = /^AKfy[A-Za-z0-9_-]{20,120}$/;
-  try { SK = JSON.parse(localStorage.getItem(SKEY) || '{}') || {}; } catch(e){ SK = {}; }
-  function ssave(){ try { localStorage.setItem(SKEY, JSON.stringify(SK)); } catch(e){} }
+  var RELAY_RE = /^AKfy[A-Za-z0-9_-]{20,120}$/, ROOM_RE = /^[A-HJ-NP-Z2-9]{8}$/;
+  function relayUrl(){ return hosted && RELAY_RE.test(RELAY) ? 'https://script.google.com/macros/s/' + RELAY + '/exec' : ''; }
+  var RKEY = 'prompt-kit-rooms-v1', RM = { cur: '', list: [] };
+  try { var rr = JSON.parse(localStorage.getItem(RKEY) || 'null'); if (rr && Array.isArray(rr.list)) RM = rr; } catch(e){}
+  function rsave(){ try { localStorage.setItem(RKEY, JSON.stringify(RM)); } catch(e){} }
 
-  /* 탭 — 주소의 #로 고른다(책갈피 · 다시 열기에도 같은 탭). 선생님용 주소(#collect&s=…&k=…)면 연결을 이 기기에 넣고 주소에서 열쇠를 지운다 */
+  /* 탭 — 주소의 #로 고른다(책갈피 · 다시 열기에도 같은 탭). 선생님용 주소(#collect&r=코드&p=공개 열쇠&d=비밀 열쇠)면 그 수업을 이 기기에 넣고 주소에서 열쇠를 지운다 */
   function route(){
     var parts = (location.hash || '').slice(1).split('&'), h = parts[0];
     if (parts.length > 1) {
       var q = {}; parts.slice(1).forEach(function(kv){ var i = kv.indexOf('='); if (i > 0) { try { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch(e){} } });
-      if (q.s && IDRE.test(q.s) && /^[A-Za-z0-9]{8,40}$/.test(q.k || '')) { SK = { id: q.s, key: q.k, name: SK.id === q.s ? (SK.name || '') : '', cls: SK.cls || '', topic: SK.topic || '' }; ssave(); }
+      if (ROOM_RE.test(q.r || '') && /^[A-Za-z0-9_-]{80,100}$/.test(q.p || '') && /^[A-Za-z0-9_-]{40,50}$/.test(q.d || '')) addRoom({ code: q.r, pub: q.p, d: q.d, topic: '', cls: '', at: Date.now() }, true);
       try { history.replaceState(null, '', location.pathname + location.search + '#' + h); } catch(e){}
     }
     var v = VIEWS.indexOf(h) >= 0 ? h : null, sub = null;
@@ -847,7 +751,7 @@ function doPost(e) {
       topic: String(o.topic || '').trim(), text: String(o.text || '').replace(/\s+/g, ' ').trim(), guess: lv(o.guess), dx: lv(o.dx), fin: lv(o.fin),
       scope: (o.scope === '' || o.scope == null) ? null : n01(o.scope), E: n01(o.E), C: n01(o.C), rule: String(o.rule || ''),
       prev: String(o.prev || '').replace(/\s+/g, ' ').trim(), exp: String(o.exp || '').trim(), demo: o.demo ? 1 : 0,
-      id: String(o.id || ''), src: o.src === 'sheet' ? 'sheet' : '' };
+      id: String(o.id || ''), src: o.src === 'room' ? 'room' : '', room: String(o.room || '') };
   }
   function parseCSV(text){
     var rows = [], row = [], f = '', q = false;
@@ -893,7 +797,7 @@ function doPost(e) {
     }
     return out;
   }
-  function ckey(r){ return r.id ? 'id\u0001' + r.id : [r.cls, r.no, r.lesson, r.text, r.prev, r.guess, r.fin].join('\u0001'); }   /* 시트에서 온 기록은 기록 번호로(같은 질문을 두 번 써도 두 줄) */
+  function ckey(r){ return r.id ? 'id\u0001' + r.id : [r.cls, r.no, r.lesson, r.text, r.prev, r.guess, r.fin].join('\u0001'); }   /* 수업으로 온 기록은 기록 번호로(같은 질문을 두 번 써도 두 줄) */
   function addRecs(list, src){
     if (!list.some(function(r){ return r.demo; })) COL = COL.filter(function(r){ return !r.demo; });   /* 진짜 기록이 들어오면 보기 자료는 저절로 빠짐 */
     var have = {}; COL.forEach(function(r){ have[ckey(r)] = 1; });
@@ -1079,11 +983,22 @@ function doPost(e) {
   })();
   window.qrSvg = QR.svg;   /* 시험(site_test.js)이 여러 길이의 글로 QR을 읽어 보게 */
 
-  /* ── 저절로 모으기 (2026.12.15 (345)) — 선생님이 만든 구글 시트 하나에 학생 기록이 쌓이게 「우리 반 연결」.
-     이 화면은 그 시트의 웹 앱 번호와 선생님 열쇠만 이 기기에 둔다. 기록은 선생님 시트에만 — 이 꾸러미를 만든 사람에게는 아무것도 가지 않는다.
-     학생 쪽은 진단기가 반 링크(…#s=웹 앱 번호&c=반)로 열렸을 때만 보낸다. */
-  function execUrl(id){ return 'https://script.google.com/macros/s/' + id + '/exec'; }
-  function pickId(s){ s = String(s || '').trim(); var m = s.match(/\/s\/(AKfy[A-Za-z0-9_-]{20,120})\/(?:exec|dev)\b/); return m ? m[1] : (IDRE.test(s) ? s : ''); }
+  /* ── 저절로 모으기 (2026.12.15 (346)) — 선생님 「절차가 번거롭다 — 주제만 고르면 저절로」.
+     「수업 열기」를 누르면 이 기기에서 열쇠 한 쌍(ECDH P-256)을 만들고, 공개 열쇠(자물쇠)와 주제만 받는 자리에 맡겨 우리 반 코드를 받는다.
+     학생 진단기는 그 자물쇠로 기록을 잠가 보내고, 이 화면은 비밀 열쇠로 열어 표를 채운다. 비밀 열쇠는 이 기기(와 선생님용 주소)에만 있다.
+     받는 자리에는 잠긴 글만 7일 머문다 — 꾸러미를 만든 사람도 읽을 수 없다.
+     (347) 학생 진단기는 글이 아닌 숫자(번호 · 층 · ▣★◆ · 고쳐 썼는지)도 함께 보내, 꾸러미를 만든 교사의 시트 「한눈에」가 저절로 채워진다(선생님 「1번과 2번을 조합해서」). */
+  var TOPICS = [
+    { s: '과학 · 빛', t: '빛이 나아가는 길, 무엇이 궁금할까?', h: '관찰에서 생긴 궁금증을 「무엇을 알고 싶은가」로' },
+    { s: '사회 · 국토', t: '우리나라 산과 강, 좁혀서 물어보기', h: '「산 알려줘」 → 「동쪽에 높은 산이 많은 까닭」처럼' },
+    { s: '실과 · 데이터', t: 'AI는 무엇을 보고 답을 만들까?', h: '어디서 온 정보인지 묻고 조건을 붙이기' },
+    { s: '과학 · 용해', t: '물에 녹는 양, 실험과 맞춰 보기', h: 'AI가 말한 녹는 양을 우리 실험 결과와 견주기' },
+    { s: '사회 · 인권', t: '생활 속 인권, 무엇을 물어야 할까?', h: '사례를 묻는 질문을 따져 보고 고치기' },
+    { s: '우리 학교 · 환경', t: '우리 학교 분리배출, 더 잘하려면?', h: '우리 학교 · 동네의 일로 범위를 좁히기' }
+  ];
+  var TP = { t: '' };
+  function b64u(buf){ var a = new Uint8Array(buf), t = ''; for (var i = 0; i < a.length; i++) t += String.fromCharCode(a[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t){ t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function getJSON(url, opt){
     opt = opt || {};
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
@@ -1091,100 +1006,201 @@ function doPost(e) {
     opt.redirect = 'follow'; opt.credentials = 'omit';
     return fetch(url, opt).then(function(r){ return r.json(); }).then(function(o){ clearTimeout(to); return o; }, function(e){ clearTimeout(to); throw e; });
   }
+  function postJSON(url, body){ return getJSON(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); }
   function hhmm(){ var d = new Date(), z = function(x){ return (x < 10 ? '0' : '') + x; }; return z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()); }
-  function linkFor(){
-    var base = $('diagLink').href.split('#')[0];
-    return base + '#s=' + SK.id + (SK.cls ? '&c=' + encodeURIComponent(SK.cls) : '') + (SK.topic ? '&t=' + encodeURIComponent(SK.topic) : '');
+  function newCode(){ var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = crypto.getRandomValues(new Uint8Array(8)), t = ''; for (var i = 0; i < 8; i++) t += A[a[i] % 32]; return t; }
+  function codeShow(c){ return c.slice(0, 4) + '-' + c.slice(4); }
+  function fresh(r){ return Date.now() - (r.at || 0) < 7 * 864e5; }
+  function curRoom(){ for (var i = 0; i < RM.list.length; i++) if (RM.list[i].code === RM.cur) return RM.list[i]; return null; }
+  function addRoom(r, make){
+    var old = null; RM.list.forEach(function(x){ if (x.code === r.code) old = x; });
+    if (old) { r.topic = r.topic || old.topic; r.cls = r.cls || old.cls; r.at = old.at || r.at; }
+    RM.list = RM.list.filter(function(x){ return x.code !== r.code && fresh(x); }); RM.list.push(r); if (make) RM.cur = r.code; rsave();
   }
-  function paintLink(){
-    var L = linkFor(); $('classLink').value = L; $('linkOpen').href = L;
-    try { $('qr').innerHTML = QR.svg(L); } catch(e){ $('qr').textContent = '주소가 길어 QR을 만들지 못했습니다 — 주제를 줄여 주십시오.'; }
-    $('teachLink').value = location.href.split('#')[0] + '#collect&s=' + SK.id + '&k=' + SK.key;
+  function dUrl(){ return $('diagLink').href.split('#')[0]; }
+  function linkFor(r){ return dUrl() + '#r=' + r.code; }
+  function teachFor(r){ return location.href.split('#')[0] + '#collect&r=' + r.code + '&p=' + r.pub + '&d=' + r.d; }
+  function paintTopics(){
+    $('topicGrid').innerHTML = TOPICS.map(function(x, i){ return '<button type="button" data-i="' + i + '" aria-pressed="' + (TP.t === x.t ? 'true' : 'false') + '"><b>' + esc(x.t) + '</b><small>' + esc(x.s + ' — ' + x.h) + '</small></button>'; }).join('');
   }
-  function paintSink(){
-    var on = !!(SK.id && SK.key);
-    $('autoWhere').hidden = hosted;
-    $('autoSetup').hidden = on || !hosted;
-    $('autoOn').hidden = !on || !hosted;
+  $('topicGrid').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    var x = TOPICS[+b.getAttribute('data-i')]; TP.t = TP.t === x.t ? '' : x.t; $('topicOwn').value = ''; paintTopics();
+  });
+  $('topicOwn').addEventListener('input', function(){ TP.t = this.value.trim(); paintTopics(); });
+  /* (348) 질문 글 나누기 — 끄면 숫자만(347). 받는 자리는 수업마다 이 표시를 지켜, 끈 수업의 글은 받지 않는다 */
+  $('roomShare').addEventListener('change', function(){
+    $('roomWhat').innerHTML = this.checked
+      ? '학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와 <b>누가 썼는지 모르게 가린 질문 글</b>이 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.'
+      : '학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 글이 아닌 <b>숫자</b>(학생 수 · 질문 수 · 층)만 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.';
+  });
+  function paintPast(){
+    var past = RM.list.filter(function(x){ return x.code !== RM.cur && fresh(x); }).reverse();
+    $('pastBox').hidden = !past.length;
+    $('pastList').innerHTML = past.map(function(x){
+      return '<div class="inrow" style="align-items:center"><span class="small" style="flex:1 1 200px">' + esc(codeShow(x.code)) + ' · ' + esc(x.topic || '주제 없음') + (x.cls ? ' · ' + esc(x.cls) : '') + ' · ' + esc(new Date(x.at).toLocaleDateString('ko-KR')) + '</span><button class="btn sec" type="button" data-code="' + x.code + '">다시 열기</button></div>';
+    }).join('');
+  }
+  var fileOpen = false;
+  $('fileUnfold').addEventListener('click', function(){ fileOpen = true; $('filePanel').classList.remove('fold'); $('fileFold').hidden = true; });
+  $('pastList').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-code]') : null; if (!b) return;
+    RM.cur = b.getAttribute('data-code'); rsave(); paintRoom(); roomLoad();
+  });
+  function paintRoom(){
+    var url = relayUrl(), r = curRoom();
+    $('autoWhere').hidden = !!url;
+    $('roomPick').hidden = !url || !!r;
+    $('roomOn').hidden = !url || !r;
     if (!hosted) {
-      $('autoWhere').innerHTML = framed ? '미리 보기 화면입니다. <b>우리 반 연결</b>은 꾸러미를 인터넷 주소로 열어서 하십시오.'
-        : '<b>저절로 모으기</b>는 꾸러미를 <b>인터넷 주소</b>로 열었을 때 씁니다. 내려받은 파일은 기기마다 따로 열려 반 링크를 만들 수 없으니, 아래 「파일이나 글로 모으기」를 쓰십시오.'
-          + (SITE ? ' <a href="' + SITE + '#collect">인터넷 주소로 열기</a>' : '');
+      $('autoWhere').innerHTML = (framed ? '미리 보기 화면입니다. <b>저절로 모으기</b>는 꾸러미를 <b>인터넷 주소</b>로 열어서 하십시오.'
+        : '<b>저절로 모으기</b>는 꾸러미를 <b>인터넷 주소</b>로 열었을 때 씁니다. 내려받은 파일에서는 아래 「파일이나 글로 모으기」를 쓰십시오.')
+        + (SITE ? ' <a href="' + SITE + '#collect" target="_blank" rel="noopener">인터넷 주소로 열기</a>' : '');
       $('collect').appendChild($('autoPanel'));   /* 내려받은 파일에서는 「파일이나 글로 모으기」와 표가 먼저, 이 안내는 맨 아래 */
       return;
     }
     $('siteKit').hidden = false;
-    if (!on) return;
-    $('sinkName').textContent = SK.name || '구글 시트';
-    if (document.activeElement !== $('linkCls')) $('linkCls').value = SK.cls || '';
-    if (document.activeElement !== $('linkTopic')) $('linkTopic').value = SK.topic || '';
-    paintLink();
+    var fold = !!url && !fileOpen;
+    $('filePanel').classList.toggle('fold', fold); $('fileFold').hidden = !fold;
+    if (url) $('collect').appendChild($('filePanel'));   /* 저절로 모으기를 쓰면 표가 수업 코드 바로 아래, 접은 파일 넣기는 맨 아래 */
+    if (!url) { $('autoWhere').innerHTML = '<b>저절로 모으기</b>를 준비하고 있습니다. 그동안은 아래 「파일이나 글로 모으기」를 쓰십시오.'; return; }
+    paintPast();
+    if (!r) return;
+    $('roomCode').textContent = codeShow(r.code);
+    $('roomTopic').textContent = r.topic || '(주제 없음)';
+    $('roomClsShow').textContent = (r.cls ? ' · ' + r.cls : '') + (r.share === 1 ? ' · 질문 글 나눔 켬(누가 썼는지 모르게)' : r.share === 0 ? ' · 질문 글 나눔 끔' : '');
+    $('roomNote').innerHTML = r.share === 1
+      ? '학생 글은 <b>잠긴 채</b> 받는 자리에 7일 동안 머문 뒤 저절로 지워집니다. 여는 열쇠는 <b>이 기기에만</b> 있어서, 이 꾸러미를 만든 사람도 읽을 수 없습니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와, 번호 · 반 · 학교 · 시각 없이 <b>가린 질문 글</b>이 갑니다.'
+      : '학생 글은 <b>잠긴 채</b> 받는 자리에 7일 동안 머문 뒤 저절로 지워집니다. 여는 열쇠는 <b>이 기기에만</b> 있어서, 이 꾸러미를 만든 사람도 읽을 수 없습니다. 꾸러미를 만든 교사에게는 <b>글이 아닌 숫자</b>(학생 수 · 질문 수 · 층)만 갑니다.';
+    $('dAddr').textContent = dUrl().replace(/^https?:\/\//, '');
+    var L = linkFor(r); $('linkOpen').href = L;
+    try { $('qr').innerHTML = QR.svg(L); } catch(e){ $('qr').textContent = ''; }
+    $('teachLink').value = teachFor(r);
   }
-  function sinkFail(why){
-    $('sinkMsg').innerHTML = why === 'addr' ? '「…/exec」로 끝나는 <b>웹 앱 주소</b>를 붙여 넣어 주십시오(Apps Script 「배포 › 배포 관리」에서 다시 볼 수 있습니다).'
-      : why === 'app' ? '그 주소의 코드가 이 꾸러미의 코드가 아닙니다. 2번의 「코드 복사」로 다시 붙여 넣고 저장한 뒤 <b>새 배포</b>를 해 주십시오.'
-      : '연결하지 못했습니다. ① 배포할 때 액세스 권한을 <b>모든 사용자</b>로 했는지 ② 「액세스 승인」에서 「허용」까지 눌렀는지 보십시오. 학교 계정에 「모든 사용자」가 없으면 개인 구글 계정으로 만드시면 됩니다.';
+  $('roomOpen').addEventListener('click', function(){
+    var url = relayUrl(), b = this; if (!url) return;
+    if (!window.crypto || !crypto.subtle) { $('roomMsg').textContent = '이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주십시오.'; return; }
+    var topic = TP.t, cls = $('roomCls').value.trim(), share = $('roomShare').checked ? 1 : 0, C = crypto.subtle, pub = '', d = '', tries = 0;
+    b.disabled = true; $('roomMsg').textContent = '수업을 여는 중…';
+    C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey'])
+      .then(function(k){ return Promise.all([C.exportKey('raw', k.publicKey), C.exportKey('jwk', k.privateKey)]); })
+      .then(function(x){
+        pub = b64u(x[0]); d = x[1].d;
+        var go = function(){
+          var code = newCode(); tries++;
+          return postJSON(url, { a: 'open', r: code, pub: pub, topic: topic, share: share }).then(function(o){
+            if (o && o.ok) return code;
+            if (o && o.err === 'taken' && tries < 4) return go();
+            throw (o && o.err) || 'net';
+          });
+        };
+        return go();
+      })
+      .then(function(code){
+        addRoom({ code: code, pub: pub, d: d, topic: topic, cls: cls, share: share, at: Date.now() }, true);
+        $('roomMsg').textContent = ''; paintRoom(); roomLoad(true);
+        $('roomLive').textContent = '수업을 열었습니다 — 학생이 기록하면 여기에 저절로 들어옵니다(20초마다 확인).';
+        toast('수업을 열었습니다. QR을 띄우거나 코드를 알려 주십시오.');
+      })
+      .catch(function(e){ $('roomMsg').textContent = e === 'busy' ? '받는 자리가 붐빕니다. 잠시 뒤 다시 눌러 주십시오.' : '받는 자리에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주십시오.'; })
+      .then(function(){ b.disabled = false; });
+  });
+  /* 여는 쪽 — 비밀 열쇠(이 기기)와 학생 기기의 한때 공개 열쇠로 AES 열쇠를 다시 만든다. 열리지 않는 글은 건너뜀 */
+  var KC = {};
+  function privKey(r){
+    if (KC['p' + r.code]) return KC['p' + r.code];
+    var raw = unb64u(r.pub);
+    return (KC['p' + r.code] = crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: b64u(raw.slice(1, 33)), y: b64u(raw.slice(33, 65)), d: r.d, ext: true },
+      { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']));
   }
-  $('gsCopy').addEventListener('click', function(){
-    var t = $('gsCode').textContent.replace(/^\s+/, ''), done = function(){ toast('코드를 복사했습니다. Apps Script 창에 붙여 넣으십시오.'); };
-    var fb = function(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} ta.remove(); if (ok) done(); else toast('복사하지 못했습니다. 다른 브라우저(크롬 · 엣지)로 열어 주십시오.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
-  });
-  $('sinkGo').addEventListener('click', function(){
-    var id = pickId($('sinkIn').value), b = this;
-    if (!id) { sinkFail('addr'); return; }
-    $('sinkMsg').textContent = '연결하는 중…'; b.disabled = true;
-    getJSON(execUrl(id) + '?a=claim').then(function(o){
-      if (!o || o.app !== 'prompt-collect' || !o.ok) throw 'app';
-      SK = { id: id, key: o.key || '', name: o.sheet || '', cls: SK.cls || '', topic: SK.topic || '' }; ssave();
-      if (!o.key) { $('keyRow').hidden = false; $('sinkMsg').innerHTML = '이 시트는 이미 연결된 적이 있습니다. 시트의 <b>「안내」 탭</b>에 있는 <b>선생님 열쇠</b>를 넣어 주십시오.'; $('keyIn').focus(); return; }
-      $('sinkMsg').textContent = ''; paintSink(); sheetLoad(); toast('연결했습니다. 반 링크를 학생에게 주십시오.');
-    }).catch(function(e){ sinkFail(e === 'app' ? 'app' : 'net'); }).then(function(){ b.disabled = false; });
-  });
-  $('keyGo').addEventListener('click', function(){
-    var k = $('keyIn').value.trim();
-    if (!SK.id || !/^[A-Za-z0-9]{8,40}$/.test(k)) { $('sinkMsg').textContent = '「안내」 탭의 선생님 열쇠(영문과 숫자)를 그대로 넣어 주십시오.'; return; }
-    SK.key = k; ssave(); $('keyRow').hidden = true; $('sinkMsg').textContent = ''; paintSink(); sheetLoad();
-  });
-  ['linkCls', 'linkTopic'].forEach(function(id){ $(id).addEventListener('input', function(){ SK[id === 'linkCls' ? 'cls' : 'topic'] = this.value.trim(); ssave(); paintLink(); }); });
+  function aesFor(r, e){
+    var k = r.code + '|' + e;
+    if (KC[k]) return KC[k];
+    return (KC[k] = Promise.all([privKey(r), crypto.subtle.importKey('raw', unb64u(e), { name: 'ECDH', namedCurve: 'P-256' }, false, [])])
+      .then(function(x){ return crypto.subtle.deriveKey({ name: 'ECDH', public: x[1] }, x[0], { name: 'AES-GCM', length: 256 }, false, ['decrypt']); }));
+  }
+  function openBlob(r, b){
+    var p = String(b || '').split('.');
+    if (p.length !== 3) return Promise.resolve(null);
+    return aesFor(r, p[0]).then(function(k){ return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(p[1]) }, k, unb64u(p[2])); })
+      .then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); })
+      .catch(function(){ return null; });
+  }
+  var roomBusy = false;
+  function roomLoad(quiet){
+    var url = relayUrl(), r = curRoom();
+    if (!url || !r || roomBusy) return;
+    roomBusy = true; if (!quiet) $('roomLive').textContent = '확인하는 중…';
+    var meta = r.topic ? Promise.resolve() : getJSON(url + '?a=room&r=' + r.code).then(function(o){ if (o && o.ok && o.topic) { r.topic = o.topic; rsave(); paintRoom(); } }, function(){});
+    meta.then(function(){ return getJSON(url + '?a=get&r=' + r.code); })
+      .then(function(o){
+        if (!o || o.app !== 'prompt-relay') throw 'net';
+        if (!o.ok) throw (o.err === 'room' ? 'room' : 'net');
+        return Promise.all((o.recs || []).map(function(x){
+          return openBlob(r, x.b).then(function(p){ if (!p || typeof p !== 'object') return null; p.id = x.id; p.src = 'room'; p.room = r.code; p.cls = r.cls || ''; return rec(p); });
+        }));
+      })
+      .then(function(list){
+        var good = list.filter(Boolean), badN = list.length - good.length, who = {};
+        COL = COL.filter(function(x){ return !(x.src === 'room' && x.room === r.code); });
+        if (good.length) addRecs(good); else { csave(); paintCol(); }
+        good.forEach(function(x){ who[x.no] = 1; });
+        $('roomLive').textContent = (good.length ? '학생 ' + Object.keys(who).length + '명 · 질문 ' + good.length + '개' : '아직 들어온 질문이 없습니다')
+          + ' — ' + hhmm() + ' 확인 (이 탭을 열어 두면 20초마다 저절로)' + (badN ? ' · 이 기기의 열쇠로 열리지 않는 글 ' + badN + '개' : '');
+      })
+      .catch(function(e){
+        $('roomLive').textContent = e === 'room' ? '받는 자리에 이 수업이 없습니다(7일이 지나 지워졌을 수 있습니다). 「수업 닫기」 뒤 새로 여십시오.'
+          : '받는 자리를 읽지 못했습니다(' + hhmm() + '). 인터넷이 되면 저절로 다시 읽습니다.';
+      })
+      .then(function(){ roomBusy = false; });
+  }
+  $('roomRead').addEventListener('click', function(){ roomLoad(); });
   $('linkCopy').addEventListener('click', function(){
-    var t = $('classLink').value, done = function(){ toast('반 링크를 복사했습니다. 학급 게시판 · 클래스룸에 붙여 넣으십시오.'); };
-    var fb = function(){ var o = $('classLink'); o.focus(); o.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} if (ok) done(); else toast('주소를 골라 두었습니다. 길게 눌러 「복사」를 고르십시오.'); };
+    var r = curRoom(); if (!r) return;
+    var t = linkFor(r), done = function(){ toast('반 링크를 복사했습니다. 학급 게시판 · 클래스룸에 붙여 넣으십시오.'); };
+    var fb = function(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} ta.remove(); if (ok) done(); else toast('복사하지 못했습니다. 코드를 칠판에 적어 주십시오.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
   });
   $('qrBig').addEventListener('click', function(){
-    var o = document.createElement('div'); o.className = 'qrfull'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', '반 링크 QR');
-    o.innerHTML = '<p>카메라로 찍어 진단기를 열어요</p><div>' + QR.svg($('classLink').value) + '</div><small>' + esc($('classLink').value) + '</small><small>아무 곳이나 누르면 닫힙니다</small>';
+    var r = curRoom(); if (!r) return;
+    var o = document.createElement('div'); o.className = 'qrfull'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', '반 QR과 코드');
+    o.innerHTML = '<p>카메라로 찍거나, 진단기를 열고 코드를 넣어요</p><div>' + QR.svg(linkFor(r)) + '</div><span class="bigcode">' + codeShow(r.code) + '</span><small>' + esc(dUrl()) + '</small><small>아무 곳이나 누르면 닫힙니다</small>';
     o.addEventListener('click', function(){ o.remove(); }); document.body.appendChild(o);
   });
-  $('sinkOff').addEventListener('click', function(){
-    if (this.getAttribute('data-armed') !== '1') { this.setAttribute('data-armed', '1'); this.textContent = '한 번 더 누르면 이 기기에서 끊습니다'; var b = this; setTimeout(function(){ b.removeAttribute('data-armed'); b.textContent = '이 기기에서 연결 끊기'; }, 3000); return; }
-    this.removeAttribute('data-armed'); this.textContent = '이 기기에서 연결 끊기';
-    SK = {}; ssave(); COL = COL.filter(function(r){ return r.src !== 'sheet'; }); csave(); paintCol(); paintSink();
-    $('sinkMsg').textContent = '이 기기에서 연결을 끊었습니다. 시트와 학생 기록은 그대로 있습니다.';
+  $('roomClose').addEventListener('click', function(){
+    if (this.getAttribute('data-armed') !== '1') { this.setAttribute('data-armed', '1'); this.textContent = '한 번 더 누르면 닫습니다'; var b = this; setTimeout(function(){ b.removeAttribute('data-armed'); b.textContent = '수업 닫기'; }, 3000); return; }
+    this.removeAttribute('data-armed'); this.textContent = '수업 닫기';
+    RM.cur = ''; rsave(); TP.t = ''; $('topicOwn').value = ''; paintTopics(); paintRoom();
+    $('roomMsg').textContent = '수업을 닫았습니다. 표는 그대로 있습니다 — 7일 안에는 「지난 수업 다시 열기」로 다시 볼 수 있습니다.';
   });
-  var sheetBusy = false;
-  function sheetLoad(quiet){
-    if (!hosted || !SK.id || !SK.key || sheetBusy) return;
-    sheetBusy = true; if (!quiet) $('sheetMsg').textContent = '시트를 읽는 중…';
-    getJSON(execUrl(SK.id) + '?a=read&k=' + encodeURIComponent(SK.key)).then(function(o){
-      if (!o || o.app !== 'prompt-collect') throw 'net';
-      if (!o.ok) throw (o.err === 'key' ? 'key' : 'net');
-      var list = (o.recs || []).map(function(x){ x.src = 'sheet'; return rec(x); });
-      COL = COL.filter(function(r){ return r.src !== 'sheet'; });
-      if (list.length) addRecs(list); else { csave(); paintCol(); }
-      var who = {}; list.forEach(function(r){ who[r.cls + '|' + r.no] = 1; });
-      $('sheetMsg').textContent = '시트에서 읽음 — 학생 ' + Object.keys(who).length + '명 · 질문 ' + list.length + '개 · ' + hhmm() + ' (이 탭을 열어 두면 20초마다 저절로 다시 읽습니다)';
-    }).catch(function(e){
-      $('sheetMsg').textContent = e === 'key' ? '선생님 열쇠가 맞지 않습니다. 시트의 「안내」 탭에 있는 열쇠로 다시 연결해 주십시오.' : '시트를 읽지 못했습니다(' + hhmm() + '). 인터넷이 되면 저절로 다시 읽습니다.';
-    }).then(function(){ sheetBusy = false; });
+  setInterval(function(){ if ($('collect').classList.contains('on') && !document.hidden) roomLoad(true); }, 20000);
+  window.addEventListener('hashchange', function(){ if ($('collect').classList.contains('on')) roomLoad(true); });
+
+  /* 회신 — 「바로 보내기」(인터넷 주소로 열었을 때). 고르고 쓴 것 · 이 기기의 표에서 센 학생 수 · 질문 수(숫자만) · 연 수업의 주제만 간다 */
+  function replyStats(){
+    var real = COL.filter(function(r){ return !r.demo; }), who = {}, tp = {};
+    real.forEach(function(r){ who[r.cls + '|' + r.no] = 1; });
+    RM.list.filter(fresh).forEach(function(x){ if (x.topic) tp[x.topic] = 1; });
+    return { ns: Object.keys(who).length, nq: real.length, topic: Object.keys(tp).join(' / ') };
   }
-  $('sheetRead').addEventListener('click', function(){ sheetLoad(); });
-  setInterval(function(){ if ($('collect').classList.contains('on') && !document.hidden) sheetLoad(true); }, 20000);
-  window.addEventListener('hashchange', function(){ if ($('collect').classList.contains('on')) sheetLoad(true); });
-  paintSink();
+  $('sendBtn').addEventListener('click', function(){
+    var url = relayUrl(), b = this;
+    if (!url) return;
+    if (!(S.r1 + S.r2 + S.r3).trim() && !S.use) { toast('한 줄이라도 적거나, 써 본 정도를 골라 주십시오.'); return; }
+    if (PRIV.test([S.r1, S.r2, S.r3].join(' '))) { toast('학교 이름이나 학생 번호처럼 보이는 말을 빼고 보내 주십시오.'); return; }
+    var st = replyStats();
+    b.disabled = true; $('sendMsg').textContent = '보내는 중…';
+    postJSON(url, { a: 'reply', use: S.use, grade: S.grade, r1: S.r1, r2: S.r2, r3: S.r3, topic: st.topic, ns: st.ns, nq: st.nq })
+      .then(function(o){ if (!o || !o.ok) throw 'x'; S.sentAt = new Date().toISOString(); save(); $('sendMsg').textContent = '보냈습니다. 고맙습니다(' + hhmm() + ').'; toast('보냈습니다. 고맙습니다.'); })
+      .catch(function(){ $('sendMsg').textContent = '보내지 못했습니다. 「글 복사하기」로 자료실 댓글에 붙이거나 메일로 보내 주십시오.'; })
+      .then(function(){ b.disabled = false; });
+  });
+  if (relayUrl()) { $('sendBtn').hidden = false; $('sendNote').hidden = false; $('copyBtn').classList.add('sec'); }
+
+  paintTopics();
+  paintRoom();
   paintCol();
-  if ($('collect').classList.contains('on')) sheetLoad();
+  if ($('collect').classList.contains('on')) roomLoad();
 })();
 </script>
 </body></html>
