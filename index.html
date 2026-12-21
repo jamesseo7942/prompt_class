@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 배포 꾸러미 2026-12-17 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
+<!-- 배포 꾸러미 2026-12-21 · 원본은 게시본(이 파일을 고치지 말고 게시본을 고친 뒤 다시 만들 것) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -633,7 +633,7 @@
 
   /* 저절로 모으기(2026.12.15 (346)) — 이 기기에 연 수업(코드 · 공개 열쇠 · 비밀 열쇠 · 주제 · 반 이름)만 둔다 */
   var SITE = 'https://jamesseo7942.github.io/prompt_class/';   /* 꾸러미 사이트 주소(2026.12.15 (345) 선생님 저장소 prompt_class) — 내려받은 파일 · 게시본에서 「인터넷 주소로 열기」에 씀 */
-  var RELAY = '';   /* 받는 자리(웹 앱) 번호 — 꾸러미를 만든 교사가 한 번 놓은 뒤 채움. 비어 있으면 「저절로 모으기」는 「준비 중」 */
+  var RELAY = 'AKfycbxGxex6pkECwHLnwbuKSujsdGYfCHUXpxdZe7wsB0E96OLyaBwV7EcE7ZAzSpa7d1Phig';   /* 받는 자리(웹 앱) 번호 — 꾸러미를 만든 교사가 한 번 놓은 뒤 채움. 비어 있으면 「저절로 모으기」는 「준비 중」 */
   var hosted = /^https?:$/.test(location.protocol) && !framed;
   var RELAY_RE = /^AKfy[A-Za-z0-9_-]{20,120}$/, ROOM_RE = /^[A-HJ-NP-Z2-9]{8}$/;
   function relayUrl(){ return hosted && RELAY_RE.test(RELAY) ? 'https://script.google.com/macros/s/' + RELAY + '/exec' : ''; }
