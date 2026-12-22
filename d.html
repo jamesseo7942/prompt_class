@@ -1512,7 +1512,7 @@ function paintPrev(){
   document.getElementById('qLab').textContent = prev ? '고친 질문을 써요' : '궁금한 것을 질문으로 써요';
   document.getElementById('scopeHelp').classList.toggle('hide', !prev);   /* 범위를 좁히는 말은 고쳐 쓸 때 — 처음 질문은 내 말로 먼저 */
   document.getElementById('topicMore').classList.toggle('hide', !!prev || !topicOf((MEM.setup||{}).topic) || !(MEM.setup||{}).no);
-  document.getElementById('topicPick').classList.toggle('hide', !!prev || !!(roomOf() && roomOf().topic));
+  document.getElementById('topicPick').classList.toggle('hide', !!prev || PRE != null || !!(roomOf() && roomOf().topic));
   paintGuide();
   if(prev) b.innerHTML = '<b class="k">고치기 전 질문</b><div class="q">'+esc(prev.text)+'</div><a href="#" onclick="fresh();return false" style="font-size:15px;color:var(--sub)">다른 질문을 새로 쓸래요</a>';
 }
@@ -1543,7 +1543,7 @@ function paintBand(){
   chipsInto('scopeWords', x ? x.w : SCOPEW, true);
   chipsInto('askWords', ASKW, false);
   if(band.last !== g){ band.last = g; document.getElementById('askHelp').open = g === '34'; document.getElementById('expBox').open = g === '56' && !guideOf(); }
-  var own = !(roomOf() && roomOf().topic);   /* 선생님이 연 수업의 주제가 아니면 학생이 고를 수 있음 */
+  var own = PRE == null && !(roomOf() && roomOf().topic);   /* 선생님이 연 수업의 주제(미리 보기도)가 아니면 학생이 고를 수 있음 */
   document.getElementById('topicPick').classList.toggle('hide', !own || !!prev);
   document.getElementById('topicBtn').className = s.topic ? 'link' : 'link big';
   document.getElementById('topicBtn').textContent = s.topic ? '다른 주제 고르기' : '무엇을 물어볼지 모르겠어요 — 주제 고르기';
