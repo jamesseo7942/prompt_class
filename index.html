@@ -11,6 +11,7 @@
      2026.12.22 (350) 선생님 「가독성이 떨어진다 · 처음 보는 선생님과 학생이 쉽게 · 왜 하는지 알기 쉽게 · 주제를 다양하고 자세하게」 — 맨 위에 선생님 길과 학생 길, 세 걸음, 「왜 하나요」,
      학년(3 · 4 / 5 · 6)에 맞춘 보기, 주제 24가지와 도움말. 글자는 바탕 17.5px · 가장 작은 글 15px 안팎.
      2026.12.22 (354) 선생님 「클릭 한 번으로 모든 것이 준비된 사이트면 좋겠어」 — 맨 위에 「수업 시작」, 칠판에 띄워 「다음」만 누르는 수업 화면 열 장(#deck).
+     2026.12.22 (356) 선생님 「주제를 선택하면 자동으로 학생 페이지도 수업에 맞게」 — 학생 화면(11)에 주제마다 따라 쓰기 길잡이. 여기에는 「학생 화면 보기」(수업을 열지 않음 · 질문진단기.html#v=주제 차례)와 수업 화면의 같은 말.
      색은 학생 자료와 같은 남색과 층의 네 색(좋고 나쁨으로 읽히는 빨강 · 초록 짝을 쓰지 않음), 글꼴은 기기에 깔린 한글 글꼴. */
   :root{
     --bg:#f2f5f9; --surface:#ffffff; --ink:#17222c; --sub:#53616e; --line:#d4dce5;
@@ -400,7 +401,7 @@
     <p>이야기 · AI에게 물을 두 질문 · 맞혀 보기 · 우리 반 QR이 모두 채워져 있습니다. 칠판에 띄우고 <b>「다음」</b>만 누르십시오.</p>
     <div class="gsw" role="group" aria-label="학년 고르기"><span>우리 반은</span><button type="button" data-g="34">3 · 4학년</button><button type="button" data-g="56">5 · 6학년</button><a href="#collect">주제 12가지 모두 보기</a></div>
     <div class="hcard"><i id="heroE" aria-hidden="true"></i><div><small id="heroS"></small><b id="heroT"></b><span id="heroH"></span></div></div>
-    <div class="btnrow"><button class="btn big" type="button" id="heroGo">수업 시작</button><button class="btn sec big" type="button" id="heroNext">다른 주제</button><button class="btn sec big" type="button" id="heroSee">먼저 넘겨 보기</button></div>
+    <div class="btnrow"><button class="btn big" type="button" id="heroGo">수업 시작</button><button class="btn sec big" type="button" id="heroNext">다른 주제</button><button class="btn sec big" type="button" id="heroSee">먼저 넘겨 보기</button><a class="btn sec big" id="heroKid" href="d.html" target="_blank" rel="noopener">학생 화면 보기</a></div>
     <div class="btnrow"><button class="btn" type="button" id="heroCont" hidden></button></div>
     <p class="small" id="heroWhat" style="margin:10px 0 0"></p>
   </div>
@@ -410,7 +411,7 @@
     <ol class="go3">
       <li id="go1"><i>1</i><div><b>「수업 시작」 누르기</b><span>수업 화면과 우리 반 QR이 저절로 생깁니다. 준비할 것이 없습니다.</span></div></li>
       <li id="go2"><i>2</i><div><b>「다음」만 누르기</b><span>말할 글과 남은 시간이 화면에 나옵니다. 이야기에서 나눔까지 열 장입니다.</span></div></li>
-      <li id="go3"><i>3</i><div><b>아이들은 따라 하기</b><span>QR을 찍고 번호를 누르면 끝입니다. 다음에 할 일을 학생 화면이 하나씩 알려 줍니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
+      <li id="go3"><i>3</i><div><b>아이들은 따라 하기</b><span>QR을 찍고 번호를 누르면 고르신 주제의 화면이 나옵니다. 그림을 하나 고르고, 묻는 말을 고르고, 빈칸에 제 말을 넣으면 질문이 됩니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
     </ol>
   </div>
 
@@ -511,7 +512,7 @@
     <p class="small">눌러서 표시해 두면 이 기기에 남습니다.</p>
     <ul class="check">
       <li><label><input type="checkbox" id="prep2"><span><b>「먼저 넘겨 보기」로 열 장을 한 번 넘겨 봅니다(2분).</b><small>수업이 열리지 않으니 몇 번이든 눌러 보셔도 됩니다.</small></span></label></li>
-      <li><label><input type="checkbox" id="prep1"><span><b>학생 화면도 한 번 해 봅니다(2분).</b><small>질문 하나를 쓰고, 층을 고르고, 고쳐 써 보십시오. 아이들이 어디서 멈출지 보입니다. 인터넷이 안 되는 교실이면 <b>질문진단기.html</b>을 학생 기기에 저장해 두십시오.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep1"><span><b>학생 화면도 한 번 해 봅니다(2분).</b><small>첫 화면의 <b>「학생 화면 보기」</b>를 누르면 고르신 주제의 화면이 열립니다. 질문 하나를 쓰고, 층을 고르고, 고쳐 써 보십시오. 쓴 글은 남지 않습니다. 인터넷이 안 되는 교실이면 <b>질문진단기.html</b>을 학생 기기에 저장해 두십시오.</small></span></label></li>
       <li><label><input type="checkbox" id="prep3"><span><b>우리아이AI가 학교에서 열리는지 봅니다(1분).</b><small>수업 화면 셋째 장의 <b>「복사하고 우리아이AI 열기」</b>를 누르면 질문이 복사되고 울산교육청의 AI가 새 창으로 열립니다. 가입은 없습니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep4"><span><b>기기가 모자라면 자기점검 카드를 인쇄합니다.</b><small>모둠에 한 대만 있어도 됩니다. 질문은 각자 공책에 쓰고 입력만 돌아가며 합니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep5"><span><b>(내려받은 파일로 할 때만) 학생이 기록을 낼 곳을 정합니다.</b><small>클래스룸 과제, 공유 폴더, 학급 게시판처럼 쓰시던 곳 하나면 됩니다. QR로 하는 반은 저절로 모이니 정하지 않아도 됩니다.</small></span></label></li>
@@ -1344,8 +1345,8 @@ var TOPICS = [
       + '<dt>첫 5분</dt><dd>AI에게 물을 두 질문입니다. 단추를 누르면 질문이 복사되고 우리아이AI가 새 창으로 열립니다. <b>맨 아래 칸에 붙여 넣고</b> 보내십시오. 두 창을 번갈아 보여 주시면 됩니다.'
       + askTwo(x).map(function(q, n){ return '<div class="askrow"><b>' + (n ? '②' : '①') + ' “' + esc(q) + '”</b><button class="btn" type="button" data-ask="' + esc(q) + '" data-w="' + (n + 1) + '">복사하고 우리아이AI 열기</button></div>'; }).join('')
       + '<button class="btn quiet" type="button" data-copy="' + esc(askTwo(x).join(' / ')) + '">다른 AI를 쓰시면 — 두 질문 복사</button></dd>'
-      + '<dt>학생 화면</dt><dd>' + esc(x.d) + '<div class="ws" style="margin-top:6px">' + x.n.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
-      + '<dt>붙일 말</dt><dd><div class="ws">' + x.w.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
+      + '<dt>학생 화면</dt><dd>주제를 고르시면 학생 화면도 이 주제로 바뀝니다. 아래 다섯 가운데 하나를 고르고, 묻는 말을 고르고, 빈칸에 제 말을 넣어 질문을 만듭니다.' + (framed ? '' : ' <a href="' + dUrl() + '#v=' + TOPICS.indexOf(x) + '" target="_blank" rel="noopener"><b>이 주제의 학생 화면 보기</b></a>') + '<br><span class="small">“' + esc(x.d) + '”</span><div class="ws" style="margin-top:6px">' + x.n.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
+      + '<dt>붙일 말</dt><dd><div class="ws">' + x.w.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div><span class="small">고쳐 쓸 때는 아이가 쓴 질문에 맞는 말 셋이 학생 화면에 나옵니다.</span></dd>'
       + '<dt>보기 질문</dt><dd><ul class="qs">' + x.l.map(function(q, i){ return '<li><span class="lvl l' + i + '">' + i + '층</span>' + esc(q) + '</li>'; }).join('') + '</ul><span class="small">선생님께만 보입니다. 아이들이 막힐 때 하나만 들려주십시오.</span></dd>'
       + (x.c ? '<dt>살필 점</dt><dd>' + esc(x.c) + '</dd>' : '') + '</dl></div>';
   }
@@ -1695,11 +1696,11 @@ var TOPICS = [
       y ? '“0층은 무엇을 묻는지 모르겠는 질문이에요. ‘잠 알려 줘’처럼요.”' : '“0층은 무엇을, 어디까지 묻는지 안 정해진 질문이에요.”', y ? '네 층을 다 외우지 않아도 됩니다. 0층과 1층이 어떻게 다른지만 알면 시작할 수 있습니다.' : '보기 질문을 한 줄씩 함께 읽으십시오.'];
     if (i === 5) { var q = quizOf(); return ['<h2 class="dcen">몇 층일까요? <small style="font-size:.6em;font-weight:700;color:var(--sub)">손가락으로 0 · 1 · 2 · 3</small></h2><div class="quiz' + (q.length === 3 ? ' n3' : '') + '">' + q.map(function(k){ return '<button type="button" data-lv="' + k[1] + '">“' + esc(k[0]) + '”<span>눌러서 확인하기</span></button>'; }).join('') + '</div>',
       '“하나, 둘, 셋 하면 손가락으로 몇 층인지 들어 봐요.”', '다르게 든 아이에게 까닭을 물어본 뒤 카드를 누르십시오. 생각이 다른 것이 좋은 이야깃거리입니다.']; }
-    if (i === 6) return ['<div class="d2"><div><h2>✏️ 내 질문 쓰기 — ' + (y ? '두' : '네') + ' 개</h2><ol class="dlist"><li><span>궁금한 것을 <b>질문</b>으로 써요</span></li><li><span>몇 층일지 <b>내가 먼저</b> 골라요</span></li><li><span>「<b>확인해 보기</b>」를 누르고 마지막 층을 정해요</span></li>' + (ai ? '<li><span>🤖 <b>하나만</b> 골라 우리아이AI에게 물어봐요 <small>새 창 맨 아래 칸에 붙여넣기</small></span></li>' : '') + '</ol>' + live('n') + '</div>' + qrBox(true) + '</div>',
-      '“먼저 몇 층일 것 같은지 골라 보세요.”', '꼭 지킬 하나 — 확인하기 전에 층을 먼저 고르게 하십시오.' + (x ? ' <details><summary>막힌 아이에게 들려줄 질문 하나</summary>' + esc(x.l[1]) + '</details>' : '')];
+    if (i === 6) return ['<div class="d2"><div><h2>✏️ 내 질문 쓰기 — ' + (y ? '두' : '네') + ' 개</h2><ol class="dlist">' + (x ? '<li><span><b>궁금한 것</b> 하나와 <b>묻는 말</b>을 골라요</span></li><li><span><b>빈칸</b>에 내 말을 넣어 질문을 완성해요</span></li><li><span>몇 층일지 <b>내가 먼저</b> 고르고 「<b>확인해 보기</b>」</span></li>' : '<li><span>궁금한 것을 <b>질문</b>으로 써요</span></li><li><span>몇 층일지 <b>내가 먼저</b> 골라요</span></li><li><span>「<b>확인해 보기</b>」를 누르고 마지막 층을 정해요</span></li>') + (ai ? '<li><span>🤖 <b>하나만</b> 골라 우리아이AI에게 물어봐요 <small>새 창 맨 아래 칸에 붙여넣기</small></span></li>' : '') + '</ol>' + live('n') + '</div>' + qrBox(true) + '</div>',
+      '“먼저 몇 층일 것 같은지 골라 보세요.”', '꼭 지킬 하나 — 확인하기 전에 층을 먼저 고르게 하십시오.' + (x ? ' 학생 화면에 이 주제의 그림과 질문 틀이 나옵니다. 제 말로 바로 써도 됩니다. <details><summary>막힌 아이에게 들려줄 질문 하나</summary>' + esc(x.l[1]) + '</details>' : '')];
     if (i === 7) return ['<h2>🔧 하나 골라 고쳐 쓰기</h2><p style="font-size:1.14em">내가 고른 층과 진단기가 읽은 층이 <b>달랐던 질문</b>을 하나 골라요. <b>' + nar + '</b>을 붙여 다시 써요.</p>' + (y ? '<div class="fixrow"><div class="b4"><small>고치기 전</small>잠 알려 줘</div><span aria-hidden="true">→</span><div class="af"><small>고친 뒤</small><mark>3학년은 하루에 몇 시간</mark> 자?</div></div>' : '<div class="fixrow"><div class="b4"><small>고치기 전</small>축제 알려줘</div><span aria-hidden="true">→</span><div class="af"><small>고친 뒤</small><mark>우리 구 가을</mark> 축제는 <mark>어디에서 열려?</mark></div></div>')
       + '<div class="dk" style="margin-top:.6em">이런 말을 붙일 수 있어요</div>' + chipsH(x ? x.w : y ? ['겨울에', '우리 집에서', '비가 오는 날'] : ['작년에', '우리 학교에서', '비가 오는 날', '다른 나라와 견주어'], 'nar') + (ai ? '<p style="margin-top:.6em">🤖 고친 질문도 우리아이AI에게 물어서 <b>앞의 답과 견주어 봐요.</b></p>' : '') + live('w'),
-      y ? '“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”' : '“나는 2층이라 봤는데 왜 0층으로 보였을까?”', '이 수업의 핵심입니다. 진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.'];
+      y ? '“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”' : '“나는 2층이라 봤는데 왜 0층으로 보였을까?”', '이 수업의 핵심입니다. ' + (x ? '학생 화면에는 쓴 질문에 맞는 붙일 말이 나옵니다. ' : '') + '진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.'];
     if (i === 8) return ['<h2 class="dcen">🤝 짝과 바꿔 읽기</h2><p class="dcen" style="font-size:1.14em">고치기 전 질문과 고친 질문을 짝에게 읽어 줘요. 그리고 이렇게 말해요.</p><div class="frame">나는 <i>&nbsp;</i> 을(를) 붙였더니<br>묻는 것이 <i>&nbsp;</i> (으)로 달라졌어.</div><div id="dPairs"></div>' + (DK.code ? '<div class="dcen" style="margin-top:.7em"><button class="btn sec" type="button" data-d="pair">우리 반이 고쳐 쓴 질문 하나 보기</button></div>' : ''),
       '“한 마디만 바꿨는데 어떻게 달라졌나요?”', DK.code ? '「하나 보기」는 번호 없이 바로 칠판에 보입니다. 친구 이름이나 장난 글이 걱정되면 누르지 마시고, 손을 든 아이가 읽게 하십시오.' : '두세 짝만 앞에서 읽게 하십시오.'];
     var s = dStat();
@@ -1797,6 +1798,7 @@ var TOPICS = [
   function paintHero(){
     var x = heroTopic(), r = relayUrl() && curRoom(), now = r && new Date(r.at || 0).toDateString() === new Date().toDateString() && r.topic;
     $('heroE').textContent = x.e; $('heroT').textContent = x.t; $('heroS').textContent = bandName(x.g) + ' · ' + x.s; $('heroH').textContent = x.h;
+    $('heroKid').href = dUrl() + '#v=' + TOPICS.indexOf(x); $('heroKid').hidden = framed;
     $('heroCont').hidden = !now; if (now) $('heroCont').textContent = '열어 둔 수업 이어서 하기 — ' + r.topic;
     $('heroWhat').innerHTML = !hosted ? '이 화면은 아무것도 보내지 않습니다. 학생은 질문진단기.html을 엽니다.'
       : '누르면 우리 반 QR이 생기고, 학생 질문은 잠긴 채 <b>이 기기</b>의 표에 모입니다. 꾸러미를 만든 교사에게는 숫자(학생 수 · 질문 수 · 층)' + ($('roomShare').checked ? '와 <b>누가 썼는지 모르게 가린 질문 글</b>이' : '만') + ' 갑니다. '
