@@ -1060,7 +1060,7 @@ function todo(){
 function didIt(k){ if(!todo()) return; MEM.did = MEM.did || {}; var d = MEM.did[didKey()] || (MEM.did[didKey()] = {}); d[k] = 1; save(); }
 function paintTodo(){
   var T = todo(), e = document.getElementById('todo');
-  e.classList.toggle('hide', !T); document.getElementById('steps').classList.toggle('hide', !!T || !(MEM.setup || {}).no);
+  e.classList.toggle('hide', !T); if(T) document.getElementById('steps').classList.add('hide');  /* 반 코드가 없으면 네 걸음 띠는 건드리지 않는다(연구 학급의 화면 그대로) */
   if(!T) return;
   var A = [['write', '✏️', '내 질문 쓰기', T.n >= T.G, Math.min(T.n, T.G) + '/' + T.G]];
   if(T.can) A.push(['ai', '🤖', 'AI에게 묻기', T.ai, '1개']);
