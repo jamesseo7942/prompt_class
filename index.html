@@ -10,6 +10,7 @@
      배치: 위에 네 걸음 탭(순서가 곧 하실 일의 차례), 아래에 그 탭 하나만. 인터넷 · 계정 · 설치 없이 열리고 밖으로 아무것도 보내지 않는다(2026.12.15 (346) — 인터넷 주소로 열어 「수업 열기」를 한 선생님만, 잠긴 학생 글을 받는 자리와 주고받음 · 여는 열쇠는 그 선생님 기기에만).
      2026.12.22 (350) 선생님 「가독성이 떨어진다 · 처음 보는 선생님과 학생이 쉽게 · 왜 하는지 알기 쉽게 · 주제를 다양하고 자세하게」 — 맨 위에 선생님 길과 학생 길, 세 걸음, 「왜 하나요」,
      학년(3 · 4 / 5 · 6)에 맞춘 보기, 주제 24가지와 도움말. 글자는 바탕 17.5px · 가장 작은 글 15px 안팎.
+     2026.12.22 (354) 선생님 「클릭 한 번으로 모든 것이 준비된 사이트면 좋겠어」 — 맨 위에 「수업 시작」, 칠판에 띄워 「다음」만 누르는 수업 화면 열 장(#deck).
      색은 학생 자료와 같은 남색과 층의 네 색(좋고 나쁨으로 읽히는 빨강 · 초록 짝을 쓰지 않음), 글꼴은 기기에 깔린 한글 글꼴. */
   :root{
     --bg:#f2f5f9; --surface:#ffffff; --ink:#17222c; --sub:#53616e; --line:#d4dce5;
@@ -216,11 +217,6 @@
   .ctable .arrow{color:var(--sub);font-size:14px}
   /* 저절로 모으기 — 주제 고르기 · 수업 열기 (2026.12.15 (345) · (346)) */
   .topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;grid-auto-flow:row dense;margin-top:10px}
-  .topics>button{display:grid;grid-template-columns:auto 1fr;gap:2px 11px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:11px 13px;font-family:inherit;cursor:pointer;min-height:76px}
-  .topics>button i{font-style:normal;font-size:30px;line-height:1}
-  .topics>button b{display:block;font-size:17px;line-height:1.38}
-  .topics>button small{display:block;color:var(--sub);font-size:14.5px;line-height:1.35}
-  .topics>button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent-soft)}
   /* 고른 주제의 도움말 — 누른 카드 바로 아래 줄에 펴짐 (2026.12.22 (350)) */
   .tinfo{grid-column:1/-1;border:2px solid var(--accent);border-radius:14px;padding:14px 16px;background:var(--surface);min-width:0}
   .tinfo h3{margin-top:0} .tinfo dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px}
@@ -234,10 +230,6 @@
   .share{display:flex;gap:10px;align-items:flex-start;margin-top:18px;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
   .share input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--accent)} .share small{display:block;color:var(--sub);font-size:15px}
   /* 처음 오신 분 — 두 길 · 세 걸음 · 학년 고르기 · 아이들에게 하는 말 (2026.12.22 (350)) */
-  .doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-  .doors a{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:15px 18px;background:var(--accent);color:var(--on-accent);border:2px solid var(--accent)}
-  .doors a.kiddoor{background:var(--hl);color:var(--ink);border-color:#e0b93a}
-  .doors i{font-style:normal;font-size:40px;line-height:1} .doors span{min-width:0;line-height:1.4} .doors b{display:block;font-size:22px}
   .go3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .go3 li{display:flex;gap:11px;border:1.5px solid var(--line);border-radius:14px;padding:13px;min-width:0}
   .go3 i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -272,6 +264,69 @@
   .qrfull p{margin:0;color:#111;font-size:26px;font-weight:800;text-align:center}
   .qrfull small{color:#444;font-size:17px;word-break:break-all;text-align:center;max-width:90vw}
 
+  /* 한 번 누르면 열리는 수업 (2026.12.22 (354)) 선생님 「클릭 한 번으로 모든 것이 준비된 사이트면 좋겠어」 — 첫 화면의 「수업 시작」과, 칠판에 띄워 「다음」만 누르는 열 장 */
+  .hero{border:2.5px solid var(--accent)} .hero h2{font-size:clamp(23px,3.4vw,29px);margin-bottom:6px}
+  .hcard{display:flex;align-items:center;gap:16px;border-radius:14px;background:var(--accent-soft);padding:15px 18px;margin-bottom:4px}
+  .hcard i{font-style:normal;font-size:52px;line-height:1.1;flex:none} .hcard small{display:block;font-size:15px;color:var(--sub)} .hcard b{display:block;font-size:22px;line-height:1.35} .hcard span{font-size:16px;color:var(--sub)}
+  .hero .gsw a{margin-left:auto;font-weight:700;font-size:16.5px;padding:10px 4px}
+  .hero .btn.big{font-size:21px;min-height:64px} #heroGo{flex:1 1 280px}
+  .kidstrip{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:12px 18px;background:var(--hl);color:var(--ink);border:2px solid #e0b93a;margin-bottom:16px;font-size:18px} .kidstrip i{font-style:normal;font-size:32px;line-height:1}
+  .topics .tc{display:flex;flex-direction:column;min-width:0}
+  .topics .tc>button[data-i]{flex:1;display:grid;grid-template-columns:auto 1fr;gap:2px 11px;align-items:center;text-align:left;border:2px solid var(--line);border-bottom:none;background:var(--surface);color:var(--ink);border-radius:13px 13px 0 0;padding:11px 13px;font-family:inherit;cursor:pointer;min-height:76px}
+  .topics .tc i{font-style:normal;font-size:30px;line-height:1}
+  .topics .tc>button[data-i] b{display:block;font-size:17px;line-height:1.38}
+  #roomHelpIn .tgo{display:none} .topics .tc small{display:block;color:var(--sub);font-size:14.5px;line-height:1.35}
+  .topics .tc>button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .topics .go1{border:2px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:0 0 13px 13px;font-family:inherit;font-size:16.5px;font-weight:700;min-height:44px;cursor:pointer;padding:6px 10px}
+  /* 수업 화면 — 칠판에서 멀리서도 읽히게 글자가 화면 크기를 따라 커진다(밝은 바탕으로 고정) */
+  .deck{--bg:#f4f8fc; --surface:#ffffff; --ink:#17222c; --sub:#4d5b68; --line:#cfd9e3; --accent:#1f4e79; --accent-soft:#e6eef7; --on-accent:#ffffff;
+    --c0:#5f6c7b; --c1:#1f6fd6; --c2:#1f8a4c; --c3:#6f3fd6; --t0:#f0f2f5; --t1:#e9f1fd; --t2:#e8f5ed; --t3:#f0ebfd; --on-floor:#fff; --hl:#fff2c2; --f:clamp(17px,min(1.95vw,3.35vh),44px);
+    color-scheme:light;position:fixed;inset:0;z-index:15;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--bg);color:var(--ink);font-size:var(--f);line-height:1.5}
+  body.deckon{overflow:hidden}
+  .dtop{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--surface);border-bottom:1px solid var(--line);font-size:16px;flex-wrap:wrap}
+  .dseg{display:flex;flex:1 1 420px;gap:4px;min-width:0}
+  /* 지금 칸만 진한 남색 — 단계 색은 아래 띠로(흐린 색 위의 흰 글자는 멀리서 읽히지 않음) */
+  .dseg button{border:1.5px solid var(--line);border-bottom:6px solid var(--k,#999);border-radius:8px;background:#fff!important;color:var(--sub);font-family:inherit;font-weight:700;font-size:15px;min-height:44px;padding:3px 6px;cursor:pointer;min-width:0;line-height:1.25}
+  .dseg button[aria-current="step"]{background:var(--ink)!important;color:#fff;border-color:var(--ink);border-bottom-color:var(--k)} .dseg button.was::before{content:'✓ '}
+  .dseg .seg1{--k:#2f80ed} .dseg .seg2{--k:#f2784b} .dseg .seg3{--k:#27ae60} .dseg .seg4{--k:#8e5cf7} .dseg .seg5{--k:#14a3a3}
+  .dtop .tb{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;font-family:inherit;font-size:15.5px;font-weight:700;min-height:40px;padding:4px 12px;cursor:pointer}
+  .dtime{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;min-width:74px;text-align:center} .dtime.over{color:#b7472a}
+  .dbody{overflow:auto;padding:.7em clamp(16px,3.4vw,70px);display:flex}
+  .dbody>div{margin:auto;width:100%;max-width:62em}
+  .deck h2{font-size:1.75em;margin:0 0 .35em;line-height:1.28} .deck p{margin:0 0 .4em}
+  .dk{font-size:.86em;font-weight:800;color:var(--accent)} .dem{font-size:2.9em;line-height:1.25;letter-spacing:.12em} .dem.big{font-size:4.1em;text-align:center}
+  .dcen{text-align:center} .dst{font-size:1.02em;color:var(--ink);max-width:46em;margin-inline:auto!important}
+  .d2{display:grid;grid-template-columns:1.25fr .95fr;gap:1.6em;align-items:center} .d2.eq{grid-template-columns:1fr 1fr;align-items:stretch;gap:1em}
+  .dlist{list-style:none;margin:.5em 0 0;padding:0;display:grid;gap:.5em;counter-reset:d}
+  .dlist li{display:grid;grid-template-columns:1.9em 1fr;gap:.55em;align-items:center;font-size:1.14em;counter-increment:d}
+  .dlist li::before{content:counter(d);width:1.75em;height:1.75em;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9em}
+  .dlist small{display:block;font-size:.8em;color:var(--sub)}
+  .dqr{background:#fff;border:2px solid var(--line);border-radius:.8em;padding:.7em;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.2em;justify-content:center;min-height:9em}
+  .dqr .q{width:min(100%,40vh)} .dqr svg{display:block;width:100%;height:auto} .dqr b.c{font-family:ui-monospace,Consolas,monospace;font-size:1.65em;letter-spacing:.08em;line-height:1.2} .dqr small{font-size:.72em;color:var(--sub);overflow-wrap:anywhere;line-height:1.4}
+  .dqr.sm .q{width:min(100%,24vh)} .dqr.sm{padding:.45em}
+  .ws.dw{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;margin-top:.5em} .ws.dw span{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.1em .8em;font-weight:700;font-size:.95em}
+  .ws.dw.nar{justify-content:flex-start} .ws.dw.nar span{border-color:#8E5CF7;background:#faf8ff}
+  .deck .ask{gap:.45em;padding:.7em .8em} .deck .ask .who{font-size:.82em} .deck .bubble{font-size:1.08em;padding:.45em .7em} .deck .ans{padding:.6em .8em;gap:.4em} .deck .ans .tagrow span{font-size:.82em} .deck .ans .ln{height:.45em} .deck .lvl{font-size:.8em}
+  .deck .btn{font-size:.92em;min-height:48px}
+  .deck .rung{padding:.7em .8em} .deck .rung b{font-size:1.06em} .deck .rung span{font-size:.92em} .deck .rung em{font-size:.98em;font-weight:700;margin-top:.5em;padding-top:.45em} .deck .ladder{gap:.6em}
+  .deck .pair{gap:1em;margin:.3em 0 .7em} .deck .pair .ksay{font-size:1.25em} .deck .pair>div{padding:.9em;background:#fff;border:2px solid var(--line)}
+  .quiz{display:grid;grid-template-columns:1fr 1fr;gap:.7em} .quiz.n3{grid-template-columns:repeat(3,1fr)}
+  .quiz button{font-family:inherit;font-size:1.12em;font-weight:700;line-height:1.4;text-align:left;border:2.5px solid var(--line);background:#fff;color:var(--ink);border-radius:.7em;padding:.75em .85em;cursor:pointer;min-height:5.6em;display:flex;flex-direction:column;justify-content:space-between;gap:.4em}
+  .quiz button span{font-size:.78em;color:var(--sub)} .quiz button[data-on="0"]{border-color:var(--c0);background:var(--t0)} .quiz button[data-on="1"]{border-color:var(--c1);background:var(--t1)} .quiz button[data-on="2"]{border-color:var(--c2);background:var(--t2)} .quiz button[data-on="3"]{border-color:var(--c3);background:var(--t3)} .quiz button[data-on] span{color:var(--ink);font-weight:800}
+  .live{display:inline-block;border-radius:.6em;background:var(--hl);padding:.3em .8em;font-weight:800;font-size:1em;margin-top:.6em}
+  .fixrow{display:grid;grid-template-columns:1fr auto 1.35fr;gap:.6em;align-items:center;margin:.5em 0} .fixrow>div{border:2px solid var(--line);background:#fff;border-radius:.6em;padding:.45em .8em;font-size:1.08em;font-weight:700} .fixrow .b4{color:var(--sub)} .fixrow .af{border-color:#8E5CF7} .fixrow small{display:block;font-size:.72em;color:var(--sub);font-weight:700} .fixrow mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 .12em}
+  .frame{background:#fff;border:2.5px solid #14A3A3;border-radius:.8em;padding:.7em 1em;font-size:1.45em;font-weight:800;line-height:1.6;text-align:center} .frame i{font-style:normal;display:inline-block;min-width:4.2em;border-bottom:.12em solid var(--ink)}
+  .nums3{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em;margin:.6em 0} .nums3 div{background:#fff;border:2px solid var(--line);border-radius:.7em;padding:.4em;text-align:center;font-size:.92em} .nums3 b{display:block;font-size:2.3em;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+  .dsay{background:var(--hl);border-top:2px solid #e9d48a;padding:9px 18px;font-size:clamp(16px,1.45vw,26px);line-height:1.5;display:flex;gap:12px;align-items:flex-start} .dsay>b{flex:none;color:#7a5200} .dsay>div{flex:1;min-width:0} .dsay small{display:block;font-size:.86em;color:#5a5030}
+  .dsay details summary{cursor:pointer;font-weight:700;font-size:.86em} .dsay.off>div{display:none}
+  .dsay button{flex:none;border:1.5px solid #d8bf62;background:#fffaf0;border-radius:8px;font-family:inherit;font-size:14.5px;min-height:34px;cursor:pointer;color:var(--ink)}
+  .dnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px calc(9px + env(safe-area-inset-bottom, 0px));background:var(--surface);border-top:1px solid var(--line)}
+  .dnav .btn{font-size:20px;min-width:140px} #dNext{min-width:min(46vw,420px)} #dPos{font-size:16px;color:var(--sub);font-variant-numeric:tabular-nums}
+  @media (max-width:760px){
+    .deck{--f:17.5px} .d2,.d2.eq,.quiz,.quiz.n3,.fixrow{grid-template-columns:minmax(0,1fr)} .deck .ladder{grid-template-columns:1fr 1fr} .dbody{padding:14px} .dtop{padding:6px 8px;gap:6px} .dseg button{font-size:0;min-height:30px} .dseg button::after{content:attr(data-m);font-size:14px} .dseg button.was::before{content:''} .dqr .q,.dqr.sm .q{width:min(70vw,260px)} .dsay{font-size:16px;padding:8px 12px} .dnav .btn{min-width:96px;font-size:18px} .quiz button{min-height:0} .hcard i{font-size:40px} .frame{font-size:1.2em}
+  }
+  @media print{ .deck{display:none!important} }
+
   footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 
   @media (max-width:760px){
@@ -283,7 +338,7 @@
     .go3 li{padding:11px 12px}
   }
   @media (max-width:560px){
-    .grid2,.kidsteps,.flow3,.topics,.ladder{grid-template-columns:minmax(0,1fr)} .doors a{flex-direction:column;align-items:flex-start;gap:6px;padding:13px} .doors b{font-size:19px} .doors{font-size:16px} .doors i{font-size:32px}
+    .grid2,.kidsteps,.flow3,.topics,.ladder{grid-template-columns:minmax(0,1fr)} .hcard{align-items:flex-start;gap:11px;padding:12px}
     .tinfo dl{grid-template-columns:minmax(0,1fr);gap:3px} .tinfo dd{margin-bottom:9px} .pair{gap:8px} .pair>div{padding:11px 8px} .btn.big{width:100%}
     header.top svg{width:48px;height:48px}
     nav.tabs{position:static;grid-template-columns:repeat(2,minmax(0,1fr))} nav.tabs a{min-height:50px;padding:8px 10px} nav.tabs a small{display:none}
@@ -303,7 +358,7 @@
     @page{size:A4;margin:12mm}
     body,.kid{font-size:10.5pt} h2{font-size:14pt} h3{font-size:12pt} .lead,.kid .lead,.tell p{font-size:11.5pt} .small,.steps40 small,.check small,.whyline,.only34{font-size:9.5pt}
     .kid .rung b,.kidsteps .num,.go3 b{font-size:12pt} .kid .rung span,.kid .rung em,.rung span,.rung em,.kid .scope div,.scope div,.mock,.say{font-size:10pt} .panel{padding:12px 14px;margin-bottom:10px}
-    nav.tabs,.btnrow,.noprint,.toast,.doors,.gsw{display:none!important}
+    nav.tabs,.btnrow,.noprint,.toast,.kidstrip,.gsw,.hero{display:none!important}
     .view{display:block!important}
     #reply{display:none!important}
     .panel,.steps40>li,.kidsteps>li,.file{break-inside:avoid}
@@ -326,32 +381,37 @@
   <h1>AI에게 묻기 전에, 내 질문을 먼저 살펴보는 40분 수업</h1>
 </header>
 <div class="facts">
-  <span><b>계정 · 설치</b> 없음</span><span>준비 <b>5분</b> · 수업 <b>40분</b></span><span><b>초등 3~6학년</b></span>
+  <span><b>계정 · 설치</b> 없음</span><span>준비 <b>한 번 누르기</b> · 수업 <b>40분</b></span><span><b>초등 3~6학년</b></span>
   <span id="siteKit" hidden><a href="kit.zip" download>인터넷 없이 쓸 <b>꾸러미 파일</b> 받기</a></span>
 </div>
 
 <nav class="tabs" aria-label="차례">
-  <a href="#why"><i>1</i><span><b>왜 하나요</b><small>먼저 3분</small></span></a>
-  <a href="#teacher"><i>2</i><span><b>준비와 40분</b><small>선생님 · 수업 전날</small></span></a>
+  <a href="#why"><i>1</i><span><b>수업 시작</b><small>왜 하나요</small></span></a>
+  <a href="#teacher"><i>2</i><span><b>준비와 40분</b><small>말할 글 · 시간</small></span></a>
   <a href="#student"><i>3</i><span><b>학생 안내</b><small>칠판에 띄워 보기</small></span></a>
   <a href="#collect"><i>4</i><span><b>수업 열기 · 모아 보기</b><small>주제 고르기부터</small></span></a>
-  <a href="#reply"><i>5</i><span><b>회신하기</b><small>수업 뒤 2분</small></span></a>
+  <a href="#reply"><i>5</i><span><b>회신하기</b><small>수업 뒤 1분</small></span></a>
 </nav>
 
 <!-- ═══════════ 1. 왜 하나요 ═══════════ -->
 <section class="view" id="why" aria-label="왜 하나요">
-  <div class="doors">
-    <a href="#collect"><i aria-hidden="true">👩‍🏫</i><span><b>선생님</b>주제를 고르고 수업을 엽니다</span></a>
-    <a class="kitlink kiddoor" href="d.html"><i aria-hidden="true">🧒</i><span><b>학생</b>질문하러 가요</span></a>
+  <div class="panel hero" id="hero">
+    <h2>한 번만 누르면 40분 수업이 열립니다</h2>
+    <p>이야기 · AI에게 물을 두 질문 · 맞혀 보기 · 우리 반 QR이 모두 채워져 있습니다. 칠판에 띄우고 <b>「다음」</b>만 누르십시오.</p>
+    <div class="gsw" role="group" aria-label="학년 고르기"><span>우리 반은</span><button type="button" data-g="34">3 · 4학년</button><button type="button" data-g="56">5 · 6학년</button><a href="#collect">주제 12가지 모두 보기</a></div>
+    <div class="hcard"><i id="heroE" aria-hidden="true"></i><div><small id="heroS"></small><b id="heroT"></b><span id="heroH"></span></div></div>
+    <div class="btnrow"><button class="btn big" type="button" id="heroGo">수업 시작</button><button class="btn sec big" type="button" id="heroNext">다른 주제</button><button class="btn sec big" type="button" id="heroSee">먼저 넘겨 보기</button></div>
+    <div class="btnrow"><button class="btn" type="button" id="heroCont" hidden></button></div>
+    <p class="small" id="heroWhat" style="margin:10px 0 0"></p>
   </div>
+  <a class="kitlink kidstrip" href="d.html"><i aria-hidden="true">🧒</i><span><b>학생이세요?</b> 여기를 눌러 질문하러 가요</span></a>
   <div class="panel">
-    <h2>처음이세요? 세 걸음이면 됩니다</h2>
+    <h2>처음이세요? 이렇게 됩니다</h2>
     <ol class="go3">
-      <li><i>1</i><div><b>주제 고르기</b><span>3 · 4학년 12가지, 5 · 6학년 12가지가 있습니다. 주제마다 이야기와 보기 질문이 들어 있습니다.</span></div></li>
-      <li id="go2"><i>2</i><div><b>「수업 열기」 누르기</b><span>우리 반 QR이 생깁니다. 칠판에 크게 띄우십시오.</span></div></li>
-      <li id="go3"><i>3</i><div><b>아이들이 질문하기</b><span>QR을 찍고 번호를 누르면 시작합니다. 기록한 질문은 단추 하나로 <b style="display:inline;font-size:inherit">우리아이AI</b>에 물어봅니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
+      <li id="go1"><i>1</i><div><b>「수업 시작」 누르기</b><span>수업 화면과 우리 반 QR이 저절로 생깁니다. 준비할 것이 없습니다.</span></div></li>
+      <li id="go2"><i>2</i><div><b>「다음」만 누르기</b><span>말할 글과 남은 시간이 화면에 나옵니다. 이야기에서 나눔까지 열 장입니다.</span></div></li>
+      <li id="go3"><i>3</i><div><b>아이들은 따라 하기</b><span>QR을 찍고 번호를 누르면 끝입니다. 다음에 할 일을 학생 화면이 하나씩 알려 줍니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
     </ol>
-    <div class="btnrow"><a class="btn big" href="#collect">주제 고르러 가기</a><a class="btn sec big" href="#teacher">40분을 어떻게 이끌까요?</a></div>
   </div>
 
   <div class="panel">
@@ -446,19 +506,20 @@
 <!-- ═══════════ 2. 선생님 ═══════════ -->
 <section class="view" id="teacher" aria-label="선생님 — 준비와 40분">
   <div class="panel">
-    <h2>수업 전 — 5분 준비</h2>
+    <h2>수업 전 — 꼭 할 준비는 없습니다</h2>
+    <p>첫 화면의 <b>「수업 시작」</b>을 누르면 아래 40분이 그대로 칠판 화면에 나옵니다. 말할 글과 시간도 함께 나오니 외우지 않으셔도 됩니다. 아래는 미리 해 두시면 더 편한 것입니다.</p>
     <p class="small">눌러서 표시해 두면 이 기기에 남습니다.</p>
     <ul class="check">
-      <li><label><input type="checkbox" id="prep2"><span><b>학생 화면을 한 번 해 봅니다(2분).</b><small>질문 하나를 쓰고, 층을 고르고, 고쳐 써 보십시오. 아이들이 어디서 멈출지 보입니다.</small></span></label></li>
-      <li><label><input type="checkbox" id="prep1"><span><b>4번에서 주제를 고르고 「수업 열기」를 누릅니다.</b><small>생긴 QR을 칠판에 띄우면 준비가 끝납니다. 인터넷이 안 되는 교실이면 <b>질문진단기.html</b>을 학생 기기에 저장해 두십시오.</small></span></label></li>
-      <li><label><input type="checkbox" id="prep3"><span><b>첫 5분에 보여 줄 AI의 답 두 개를 준비합니다.</b><small>주제 도움말의 <b>「복사하고 우리아이AI 열기」</b>를 누르면 질문이 복사되고 울산교육청의 AI가 새 창으로 열립니다. 가입은 없습니다. 붙여 넣기만 하면 되니 수업 중에 그 자리에서 하셔도 됩니다.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep2"><span><b>「먼저 넘겨 보기」로 열 장을 한 번 넘겨 봅니다(2분).</b><small>수업이 열리지 않으니 몇 번이든 눌러 보셔도 됩니다.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep1"><span><b>학생 화면도 한 번 해 봅니다(2분).</b><small>질문 하나를 쓰고, 층을 고르고, 고쳐 써 보십시오. 아이들이 어디서 멈출지 보입니다. 인터넷이 안 되는 교실이면 <b>질문진단기.html</b>을 학생 기기에 저장해 두십시오.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep3"><span><b>우리아이AI가 학교에서 열리는지 봅니다(1분).</b><small>수업 화면 셋째 장의 <b>「복사하고 우리아이AI 열기」</b>를 누르면 질문이 복사되고 울산교육청의 AI가 새 창으로 열립니다. 가입은 없습니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep4"><span><b>기기가 모자라면 자기점검 카드를 인쇄합니다.</b><small>모둠에 한 대만 있어도 됩니다. 질문은 각자 공책에 쓰고 입력만 돌아가며 합니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep5"><span><b>(내려받은 파일로 할 때만) 학생이 기록을 낼 곳을 정합니다.</b><small>클래스룸 과제, 공유 폴더, 학급 게시판처럼 쓰시던 곳 하나면 됩니다. QR로 하는 반은 저절로 모이니 정하지 않아도 됩니다.</small></span></label></li>
     </ul>
   </div>
 
   <div class="panel">
-    <h2>40분 흐름</h2>
+    <h2>40분 흐름 — 수업 화면이 이 차례로 나옵니다</h2>
     <div class="gsw" role="group" aria-label="학년 고르기"><span>우리 반은</span><button type="button" data-g="34">3 · 4학년</button><button type="button" data-g="56">5 · 6학년</button></div>
     <div class="bar40" role="list" aria-label="40분 나눔">
       <a role="listitem" class="seg1" style="flex:5" href="#t1">5분</a>
@@ -470,7 +531,7 @@
     <div class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40분</span></div>
     <ol class="steps40">
       <li id="t1"><div class="min seg1">5<small>분</small></div><div><h3>답 두 개 견주기</h3>같은 주제를 다르게 물은 답 두 개를 나란히 보여 줍니다. 주제 도움말의 ① · ② 단추로 우리아이AI를 열어 물으십시오.<span class="say">“왜 답이 다를까요?”</span><div class="whyline"><b>왜</b> — 질문이 답을 바꾼다는 것을 먼저 느끼게 합니다.</div><div class="only34">두 답을 다 읽지 않아도 됩니다. 길이가 다른 것만 보여 주셔도 충분합니다.</div></div></li>
-      <li id="t2"><div class="min seg2">7<small>분</small></div><div><h3>질문 사다리 소개</h3>3번 탭이나 카드를 띄우고 0~3층 보기를 함께 읽습니다.<span class="say s56">“0층은 무엇을, 어디까지 묻는지 안 정해진 질문이에요.”</span><span class="say s34">“0층은 무엇을 묻는지 모르겠는 질문이에요. ‘잠 알려 줘’처럼요.”</span><div class="whyline"><b>왜</b> — 내 질문을 살필 말을 갖게 합니다.</div><div class="only34">네 층을 다 외우지 않아도 됩니다. 0층과 1층이 어떻게 다른지만 알면 시작할 수 있습니다.</div></div></li>
+      <li id="t2"><div class="min seg2">7<small>분</small></div><div><h3>질문 사다리 소개</h3>0~3층 보기를 함께 읽고, 손가락으로 몇 층인지 맞혀 봅니다.<span class="say s56">“0층은 무엇을, 어디까지 묻는지 안 정해진 질문이에요.”</span><span class="say s34">“0층은 무엇을 묻는지 모르겠는 질문이에요. ‘잠 알려 줘’처럼요.”</span><div class="whyline"><b>왜</b> — 내 질문을 살필 말을 갖게 합니다.</div><div class="only34">네 층을 다 외우지 않아도 됩니다. 0층과 1층이 어떻게 다른지만 알면 시작할 수 있습니다.</div></div></li>
       <li id="t3"><div class="min seg3">13<small>분</small></div><div><h3>먼저 고르고, 확인해 보기</h3>진단기에서 각자 질문을 <span class="s56"><b>네 개</b></span><span class="s34"><b>두 개</b></span> 씁니다. <b>몇 층일지 먼저 고른 뒤</b> 확인 단추를 누릅니다. 기록하면 우리아이AI를 여는 단추가 나옵니다. <b>하나만 골라 물어보게</b> 하면 시간이 맞습니다.<span class="say">“먼저 몇 층일 것 같은지 골라 보세요.”</span><div class="whyline"><b>왜</b> — 먼저 골라야 내 생각과 다른 순간을 만납니다.</div><div class="only34">글자 쓰기가 서툰 학생은 화면의 낱말을 눌러 넣으면 됩니다.</div></div></li>
       <li id="t4"><div class="min seg4">10<small>분</small></div><div><h3>다르게 나온 질문 하나 고쳐 쓰기</h3>내가 고른 층과 진단기가 읽은 층이 다른 질문을 하나 골라 고쳐 씁니다. 고친 질문도 우리아이AI에 물어 <b>앞의 답과 견주어 봅니다.</b><span class="say s56">“나는 2층이라 봤는데 왜 0층으로 보였을까?”</span><span class="say s34">“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”</span><div class="whyline"><b>왜</b> — 이 수업의 핵심입니다. 진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.</div><div class="only34">「이 질문 고쳐 쓰기」를 누르면 붙일 말이 단추로 나옵니다. 하나만 눌러 붙이게 하십시오.</div></div></li>
       <li id="t5"><div class="min seg5">5<small>분</small></div><div><h3>짝과 바꿔 읽기</h3>고치기 전과 후를 짝과 바꿔 읽습니다. 무엇을 바꿨는지 한 문장으로 말합니다.<span class="say">“한 마디만 바꿨는데 어떻게 달라졌나요?”</span><div class="whyline"><b>왜</b> — 바꾼 말을 자기 말로 설명하게 합니다.</div></div></li>
@@ -487,12 +548,20 @@
     <h2>수업 뒤</h2>
     <div class="grid2">
       <div><h3>학생 질문 모아 보기</h3>4번에서 수업을 연 반은 <b>할 일이 없습니다.</b> 표에 저절로 들어옵니다. 내려받은 파일로 하신 반은 학생이 낸 파일이나 글을 4번에 넣으십시오.<div class="btnrow"><a class="btn sec" href="#collect">모아 보기로 가기</a></div></div>
-      <div><h3>회신 2분</h3>어디가 잘 안 됐는지 두세 줄만 적어 주십시오. 그 글로 이 꾸러미를 고칩니다.<div class="btnrow"><a class="btn" href="#reply">회신하기로 가기</a></div></div>
+      <div><h3>회신 1분</h3>어디가 잘 안 됐는지 몇 개만 눌러 주십시오. 그 글로 이 꾸러미를 고칩니다.<div class="btnrow"><a class="btn" href="#reply">회신하기로 가기</a></div></div>
     </div>
   </div>
 
   <div class="panel faqs">
     <h2>자주 나오는 질문</h2>
+    <details class="box"><summary>수업 화면은 어떻게 쓰나요?</summary><div>
+      <ul>
+        <li>칠판에 띄우고 <b>「다음」</b>을 누르시면 됩니다. 자판의 ← → 와 발표 리모컨으로도 넘어갑니다.</li>
+        <li>노란 줄의 선생님 말이 칠판에 보이는 것이 싫으시면 <b>「숨기기」</b>를 누르십시오. 다음에도 숨긴 채로 열립니다.</li>
+        <li>시간이 모자라면 <b>「+1분」</b>, 이야기가 길어지면 <b>「멈춤」</b>을 누르십시오. 시간이 끝나도 저절로 넘어가지 않습니다.</li>
+        <li>아이들 화면은 저절로 넘어가지 않습니다. 대신 같은 이름의 <b>「오늘 할 일」</b>이 나와, 빠른 아이는 먼저 하고 느린 아이는 하던 것을 마칩니다.</li>
+        <li>화면을 닫거나 새로 고쳐도 첫 화면의 <b>「열어 둔 수업 이어서 하기」</b>로 돌아옵니다.</li>
+      </ul></div></details>
     <details class="box"><summary>아이들 계정을 만들어야 하나요?</summary><div>아닙니다. 진단기와 카드는 AI를 부르지 않고 규칙으로만 움직입니다. 단추로 여는 울산광역시교육청 우리아이AI도 가입과 로그인이 없습니다. 아이들에게 상용 AI 서비스 계정을 만들게 하지는 마십시오. 상용 서비스들은 약관에서 가입 나이를 만 13세 이상부터 만 18세 이상까지로 정하고 있습니다.</div></details>
     <details class="box"><summary>우리아이AI와는 어떻게 이어지나요?</summary><div>
       <ul>
@@ -586,11 +655,11 @@
 <!-- ═══════════ 4. 수업 열기 · 모아 보기 ═══════════ -->
 <section class="view" id="collect" aria-label="수업 열기 · 모아 보기">
   <div class="panel" id="autoPanel">
-    <h2 id="autoH">주제를 고르고 「수업 열기」를 누르십시오</h2>
+    <h2 id="autoH">주제에서 「바로 수업」을 누르십시오</h2>
     <div class="note" id="autoWhere" hidden></div>
     <div id="roomPick">
-      <p>우리 반 QR이 생깁니다. 아이들이 QR로 들어와 질문하면 아래 표가 <b>저절로</b> 채워집니다.</p>
-      <span class="field-l" id="lbTopic"><i class="n">1</i>오늘의 주제 <small>카드를 누르면 자세한 도움말이 펴집니다</small></span>
+      <p>40분 수업 화면과 우리 반 QR이 함께 열립니다. 아이들이 질문하면 표가 <b>저절로</b> 채워집니다.</p>
+      <span class="field-l" id="lbTopic"><i class="n">1</i>오늘의 주제 <small>제목을 누르면 자세한 도움말이 펴집니다</small></span>
       <div class="gsw" role="group" aria-label="학년 고르기"><button type="button" data-g="34">3 · 4학년</button><button type="button" data-g="56">5 · 6학년</button></div>
       <div class="topics" role="group" aria-labelledby="lbTopic" id="topicGrid"></div>
       <label class="field-l" for="topicOwn" style="margin-top:14px">찾는 주제가 없으면 직접 쓰십시오 <small>위에서 고른 학년의 화면으로 열립니다</small></label>
@@ -599,7 +668,7 @@
       <input type="text" id="roomCls" maxlength="20" autocomplete="off" placeholder="예: 5-2">
       <label class="share"><input type="checkbox" id="roomShare" checked><span><b>질문 글도 누가 썼는지 모르게 나누기</b><small>꾸러미를 만든 교사에게 갑니다. 번호 · 반 · 학교 · 시각은 빼고, 학교 이름 · 전화번호 · 선생님 이름은 ○○로 가립니다. 질문 예시를 모으는 데만 씁니다. 원하지 않으시면 끄십시오.</small></span></label>
       <label class="share"><input type="checkbox" id="roomAi" checked><span><b>학생이 우리아이AI에도 바로 물어보기</b><small>질문을 기록하면 「내 질문 복사하고 우리아이AI 열기」 단추가 나옵니다. 울산광역시교육청 서비스라 가입이 없습니다. 약관에 따라 만 14세 미만은 선생님이 함께 계실 때만 쓰게 해 주십시오. 다른 지역이거나 AI 없이 하시려면 끄십시오.</small></span></label>
-      <div class="btnrow"><button class="btn big" type="button" id="roomOpen">수업 열기</button></div>
+      <div class="btnrow"><button class="btn big" type="button" id="roomOpen">고른 주제로 수업 열기</button></div>
       <p class="small" id="roomWhat" style="margin-top:8px">학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와 <b>누가 썼는지 모르게 가린 질문 글</b>이 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.</p>
       <p class="small" id="roomMsg" role="status" style="margin-top:8px"></p>
       <div class="btnrow" id="afterClose" hidden><a class="btn" href="#reply">회신하기 — 누르기만 해도 됩니다</a></div>
@@ -611,6 +680,7 @@
         <li><i>2</i><div><b>아이들이 찍고 번호 누르기</b></div></li>
         <li><i>3</i><div><b>아래 표가 저절로 채워짐</b></div></li>
       </ol>
+      <div class="btnrow" style="margin:0 0 14px"><button class="btn big" type="button" id="deckBtn">40분 수업 화면 열기</button></div>
       <div class="grid2">
         <div>
           <div class="roomcode">우리 반 코드<b id="roomCode"></b></div>
@@ -723,16 +793,28 @@
 
 
 <footer>
-  <span><span class="pm"><b>P</b>.<b>R</b>.<b>O</b>.<b>M</b>.<b>P</b>.<b>T</b>.</span> 질문 수업 꾸러미 · 첫 화면 v2 · 2026.12</span>
+  <span><span class="pm"><b>P</b>.<b>R</b>.<b>O</b>.<b>M</b>.<b>P</b>.<b>T</b>.</span> 질문 수업 꾸러미 · 첫 화면 v3 · 2026.12</span>
   <span>울산 약수초등학교 서성민</span>
 </footer>
+</div>
+
+<!-- ═══════════ 40분 수업 화면 — 칠판에 띄우고 「다음」만 (2026.12.22 (354)) ═══════════ -->
+<div class="deck" id="deck" role="dialog" aria-modal="true" aria-label="40분 수업 화면" hidden>
+  <div class="dtop">
+    <div class="dseg" id="dSeg"></div>
+    <span class="dtime" id="dTime" role="timer" aria-label="남은 시간"></span><button class="tb" type="button" id="dPause">멈춤</button><button class="tb" type="button" id="dPlus">+1분</button>
+    <button class="tb" type="button" id="dQr">QR</button><button class="tb" type="button" id="dFull">화면 꽉 차게</button><button class="tb" type="button" id="dClose">닫기</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+  <div class="dsay" id="dSay"><b>선생님</b><div id="dSayIn"></div><button type="button" id="dSayBtn">숨기기</button></div>
+  <div class="dnav"><button class="btn sec" type="button" id="dPrev">이전</button><span id="dPos"></span><button class="btn" type="button" id="dNext">다음</button></div>
 </div>
 
 <script>
 (function(){
   var VIEWS = ['why','teacher','student','collect','reply'], KEY = 'prompt-kit-start-v1';
   var framed = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
-  var S = { prep:{}, use:'', grade:'', r1:'', r2:'', r3:'', g:'', c1:[], c2:[], ai:'1' };
+  var S = { prep:{}, use:'', grade:'', r1:'', r2:'', r3:'', g:'', c1:[], c2:[], ai:'1', share:'1', say:'1', used:[] };
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
   function $(id){ return document.getElementById(id); }
@@ -1249,7 +1331,7 @@ var TOPICS = [
     var bs = document.querySelectorAll('.gsw button'); for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-g') === g ? 'true' : 'false');
     $('bookG').textContent = bandName(g);
     $('bookList').innerHTML = TOPICS.filter(function(x){ return x.g === g; }).map(function(x){ return '<details class="box book"><summary>' + x.e + ' ' + esc(x.t) + ' <small>' + esc(x.s) + '</small></summary>' + topicInfo(x) + '</details>'; }).join('');
-    paintTopics();
+    paintTopics(); paintHero();
   }
   (function(){ var bs = document.querySelectorAll('.gsw button'); for (var i = 0; i < bs.length; i++) bs[i].addEventListener('click', function(){
     var g = this.getAttribute('data-g'); if (g === S.g) return;
@@ -1257,11 +1339,11 @@ var TOPICS = [
   }); })();
   /* 주제 도움말 — 학생 화면에 보이는 것(이야기 · 낱말)과 선생님께만 보이는 것(여는 말 · 첫 5분 · 네 층 보기 질문 · 살필 점) */
   function topicInfo(x){
-    return '<div class="tinfo"><h3>' + x.e + ' ' + esc(x.t) + ' <small class="muted" style="font-weight:400;font-size:15px">' + esc(x.s) + '</small></h3><dl>'
+    return '<div class="tinfo"><h3>' + x.e + ' ' + esc(x.t) + ' <small class="muted" style="font-weight:400;font-size:15px">' + esc(x.s) + '</small></h3>' + (function(i){ return '<div class="btnrow tgo" style="margin:0 0 12px"><button class="btn" type="button" data-go="' + i + '">이 주제로 바로 수업</button>' + (relayUrl() ? '<button class="btn sec" type="button" data-go="' + i + '" data-pre="1">먼저 넘겨 보기</button>' : '') + '</div>'; })(TOPICS.indexOf(x)) + '<dl>'
       + '<dt>수업 여는 말</dt><dd>' + esc(x.o) + '</dd>'
       + '<dt>첫 5분</dt><dd>AI에게 물을 두 질문입니다. 단추를 누르면 질문이 복사되고 우리아이AI가 새 창으로 열립니다. <b>맨 아래 칸에 붙여 넣고</b> 보내십시오. 두 창을 번갈아 보여 주시면 됩니다.'
-      + [0, 2].map(function(k, n){ return '<div class="askrow"><b>' + (n ? '②' : '①') + ' “' + esc(x.l[k]) + '”</b><button class="btn" type="button" data-ask="' + esc(x.l[k]) + '" data-w="' + (n + 1) + '">복사하고 우리아이AI 열기</button></div>'; }).join('')
-      + '<button class="btn quiet" type="button" data-copy="' + esc(x.l[0] + ' / ' + x.l[2]) + '">다른 AI를 쓰시면 — 두 질문 복사</button></dd>'
+      + askTwo(x).map(function(q, n){ return '<div class="askrow"><b>' + (n ? '②' : '①') + ' “' + esc(q) + '”</b><button class="btn" type="button" data-ask="' + esc(q) + '" data-w="' + (n + 1) + '">복사하고 우리아이AI 열기</button></div>'; }).join('')
+      + '<button class="btn quiet" type="button" data-copy="' + esc(askTwo(x).join(' / ')) + '">다른 AI를 쓰시면 — 두 질문 복사</button></dd>'
       + '<dt>학생 화면</dt><dd>' + esc(x.d) + '<div class="ws" style="margin-top:6px">' + x.n.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
       + '<dt>붙일 말</dt><dd><div class="ws">' + x.w.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
       + '<dt>보기 질문</dt><dd><ul class="qs">' + x.l.map(function(q, i){ return '<li><span class="lvl l' + i + '">' + i + '층</span>' + esc(q) + '</li>'; }).join('') + '</ul><span class="small">선생님께만 보입니다. 아이들이 막힐 때 하나만 들려주십시오.</span></dd>'
@@ -1288,7 +1370,7 @@ var TOPICS = [
   /* 켰는지는 반 코드에 들어 있다(글자 번호의 합이 짝수면 켬) — QR로 와도 코드를 쳐 넣어도 같고, 받는 자리는 바뀌지 않는다. 11의 codeAi와 같은 글자 */
   function codeAi(c){ var n = 0; for(var i=0;i<c.length;i++) n += c.charCodeAt(i); return n % 2 === 0; }
   $('roomAi').checked = S.ai !== '0';
-  $('roomAi').addEventListener('change', function(){ S.ai = this.checked ? '1' : '0'; save(); });
+  $('roomAi').addEventListener('change', function(){ S.ai = this.checked ? '1' : '0'; save(); paintHero(); });
   var TP = { t: '' };
   function b64u(buf){ var a = new Uint8Array(buf), t = ''; for (var i = 0; i < a.length; i++) t += String.fromCharCode(a[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(t){ t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -1319,7 +1401,7 @@ var TOPICS = [
     $('topicGrid').innerHTML = TOPICS.map(function(x, i){
       if (x.g !== g) return '';
       var on = TP.t === x.t;
-      return '<button type="button" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i aria-hidden="true">' + x.e + '</i><span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span></button>' + (on ? topicInfo(x) : '');
+      return '<div class="tc"><button type="button" data-i="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '"><i aria-hidden="true">' + x.e + '</i><span><b>' + esc(x.t) + '</b><small>' + esc(x.s) + '</small></span></button><button class="go1" type="button" data-go="' + i + '" aria-label="' + esc(x.t) + ' — 바로 수업">바로 수업</button></div>' + (on ? topicInfo(x) : '');
     }).join('');
   }
   $('topicGrid').addEventListener('click', function(ev){
@@ -1328,12 +1410,14 @@ var TOPICS = [
     var nb = $('topicGrid').querySelector('button[data-i="' + i + '"]'); if (nb) { nb.focus({ preventScroll: true }); if (TP.t) nb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   });
   $('topicOwn').addEventListener('input', function(){ TP.t = this.value.trim(); paintTopics(); });
-  /* (348) 질문 글 나누기 — 끄면 숫자만(347). 받는 자리는 수업마다 이 표시를 지켜, 끈 수업의 글은 받지 않는다 */
-  $('roomShare').addEventListener('change', function(){
-    $('roomWhat').innerHTML = this.checked
+  /* (348) 질문 글 나누기 — 끄면 숫자만(347). 받는 자리는 수업마다 이 표시를 지켜, 끈 수업의 글은 받지 않는다. (354) 한 번 끄면 다음 수업에도 꺼진 채로 */
+  function paintShare(){
+    $('roomWhat').innerHTML = $('roomShare').checked
       ? '학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와 <b>누가 썼는지 모르게 가린 질문 글</b>이 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.'
       : '학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 글이 아닌 <b>숫자</b>(학생 수 · 질문 수 · 층)만 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.';
-  });
+  }
+  $('roomShare').checked = S.share !== '0'; paintShare();
+  $('roomShare').addEventListener('change', function(){ S.share = this.checked ? '1' : '0'; save(); paintShare(); paintHero(); });
   function paintPast(){
     var past = RM.list.filter(function(x){ return x.code !== RM.cur && fresh(x); }).reverse();
     $('pastBox').hidden = !past.length;
@@ -1352,7 +1436,7 @@ var TOPICS = [
     $('autoWhere').hidden = !!url;
     $('roomPick').hidden = !url || !!r;
     $('roomOn').hidden = !url || !r;
-    $('autoH').textContent = !url ? '저절로 모으기' : r ? '수업이 열려 있습니다' : '주제를 고르고 「수업 열기」를 누르십시오';
+    $('autoH').textContent = !url ? '저절로 모으기' : r ? '수업이 열려 있습니다' : '주제에서 「바로 수업」을 누르십시오';
     if (!hosted) {
       $('autoWhere').innerHTML = (framed ? '미리 보기 화면입니다. <b>저절로 모으기</b>는 꾸러미를 <b>인터넷 주소</b>로 열어서 하십시오.'
         : '<b>저절로 모으기</b>는 꾸러미를 <b>인터넷 주소</b>로 열었을 때 씁니다. 내려받은 파일에서는 위의 「파일이나 글로 모으기」를 쓰십시오.')
@@ -1380,34 +1464,34 @@ var TOPICS = [
     try { $('qr').innerHTML = QR.svg(L); } catch(e){ $('qr').textContent = ''; }
     $('teachLink').value = teachFor(r);
   }
-  $('roomOpen').addEventListener('click', function(){
-    var url = relayUrl(), b = this; if (!url) return;
-    if (!window.crypto || !crypto.subtle) { $('roomMsg').textContent = '이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주십시오.'; return; }
-    var topic = TP.t, g = (topicOf(TP.t) || { g: band() }).g, cls = $('roomCls').value.trim(), share = $('roomShare').checked ? 1 : 0, ai = $('roomAi').checked, C = crypto.subtle, pub = '', d = '', tries = 0;
-    b.disabled = true; $('roomMsg').textContent = '수업을 여는 중…';
-    C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey'])
+  /* 수업 열기 — 이 기기에서 열쇠를 만들고, 자물쇠와 주제만 받는 자리에 맡긴다. (354) 「수업 시작」 · 「바로 수업」 · 「고른 주제로 수업 열기」가 모두 이것을 부른다 */
+  function openRoom(o){
+    var url = relayUrl(), C = window.crypto && crypto.subtle, pub = '', d = '', tries = 0;
+    if (!url || !C) { $('roomMsg').textContent = !C ? '이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주십시오.' : ''; return Promise.reject('no'); }
+    $('roomMsg').textContent = '수업을 여는 중…';
+    return C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey'])
       .then(function(k){ return Promise.all([C.exportKey('raw', k.publicKey), C.exportKey('jwk', k.privateKey)]); })
       .then(function(x){
         pub = b64u(x[0]); d = x[1].d;
         var go = function(){
-          var code = newCode(ai); tries++;
-          return postJSON(url, { a: 'open', r: code, pub: pub, topic: topic, share: share }).then(function(o){
-            if (o && o.ok) return code;
-            if (o && o.err === 'taken' && tries < 4) return go();
-            throw (o && o.err) || 'net';
+          var code = newCode(o.ai); tries++;
+          return postJSON(url, { a: 'open', r: code, pub: pub, topic: o.topic, share: o.share }).then(function(z){
+            if (z && z.ok) return code;
+            if (z && z.err === 'taken' && tries < 4) return go();
+            throw (z && z.err) || 'net';
           });
         };
         return go();
       })
       .then(function(code){
-        addRoom({ code: code, pub: pub, d: d, topic: topic, g: g, cls: cls, share: share, at: Date.now() }, true);
+        addRoom({ code: code, pub: pub, d: d, topic: o.topic, g: o.g, cls: o.cls, share: o.share, at: Date.now() }, true);
+        if (o.topic) { S.used = (S.used || []).filter(function(q){ return q !== o.topic; }).concat(o.topic).slice(-40); save(); }
         $('roomMsg').textContent = ''; paintRoom(); roomLoad(true);
         $('roomLive').textContent = '수업을 열었습니다 — 학생이 기록하면 여기에 저절로 들어옵니다(20초마다 확인).';
-        toast('수업을 열었습니다. QR을 띄우거나 코드를 알려 주십시오.');
-      })
-      .catch(function(e){ $('roomMsg').textContent = e === 'busy' ? '받는 자리가 붐빕니다. 잠시 뒤 다시 눌러 주십시오.' : '받는 자리에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주십시오.'; })
-      .then(function(){ b.disabled = false; });
-  });
+        return code;
+      }, function(e){ $('roomMsg').textContent = e === 'busy' ? '받는 자리가 붐빕니다. 잠시 뒤 다시 눌러 주십시오.' : '받는 자리에 닿지 못했습니다. 인터넷을 확인하고 다시 눌러 주십시오.'; throw e; });
+  }
+  $('roomOpen').addEventListener('click', function(){ startLesson(TP.t, (topicOf(TP.t) || { g: band() }).g, false, true); });
   /* 여는 쪽 — 비밀 열쇠(이 기기)와 학생 기기의 한때 공개 열쇠로 AES 열쇠를 다시 만든다. 열리지 않는 글은 건너뜀 */
   var KC = {};
   function privKey(r){
@@ -1455,7 +1539,7 @@ var TOPICS = [
         $('roomLive').textContent = e === 'room' ? '받는 자리에 이 수업이 없습니다(7일이 지나 지워졌을 수 있습니다). 「수업 닫기」 뒤 새로 여십시오.'
           : '받는 자리를 읽지 못했습니다(' + hhmm() + '). 인터넷이 되면 저절로 다시 읽습니다.';
       })
-      .then(function(){ roomBusy = false; });
+      .then(function(){ roomBusy = false; deckLive(); });
   }
   $('roomRead').addEventListener('click', function(){ roomLoad(); });
   $('linkCopy').addEventListener('click', function(){
@@ -1464,12 +1548,12 @@ var TOPICS = [
     var fb = function(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} ta.remove(); if (ok) done(); else toast('복사하지 못했습니다. 코드를 칠판에 적어 주십시오.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
   });
-  $('qrBig').addEventListener('click', function(){
-    var r = curRoom(); if (!r) return;
+  $('qrBig').addEventListener('click', function(){ var r = curRoom(); if (r) bigQr(r); });
+  function bigQr(r){
     var o = document.createElement('div'); o.className = 'qrfull'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', '반 QR과 코드');
     o.innerHTML = '<p>카메라로 찍어요' + (r.topic ? ' — ' + esc(r.topic) : '') + '</p><div>' + QR.svg(linkFor(r)) + '</div><span class="bigcode">' + codeShow(r.code) + '</span><small>카메라가 안 되면 이 주소를 열고 코드를 넣어요</small><small>' + esc(dUrl()) + '</small><small>아무 곳이나 누르면 닫힙니다</small>';
     o.addEventListener('click', function(){ o.remove(); }); document.body.appendChild(o);
-  });
+  }
   $('roomClose').addEventListener('click', function(){
     if (this.getAttribute('data-armed') !== '1') { this.setAttribute('data-armed', '1'); this.textContent = '한 번 더 누르면 닫습니다'; var b = this; setTimeout(function(){ b.removeAttribute('data-armed'); b.textContent = '수업 닫기'; }, 3000); return; }
     this.removeAttribute('data-armed'); this.textContent = '수업 닫기';
@@ -1477,7 +1561,8 @@ var TOPICS = [
     RM.cur = ''; rsave(); TP.t = ''; $('topicOwn').value = ''; paintTopics(); paintRoom();
     $('roomMsg').textContent = '수업을 닫았습니다. 표는 그대로 있습니다 — 7일 안에는 「지난 수업 다시 열기」로 다시 볼 수 있습니다.';
   });
-  setInterval(function(){ if ($('collect').classList.contains('on') && !document.hidden) roomLoad(true); }, 20000);
+  setInterval(function(){ if ((DK.on || $('collect').classList.contains('on')) && !document.hidden) roomLoad(true); }, 20000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && DK.on) roomLoad(true); });   /* 우리아이AI 창을 보고 돌아왔을 때 바로 */
   window.addEventListener('hashchange', function(){ if ($('collect').classList.contains('on')) roomLoad(true); });
 
   /* 회신 — 「바로 보내기」(인터넷 주소로 열었을 때). 고르고 쓴 것 · 이 기기의 표에서 센 학생 수 · 질문 수(숫자만) · 연 수업의 주제만 간다 */
@@ -1520,17 +1605,224 @@ var TOPICS = [
   }
   window.addEventListener('hashchange', preReply);
 
+
+  /* ═══════════ 한 번 누르면 열리는 수업 (2026.12.22 (354)) ═══════════
+     선생님 「자동으로 모든 수업이 준비되어서 클릭만 하면 준비가 되서 채워지고, 학생들도 거기에 맞춰서 할 수 있게」 —
+     「수업 시작」 한 번 → ① 우리 반 QR이 저절로 생기고 ② 칠판에 띄울 열 장이 고른 주제로 채워진다. 선생님은 「다음」만 누른다(화살표 자판 · 리모컨도 됨).
+     시간은 40분 흐름(5 · 7 · 13 · 10 · 5)대로, 선생님이 할 말은 노란 줄에. 학생 진단기의 「오늘 할 일」(11의 paintTodo)과 같은 이름 · 같은 차례.
+     「먼저 넘겨 보기」는 수업을 열지 않는다(받는 자리에 아무것도 쓰지 않음). 받는 자리(relay_gs.js)는 바뀌지 않았다. */
+  /* 주제마다 [제목, 칠판에 띄울 그림 글자, 준비물 없이 여는 물음, ②번 답이 다루는 것 둘, (②번으로 물을 다른 질문)] — 제목이 TOPICS와 같아야 함(자가 점검 46) */
+  var OPENERS = [
+    ['강아지와 고양이, 무엇이 궁금할까?','🐶🐱','강아지나 고양이를 보고 궁금했던 적이 있나요?',['산책할 때','냄새를 맡는 까닭']],
+    ['씨앗은 어떻게 자랄까?','🌰🌱🌻','이 작은 씨앗 안에서 무슨 일이 일어날까요?',['물을 안 주면','시드는 까닭']],
+    ['나비는 어떻게 어른이 될까?','🥚🐛🦋','알, 애벌레, 나비. 그 사이에 무슨 일이 있었을까요?',['애벌레일 때와 나비일 때','먹이가 다른 까닭']],
+    ['물의 변신, 얼음과 물방울','🧊💧☁️','얼음을 교실에 두면 어떻게 될까요?',['여름의 차가운 컵','물방울이 맺히는 까닭']],
+    ['우리 둘레의 소리','🔔🥁👂','눈을 감고 30초 동안 들어 봐요. 어떤 소리가 들렸나요?',['실이 늘어지면','안 들리는 까닭']],
+    ['우리 동네에서 자주 가는 곳','🏞️🚒📮','어제 학교 끝나고 어디에 갔나요?',['우리 동네 공원','저녁에 많은 까닭']],
+    ['옛날 어린이는 어떻게 지냈을까?','🏺🪁🏠','전깃불이 없던 때에는 밤에 무엇을 하며 놀았을까요?',['옛날과 오늘날 부엌','다른 까닭']],
+    ['탈것은 어떻게 달라졌을까?','🚶🚌🚄','가장 멀리 가 본 곳은 어디인가요? 무엇을 타고 갔나요?',['비가 오는 날','버스가 늦는 까닭']],
+    ['우리 교실 쓰레기 줄이기','🗑️📄🥛','우리 교실 쓰레기통에는 무엇이 가장 많을까요?',['우리 교실','종이가 많은 까닭']],
+    ['우리 반 약속, 왜 필요할까?','🤝🚶🧹','우리 반 약속 가운데 가장 지키기 어려운 것은 무엇인가요?',['복도에서 뛰면','위험한 까닭']],
+    ['몸을 움직이면 무슨 일이 생길까?','🤸💓💦','제자리에서 30초 뛰어 봐요. 몸에서 무엇이 달라졌나요?',['달리기를 하면','숨이 차는 까닭']],
+    ['이야기 속 인물에게 묻고 싶은 것','📖🐇🐢','토끼와 거북 이야기를 한 문장씩 이어서 말해 볼까요?',['흥부와 제비','도와준 까닭']],
+    ['빛이 나아가는 길, 무엇이 궁금할까?','🔦🪞🌈','물컵에 꽂은 빨대가 꺾여 보인 적이 있나요?',['물속의 빨대','꺾여 보이는 까닭']],
+    ['우리나라 산과 강, 좁혀서 물어보기','🏔️🌊🏙️','가 본 산이나 바다 가운데 우리 동네와 가장 다른 곳은 어디였나요?',['우리나라 동쪽','산이 많은 까닭']],
+    ['AI는 무엇을 보고 답을 만들까?','🤖📚❓','AI가 틀린 답을 한 것을 본 적이 있나요?',['같은 질문을 다시 하면','답이 달라지는 까닭']],
+    ['물에 녹는 양, 실험과 맞춰 보기','🧂💧🌡️','소금을 찬물과 따뜻한 물에 넣으면 어느 쪽이 먼저 녹을까요?',['물이 뜨거우면','더 녹는 까닭']],
+    ['생활 속 인권, 무엇을 물어야 할까?','♿🚸🏫','오늘 학교에 오는 길에, 누군가에게 불편했을 곳이 있었나요?',['휠체어를 탈 때','문턱이 불편한 까닭']],
+    ['우리 학교 분리배출, 더 잘하려면?','♻️🥤📦','분리배출함에 잘못 들어간 것을 본 적이 있나요?',['우리 학교','섞여 버려지는 까닭']],
+    ['운동할 때 우리 몸에서는 무슨 일이?','🫀🏃💦','손목을 짚고 15초 동안 세어 봐요. 몇 번 뛰었나요?',['운동을 하면','심장이 빨리 뛰는 까닭']],
+    ['화석이 들려주는 옛날 이야기','🦕🐚🪨','조개 화석이 높은 산에서 나왔어요. 이상한 점이 있나요?',['산꼭대기','조개 화석이 나오는 까닭']],
+    ['유물 하나로 옛사람에게 묻기','🏺🔥🏛️','옛날 그릇은 바닥이 뾰족했어요. 어떻게 세웠을까요?',['신석기 시대','무늬를 새긴 까닭']],
+    ['이 뉴스, 그대로 믿어도 될까?','📰📱❓','제목을 보고 깜짝 놀랐는데 내용은 달랐던 적이 있나요?',['뉴스 제목만 읽으면','잘못 아는 까닭'],'뉴스 제목만 읽으면 왜 잘못 알 수 있어?'],
+    ['우리 집 전기, 어디에 많이 쓸까?','💡❄️🔌','교실에서 전기를 쓰는 물건을 1분 동안 찾아봐요. 몇 개인가요?',['우리나라 여름','많이 쓰는 까닭']],
+    ['내가 하고 싶은 일, 무엇부터 알아볼까?','🧭🩺🎨','오늘 학교에 오는 동안 일하는 사람을 몇 명 보았나요?',['AI가 발전하면','직업이 없어지는 까닭']]
+  ];
+  function openerOf(t){ for (var i = 0; i < OPENERS.length; i++) if (OPENERS[i][0] === t) return OPENERS[i]; return null; }
+  /* 「이 기사는 …」처럼 AI가 알 수 없는 것을 가리키는 질문은 ②번으로 묻지 않는다 */
+  function askTwo(x){ var o = openerOf(x.t); return [x.l[0], o && o[4] || x.l[2]]; }
+  var SEG = [['답 견주기', 5], ['질문 사다리', 7], ['내 질문 쓰기', 13], ['고쳐 쓰기', 10], ['짝과 읽기', 5]], DSEG = [-1, 0, 0, 0, 1, 1, 2, 3, 4, 4], DN = DSEG.length;
+  var DK = { on: false, i: 0, t: '', g: '56', pre: false, code: '', st: '', seg: -1, end: 0, left: 0, pause: false }, DKEY = 'prompt-kit-deck-v1';
+  function dkSave(){ try { if (DK.on) sessionStorage.setItem(DKEY, JSON.stringify(DK)); else sessionStorage.removeItem(DKEY); } catch(e){} }
+  function dRoom(){ for (var i = 0; i < RM.list.length; i++) if (DK.code && RM.list[i].code === DK.code) return RM.list[i]; return null; }
+  function dAi(){ return !hosted ? false : DK.code ? codeAi(DK.code) : S.ai !== '0'; }
+  function goalN(){ return DK.g === '34' ? 2 : 4; }
+  function dStat(){
+    var L = DK.code ? COL.filter(function(r){ return r.src === 'room' && r.room === DK.code; }) : [], who = {}, w = 0;
+    L.forEach(function(r){ who[r.no] = 1; if (r.prev) w++; });
+    return { s: Object.keys(who).length, n: L.length, w: w, L: L };
+  }
+  function qrBox(sm){
+    var r = dRoom(), addr = esc(dUrl().replace(/^https?:\/\//, ''));
+    if (r) return '<div class="dqr' + (sm ? ' sm' : '') + '" id="dQrBox"><div class="q">' + QR.svg(linkFor(r)) + '</div><b class="c">' + codeShow(r.code) + '</b><small>카메라가 안 되면 ' + addr + ' 를 열고 코드를 넣어요</small></div>';
+    var h = DK.st === 'opening' ? '<b>우리 반 QR을 만드는 중…</b>'
+      : DK.st === 'fail' ? '<b>QR을 만들지 못했습니다</b><small>인터넷을 확인하고 다시 눌러 주십시오. QR 없이도 수업은 그대로 하실 수 있습니다.</small><button class="btn" type="button" data-d="open">다시 만들기</button>'
+      : DK.pre && relayUrl() ? '<b>여기에 우리 반 QR이 생깁니다</b><small>지금은 넘겨 보는 중이라 수업이 열리지 않았습니다.</small><button class="btn" type="button" data-d="open">이 수업 시작</button>'
+      : '<b>질문 진단기를 열어요</b><small>' + (hosted ? addr : '질문진단기.html 파일을 두 번 누릅니다') + '</small>';
+    return '<div class="dqr' + (sm ? ' sm' : '') + '" id="dQrBox">' + h + '</div>';
+  }
+  function liveLine(k){
+    var s = dStat();
+    if (!DK.code) return hosted && DK.pre ? '수업을 시작하면 몇 명이 썼는지 여기에 저절로 나옵니다' : '';
+    return k === 'w' ? (s.w ? '고쳐 쓴 질문 ' + s.w + '개' : '아직 고쳐 쓴 질문이 없어요') : (s.n ? s.s + '명이 질문 ' + s.n + '개를 썼어요' : '첫 질문을 기다리고 있어요');
+  }
+  function live(k){ var t = liveLine(k); return t ? '<div class="live" data-live="' + k + '" role="status">' + t + '</div>' : ''; }
+  function chipsH(a, c){ return '<div class="ws dw ' + (c || '') + '">' + a.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div>'; }
+  function askCard(q, lv, tags, fit, n){
+    return '<div class="ask"><div class="who">' + (n === 1 ? '① 넓게 물었을 때' : '② 콕 집어 물었을 때') + ' <span class="lvl l' + lv + '">' + lv + '층</span></div><div class="bubble">' + esc(q) + '</div>'
+      + '<div class="ans"><div class="tagrow">' + tags.map(function(t){ return '<span' + (fit ? ' class="fit"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</div>'
+      + (fit ? [82, 60] : tags.join('').length > 24 ? [96, 70] : [96, 88, 93, 70]).map(function(w){ return '<div class="ln" style="width:' + w + '%"></div>'; }).join('') + '</div>'
+      + '<button class="btn" type="button" data-ask="' + esc(q) + '" data-w="' + n + '">복사하고 우리아이AI 열기</button></div>';
+  }
+  /* 맞혀 보기 — 오늘 주제의 질문은 베끼게 되므로 다른 주제의 보기 질문으로(층은 진단기가 읽은 것과 같음 — 자가 점검 44) */
+  function quizOf(){
+    var L = TOPICS.filter(function(x){ return x.g === DK.g; }), at = 0; L.forEach(function(x, i){ if (x.t === DK.t) at = i; });
+    var a = L[(at + 5) % L.length], b = L[(at + 8) % L.length];
+    return DK.g === '34' ? [[a.l[1], 1], [a.l[0], 0], [b.l[2], 2]] : [[a.l[1], 1], [b.l[0], 0], [a.l[3], 3], [b.l[2], 2]];
+  }
+  function slide(i){
+    var x = topicOf(DK.t), o = openerOf(DK.t), y = DK.g === '34', t = DK.t || '오늘 궁금한 것', em = o ? o[1] : x ? x.e : '💬', G = goalN(), ai = dAi(),
+        nar = y ? '콕 집어 주는 말' : '범위를 좁히는 말', two = x ? askTwo(x) : [LAD[DK.g][0][2], LAD[DK.g][2][2]];
+    if (i === 0) return ['<div class="d2"><div><div class="dk">오늘의 수업</div><div class="dem" aria-hidden="true">' + em + '</div><h2>' + esc(t) + '</h2><ol class="dlist"><li><span>' + (dRoom() || (hosted && relayUrl()) ? '태블릿 카메라로 <b>QR</b>을 찍어요' : '<b>질문 진단기</b>를 열어요') + '</span></li><li><span><b>내 번호</b>를 눌러요 <small>이름은 쓰지 않아요</small></span></li><li><span>태블릿을 내려놓고 <b>칠판</b>을 봐요</span></li></ol></div>' + qrBox() + '</div>',
+      DK.pre && relayUrl() ? '<b>넘겨 보는 중입니다.</b> 수업은 열리지 않았습니다. 「다음」이나 자판의 → 를 눌러 끝까지 넘겨 보십시오.' : '<b>준비가 끝났습니다.</b> 이야기 · AI에게 물을 두 질문 · 사다리 맞히기가 모두 채워져 있습니다. 아이들이 번호까지 누르면 「다음」을 누르십시오.', ''];
+    if (i === 1) return ['<div class="dcen"><div class="dem big" aria-hidden="true">' + em + '</div><h2>' + esc(o ? o[2] : '“' + t + '” 하면 무엇이 궁금한가요?') + '</h2>' + (x ? '<p class="dst">' + esc(x.d) + '</p>' + chipsH(x.n) : '') + '</div>',
+      '“' + esc(o ? o[2] : t + ' 하면 무엇이 궁금한가요?') + '”', '두세 명만 말하게 하십시오.' + (x && x.c ? ' <b>살필 점</b> — ' + esc(x.c) : '')];
+    if (i === 2) return ['<h2 class="dcen" style="font-size:1.5em">같은 일이 궁금해도, 묻는 말이 다르면?</h2><div class="d2 eq">' + askCard(two[0], 0, x ? x.n : ['뜻', '원인', '역사', '여러 나라', '해결 방법'], false, 1) + askCard(two[1], 2, o ? o[3] : y ? ['늦게 자면', '졸린 까닭'] : ['우리나라 여름', '더워지는 까닭'], true, 2) + '</div>',
+      '“왜 답이 다를까요?”', '단추를 누르면 질문이 복사되고 새 창이 열립니다. 맨 아래 칸에 붙여 넣으십시오. 바쁘면 이 그림(답의 길이를 그린 것)만 보여 주십시오.'];
+    if (i === 3) return ['<h2 class="dcen">AI도 똑같아요</h2><div class="pair"><div><span class="ksay">“그거 가져와.”</span><i aria-hidden="true">🤔</i>무엇을 가져올지 <b>몰라요.</b></div><div><span class="ksay">“책상 위 파란 필통 가져와.”</span><i aria-hidden="true">✏️</i>무엇을 가져올지 <b>알아요.</b></div></div><p class="dcen" style="font-size:1.3em;font-weight:800">내가 물은 만큼만 답해요.<br>그래서 보내기 전에 <mark style="background:var(--hl);color:inherit">내 질문을 먼저 살펴봐요.</mark></p>',
+      '“친구에게 ‘그거 가져와’ 하면 무엇을 가져올지 몰라요. AI도 똑같아요.”', ''];
+    if (i === 4) return ['<h2 class="dcen">질문 사다리</h2><div class="ladder">' + LAD[DK.g].map(function(r, k){ return '<div class="rung l' + k + '"><b>' + k + '층<br>' + r[0] + '</b><span>' + r[1] + '</span><em>“' + r[2] + '”</em></div>'; }).join('') + '</div><p class="dcen" style="margin-top:.8em;font-weight:700">층은 점수가 아니에요. 알고 싶은 것에 맞으면 돼요.</p>',
+      y ? '“0층은 무엇을 묻는지 모르겠는 질문이에요. ‘잠 알려 줘’처럼요.”' : '“0층은 무엇을, 어디까지 묻는지 안 정해진 질문이에요.”', y ? '네 층을 다 외우지 않아도 됩니다. 0층과 1층이 어떻게 다른지만 알면 시작할 수 있습니다.' : '보기 질문을 한 줄씩 함께 읽으십시오.'];
+    if (i === 5) { var q = quizOf(); return ['<h2 class="dcen">몇 층일까요? <small style="font-size:.6em;font-weight:700;color:var(--sub)">손가락으로 0 · 1 · 2 · 3</small></h2><div class="quiz' + (q.length === 3 ? ' n3' : '') + '">' + q.map(function(k){ return '<button type="button" data-lv="' + k[1] + '">“' + esc(k[0]) + '”<span>눌러서 확인하기</span></button>'; }).join('') + '</div>',
+      '“하나, 둘, 셋 하면 손가락으로 몇 층인지 들어 봐요.”', '다르게 든 아이에게 까닭을 물어본 뒤 카드를 누르십시오. 생각이 다른 것이 좋은 이야깃거리입니다.']; }
+    if (i === 6) return ['<div class="d2"><div><h2>✏️ 내 질문 쓰기 — ' + (y ? '두' : '네') + ' 개</h2><ol class="dlist"><li><span>궁금한 것을 <b>질문</b>으로 써요</span></li><li><span>몇 층일지 <b>내가 먼저</b> 골라요</span></li><li><span>「<b>확인해 보기</b>」를 누르고 마지막 층을 정해요</span></li>' + (ai ? '<li><span>🤖 <b>하나만</b> 골라 우리아이AI에게 물어봐요 <small>새 창 맨 아래 칸에 붙여넣기</small></span></li>' : '') + '</ol>' + live('n') + '</div>' + qrBox(true) + '</div>',
+      '“먼저 몇 층일 것 같은지 골라 보세요.”', '꼭 지킬 하나 — 확인하기 전에 층을 먼저 고르게 하십시오.' + (x ? ' <details><summary>막힌 아이에게 들려줄 질문 하나</summary>' + esc(x.l[1]) + '</details>' : '')];
+    if (i === 7) return ['<h2>🔧 하나 골라 고쳐 쓰기</h2><p style="font-size:1.14em">내가 고른 층과 진단기가 읽은 층이 <b>달랐던 질문</b>을 하나 골라요. <b>' + nar + '</b>을 붙여 다시 써요.</p>' + (y ? '<div class="fixrow"><div class="b4"><small>고치기 전</small>잠 알려 줘</div><span aria-hidden="true">→</span><div class="af"><small>고친 뒤</small><mark>3학년은 하루에 몇 시간</mark> 자?</div></div>' : '<div class="fixrow"><div class="b4"><small>고치기 전</small>축제 알려줘</div><span aria-hidden="true">→</span><div class="af"><small>고친 뒤</small><mark>우리 구 가을</mark> 축제는 <mark>어디에서 열려?</mark></div></div>')
+      + '<div class="dk" style="margin-top:.6em">이런 말을 붙일 수 있어요</div>' + chipsH(x ? x.w : y ? ['겨울에', '우리 집에서', '비가 오는 날'] : ['작년에', '우리 학교에서', '비가 오는 날', '다른 나라와 견주어'], 'nar') + (ai ? '<p style="margin-top:.6em">🤖 고친 질문도 우리아이AI에게 물어서 <b>앞의 답과 견주어 봐요.</b></p>' : '') + live('w'),
+      y ? '“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”' : '“나는 2층이라 봤는데 왜 0층으로 보였을까?”', '이 수업의 핵심입니다. 진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.'];
+    if (i === 8) return ['<h2 class="dcen">🤝 짝과 바꿔 읽기</h2><p class="dcen" style="font-size:1.14em">고치기 전 질문과 고친 질문을 짝에게 읽어 줘요. 그리고 이렇게 말해요.</p><div class="frame">나는 <i>&nbsp;</i> 을(를) 붙였더니<br>묻는 것이 <i>&nbsp;</i> (으)로 달라졌어.</div><div id="dPairs"></div>' + (DK.code ? '<div class="dcen" style="margin-top:.7em"><button class="btn sec" type="button" data-d="pair">우리 반이 고쳐 쓴 질문 하나 보기</button></div>' : ''),
+      '“한 마디만 바꿨는데 어떻게 달라졌나요?”', DK.code ? '「하나 보기」는 번호 없이 바로 칠판에 보입니다. 친구 이름이나 장난 글이 걱정되면 누르지 마시고, 손을 든 아이가 읽게 하십시오.' : '두세 짝만 앞에서 읽게 하십시오.'];
+    var s = dStat();
+    return ['<h2 class="dcen">「다 했어요 · 선생님께 내기」를 눌러요</h2>' + (DK.code ? '<div class="nums3"><div><b data-live="S">' + s.s + '</b>질문한 친구</div><div><b data-live="N">' + s.n + '</b>우리 반이 쓴 질문</div><div><b data-live="W">' + s.w + '</b>고쳐 쓴 질문</div></div>' : '') + '<p class="dcen" style="font-size:1.3em;font-weight:800;margin-top:.5em">다음에 AI에게 물을 때, <mark style="background:var(--hl);color:inherit">보내기 전에</mark> 무엇을 할까요?</p>',
+      '“오늘 배운 것을 한 문장으로 말해 볼까요?”', '아이들의 화면에 「갔어요 ✓」가 보이면 끝입니다. 선생님 회신은 몇 개만 누르시면 1분이면 됩니다.'];
+  }
+  function paintDeck(){
+    var a = slide(DK.i), sg = DSEG[DK.i];
+    $('dBody').innerHTML = '<div>' + a[0] + '</div>'; $('dBody').scrollTop = 0;
+    $('dSayIn').innerHTML = a[1] + (a[2] ? '<small>' + a[2] + '</small>' : '');
+    $('dPos').textContent = (DK.i + 1) + ' / ' + DN;
+    $('dPrev').disabled = DK.i === 0; $('dNext').textContent = DK.i === DN - 1 ? '마치고 1분 회신하기' : '다음';
+    $('dSeg').innerHTML = SEG.map(function(s, k){ return '<button type="button" class="seg' + (k + 1) + (k < sg ? ' was' : '') + '" style="flex:' + (s[1] + 9) + '" data-s="' + k + '" data-m="' + s[1] + '분"' + (k === sg ? ' aria-current="step"' : '') + '>' + s[0] + ' ' + s[1] + '분</button>'; }).join('');
+    if (sg !== DK.seg) { DK.seg = sg; DK.pause = false; DK.left = sg < 0 ? 0 : SEG[sg][1] * 60000; DK.end = Date.now() + DK.left; }
+    tick(); dkSave();
+  }
+  function tick(){
+    if (!DK.on) return;
+    var e = $('dTime'), run = DK.seg >= 0; e.hidden = $('dPause').hidden = $('dPlus').hidden = !run; if (!run) return;
+    var ms = Math.max(0, DK.pause ? DK.left : DK.end - Date.now()), s = Math.ceil(ms / 1000);
+    e.textContent = s ? Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + s % 60 : '시간 끝'; e.classList.toggle('over', !s);
+    $('dPause').textContent = DK.pause ? '이어서' : '멈춤';
+  }
+  setInterval(tick, 500);
+  function deckLive(){
+    if (!DK.on) return; var s = dStat(), es = document.querySelectorAll('#dBody [data-live]');
+    for (var i = 0; i < es.length; i++) { var k = es[i].getAttribute('data-live'); es[i].textContent = k === 'S' ? s.s : k === 'N' ? s.n : k === 'W' ? s.w : liveLine(k); }
+  }
+  function goDeck(i){
+    if (i >= DN) { closeDeck(); location.hash = '#reply'; return; }
+    DK.i = Math.max(0, i); paintDeck();
+  }
+  function showDeck(){ DK.on = true; $('deck').hidden = false; document.body.classList.add('deckon'); document.querySelector('.wrap').inert = true; $('dSay').classList.toggle('off', S.say === '0'); $('dSayBtn').textContent = S.say === '0' ? '보기' : '숨기기'; paintDeck(); $('dNext').focus({ preventScroll: true }); if (DK.code) roomLoad(true); }
+  function closeDeck(){
+    if (!DK.on) return; DK.on = false; $('deck').hidden = true; document.body.classList.remove('deckon'); document.querySelector('.wrap').inert = false; dkSave();
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+    paintRoom(); paintHero();
+  }
+  /* 한 번 누르기 — 화면은 바로 열고, 우리 반 QR은 그사이에 만든다. 같은 주제로 45분 안에 연 수업이 있으면 그 수업을 이어서(두 번 눌러도 수업이 둘 생기지 않게) */
+  function startLesson(t, g, pre, fresh1){
+    var r = curRoom(), same = !pre && !fresh1 && r && r.topic === t && Date.now() - r.at < 27e5;
+    DK = { on: true, i: 0, t: t, g: g, pre: !!pre, code: same ? r.code : '', st: '', seg: -1, end: 0, left: 0, pause: false };
+    showDeck();
+    if (!pre && !same && relayUrl()) deckRoom();
+    if (same) toast('조금 전에 연 수업을 이어서 엽니다.');
+  }
+  function deckRoom(){
+    if (DK.st === 'opening') return;
+    var me = DK; DK.pre = false; DK.st = 'opening'; paintDeck();
+    openRoom({ topic: DK.t, g: DK.g, cls: $('roomCls').value.trim(), share: $('roomShare').checked ? 1 : 0, ai: $('roomAi').checked })
+      .then(function(code){ me.code = code; me.st = ''; }, function(){ me.st = 'fail'; })
+      .then(function(){ paintRoom(); if (DK === me && DK.on) { if (DK.i === 0 || DK.i === 6 || DK.i >= 8) paintDeck(); else dkSave(); if (me.st === 'fail') toast('우리 반 QR을 만들지 못했습니다. 첫 장에서 다시 만들 수 있습니다.'); } });
+  }
+  function resumeDeck(r){
+    var o = null; try { o = JSON.parse(sessionStorage.getItem(DKEY + '-last') || 'null'); } catch(e){}
+    DK = { on: true, i: o && o.code === r.code ? o.i : 0, t: r.topic, g: roomG(r) || band(), pre: false, code: r.code, st: '', seg: -1, end: 0, left: 0, pause: false }; showDeck();
+  }
+  $('dNext').addEventListener('click', function(){ goDeck(DK.i + 1); });
+  $('dPrev').addEventListener('click', function(){ goDeck(DK.i - 1); });
+  $('dClose').addEventListener('click', function(){ try { sessionStorage.setItem(DKEY + '-last', JSON.stringify({ code: DK.code, i: DK.i })); } catch(e){} var c = DK.code; closeDeck(); if (c) location.hash = '#collect'; });
+  $('dPause').addEventListener('click', function(){ if (DK.pause) DK.end = Date.now() + DK.left; else DK.left = Math.max(0, DK.end - Date.now()); DK.pause = !DK.pause; tick(); dkSave(); });
+  $('dPlus').addEventListener('click', function(){ if (DK.pause) DK.left += 6e4; else DK.end = Math.max(DK.end, Date.now()) + 6e4; tick(); dkSave(); });
+  $('dQr').addEventListener('click', function(){ var r = dRoom(); if (r) bigQr(r); else goDeck(0); });
+  $('dSayBtn').addEventListener('click', function(){ S.say = S.say === '0' ? '1' : '0'; save(); $('dSay').classList.toggle('off', S.say === '0'); this.textContent = S.say === '0' ? '보기' : '숨기기'; });
+  if (document.documentElement.requestFullscreen && !framed) $('dFull').addEventListener('click', function(){ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function(){}); }); else $('dFull').hidden = true;
+  $('dSeg').addEventListener('click', function(ev){ var b = ev.target.closest ? ev.target.closest('button[data-s]') : null; if (b) goDeck(DSEG.indexOf(+b.getAttribute('data-s'))); });
+  $('dBody').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    if (b.hasAttribute('data-lv')) { var v = b.getAttribute('data-lv'); b.setAttribute('data-on', v); b.querySelector('span').textContent = v + '층 · ' + LAD[DK.g][+v][0]; }
+    else if (b.getAttribute('data-d') === 'open') deckRoom();
+    else if (b.getAttribute('data-d') === 'pair') {
+      var P = dStat().L.filter(function(r){ return r.prev && r.prev !== r.text; });
+      if (!P.length) { $('dPairs').innerHTML = '<p class="dcen" style="margin-top:.6em">아직 고쳐 쓴 질문이 들어오지 않았습니다.</p>'; return; }
+      DK.pk = ((DK.pk == null ? -1 : DK.pk) + 1) % P.length; var r = P[P.length - 1 - DK.pk];
+      $('dPairs').innerHTML = '<div class="fixrow"><div class="b4"><small>고치기 전</small>' + esc(r.prev) + '</div><span aria-hidden="true">→</span><div class="af"><small>고친 뒤</small>' + esc(r.text) + '</div></div>'; b.textContent = '다른 질문 보기';
+    }
+  });
+  document.addEventListener('keydown', function(ev){
+    if (!DK.on || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var full = document.querySelector('.qrfull'), k = ev.key, inBtn = /^(BUTTON|SUMMARY|A)$/.test((document.activeElement || {}).tagName || '');
+    if (full) { if (k === 'Escape' || k === 'Enter' || k === ' ') { full.remove(); ev.preventDefault(); } return; }
+    if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && !inBtn)) { goDeck(Math.min(DN - 1, DK.i + 1)); ev.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { goDeck(DK.i - 1); ev.preventDefault(); }
+    else if (k === 'Escape') $('dClose').click();
+  });
+  window.addEventListener('hashchange', closeDeck);
+  /* 첫 화면의 「수업 시작」 — 이 기기에서 아직 하지 않은 주제를 차례로 권한다 */
+  var FIRST = { '34': 0, '56': 17 }, HERO = { '34': -1, '56': -1 };
+  function heroList(){ var g = band(), a = [], f = FIRST[g], L = TOPICS.map(function(x, i){ return i; }).filter(function(i){ return TOPICS[i].g === g; }), k = L.indexOf(f); for (var i = 0; i < L.length; i++) a.push(L[(k + i) % L.length]); return a; }
+  function heroTopic(){
+    var g = band(), a = heroList(), used = S.used || [];
+    if (HERO[g] < 0) { HERO[g] = 0; for (var i = 0; i < a.length; i++) if (used.indexOf(TOPICS[a[i]].t) < 0) { HERO[g] = i; break; } }
+    return TOPICS[a[HERO[g] % a.length]];
+  }
+  function paintHero(){
+    var x = heroTopic(), r = relayUrl() && curRoom(), now = r && new Date(r.at || 0).toDateString() === new Date().toDateString() && r.topic;
+    $('heroE').textContent = x.e; $('heroT').textContent = x.t; $('heroS').textContent = bandName(x.g) + ' · ' + x.s; $('heroH').textContent = x.h;
+    $('heroCont').hidden = !now; if (now) $('heroCont').textContent = '열어 둔 수업 이어서 하기 — ' + r.topic;
+    $('heroWhat').innerHTML = !hosted ? '이 화면은 아무것도 보내지 않습니다. 학생은 질문진단기.html을 엽니다.'
+      : '누르면 우리 반 QR이 생기고, 학생 질문은 잠긴 채 <b>이 기기</b>의 표에 모입니다. 꾸러미를 만든 교사에게는 숫자(학생 수 · 질문 수 · 층)' + ($('roomShare').checked ? '와 <b>누가 썼는지 모르게 가린 질문 글</b>이' : '만') + ' 갑니다. '
+        + ($('roomAi').checked ? '학생 화면에 우리아이AI를 여는 단추도 나옵니다(만 14세 미만은 선생님이 함께 계실 때만). ' : '우리아이AI 단추는 꺼 두셨습니다. ') + '<a href="#collect" id="heroSet">바꾸기</a>';
+  }
+  $('heroGo').addEventListener('click', function(){ var x = heroTopic(); startLesson(x.t, x.g); });
+  $('heroSee').addEventListener('click', function(){ var x = heroTopic(); startLesson(x.t, x.g, true); });
+  $('heroNext').addEventListener('click', function(){ heroTopic(); HERO[band()]++; paintHero(); });
+  $('heroCont').addEventListener('click', function(){ var r = curRoom(); if (r) resumeDeck(r); });
+  $('deckBtn').addEventListener('click', function(){ var r = curRoom(); if (r) resumeDeck(r); });
+  $('heroWhat').addEventListener('click', function(ev){ if (ev.target.id === 'heroSet') setTimeout(function(){ $('roomShare').parentNode.scrollIntoView({ block: 'center' }); }, 60); });
+  document.addEventListener('click', function(ev){ var b = ev.target.closest ? ev.target.closest('button[data-go]') : null; if (!b) return; var x = TOPICS[+b.getAttribute('data-go')]; startLesson(x.t, x.g, b.hasAttribute('data-pre')); });
+
   /* 내려받은 파일 · 미리 보기에서는 반 QR이 없으므로 세 걸음의 말을 바꾼다 */
   if (!hosted) {
-    $('go2').querySelector('span').innerHTML = '학생 기기에서 <b style="display:inline;font-size:inherit">질문진단기.html</b>을 엽니다. 아이들이 번호를 누르고 같은 주제를 고릅니다.'; $('go2').querySelector('b').textContent = '질문 진단기 열기';
-    $('go3').querySelector('span').textContent = '끝나면 「다 했어요 · 선생님께 내기」를 누릅니다. 낸 파일이나 글을 4번에 넣으면 한 표가 됩니다.'; $('go3').querySelector('b').textContent = '질문하고 내기';
-    var pb = document.querySelector('#why .btnrow a'); pb.setAttribute('href', '#teacher'); pb.textContent = '준비와 40분 보기'; document.querySelector('#why .btnrow a.sec').hidden = true;
-    document.querySelector('.doors a').setAttribute('href', '#teacher'); document.querySelector('.doors a span').lastChild.nodeValue = '준비와 40분 흐름을 봅니다';
+    $('go1').querySelector('span').textContent = '수업 화면 열 장이 열립니다. 준비할 것이 없습니다.';
+    $('go3').querySelector('span').innerHTML = '학생 기기에서 <b style="display:inline;font-size:inherit">질문진단기.html</b>을 열고 번호를 누릅니다. 끝나면 「다 했어요 · 선생님께 내기」를 누릅니다. 낸 파일이나 글을 4번에 넣으면 한 표가 됩니다.';
+    document.querySelector('#hero > p').innerHTML = '이야기 · AI에게 물을 두 질문 · 맞혀 보기가 모두 채워져 있습니다. 칠판에 띄우고 <b>「다음」</b>만 누르십시오.';
   }
+  $('heroSee').hidden = !relayUrl();
   paintBand();
   paintRoom();
   paintCol(); preReply();
   if ($('collect').classList.contains('on')) roomLoad();
+  /* 수업 중에 화면을 새로 고쳤을 때 — 보던 장 · 남은 시간 그대로 */
+  try { var ds = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); if (ds && ds.on && DSEG[ds.i] !== undefined) { DK = ds; if (DK.st === 'opening') DK.st = 'fail'; showDeck(); } } catch(e){}
 })();
 </script>
 </body></html>

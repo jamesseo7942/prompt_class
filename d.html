@@ -9,7 +9,8 @@
   /* 2026.12.01 화면을 다시 짬(판정 엔진은 그대로) — 네 걸음 막대 · 고치기 전 질문을 남기고 나란히 견주기 · 내 질문이 걸어온 길.
      층의 색은 물음이와 같은 네 색 — 빨강/초록처럼 좋고 나쁨으로 읽히는 색을 쓰지 않는다(층은 점수가 아니다).
      2026.12.22 (350) 선생님 「3~4학년이나 5~6학년 학생들이 하기에 가독성이 떨어진다」 — 글자를 키우고(학생 화면의 가장 작은 글자 15px · 3·4학년은 20px 바탕),
-     한 번에 하나씩(질문 쓰기 → 결과가 따로), 층마다 보기 질문, 주제 이야기와 눌러서 넣는 낱말. 학년에 따라 말이 바뀜(body.g34 · body.g56). */
+     한 번에 하나씩(질문 쓰기 → 결과가 따로), 층마다 보기 질문, 주제 이야기와 눌러서 넣는 낱말. 학년에 따라 말이 바뀜(body.g34 · body.g56).
+     2026.12.22 (354) 선생님 「학생들도 거기에 맞춰서 할 수 있게」 — 반 QR로 들어온 화면에는 네 걸음 막대 대신 「오늘 할 일」(선생님 수업 화면과 같은 이름 · 같은 차례)이 나오고, 기록할 때마다 다음 할 일을 하나만 알려 준다. */
   :root{
     --bg:#f3f6fb; --card:#ffffff; --ink:#1f2a44; --sub:#4d5867;
     --line:#d5dde8; --accent:#1f4e79; --accent2:#2f6fa8; --soft:#eef3fa;
@@ -185,6 +186,15 @@
   .sn{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:800;margin-right:8px;vertical-align:1px}
   .fold{margin-top:14px} .fold>summary{font-size:16.5px;padding:4px 0}
   .btn.done{background:var(--good);margin-top:10px}
+  .btn.done.wait{background:#fff;color:var(--good);box-shadow:inset 0 0 0 2px var(--good)}
+  /* 2026.12.22 (354) 오늘 할 일 — 선생님 수업 화면(25의 #deck)과 같은 이름 · 같은 차례 */
+  .todo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:14px}
+  .todo p{margin:0 0 8px;font-size:16px;color:var(--sub)} .todo p b{color:var(--ink)}
+  .todo ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}
+  .todo li{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:var(--soft);padding:7px 4px;text-align:center;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--sub);border:2px solid transparent}
+  .todo li i{flex:none;font-style:normal;font-size:20px;line-height:1.2} .todo li small{font-size:14.5px;font-weight:700;white-space:nowrap}
+  .todo li.did{background:#e7f5ec;color:var(--good)} .todo li.now{border-color:var(--accent2);background:#fff;color:var(--ink)}
+  .donext{margin-top:12px;padding:13px 15px;background:#fff7dc;border-radius:12px} .donext>b:first-child{display:block;font-size:15px;color:#7a5200} .donext .say{display:block;margin-top:6px;font-weight:700} .donext .btn{margin-top:10px} #handNext{margin-bottom:12px}
   /* 2026.12.22 (353) 우리아이AI로 이어 가기 — 무엇을 할지 떠나기 전에 다 보이게 */
   .aicard .q{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:1.05em;user-select:text;-webkit-user-select:text}
   .aicard .q span{display:block;font-size:15px;font-weight:700;color:var(--sub)}
@@ -213,12 +223,13 @@
   .coderow .btn{flex:none;margin:0}
   @media (max-width:560px){
     .steps div{flex-direction:column;gap:3px;font-size:13.5px;padding:7px 2px}
+    .todo{padding:9px 8px} .todo ol{gap:5px} .todo li{flex-direction:column;gap:1px;font-size:14px;padding:6px 1px}
     .floors,.tlist{grid-template-columns:1fr} #finalRow{grid-template-columns:repeat(4,1fr)}
     .two{grid-template-columns:1fr} .verdict{grid-template-columns:1fr} .verdict>svg{width:72px;height:64px}
     .pair>div{padding:10px 8px} .pair .say{padding:7px 9px}
     h1{font-size:19px} .card{padding:15px 14px}
   }
-  @media print{.tabs,.btn,.steps,.whybox{display:none}}
+  @media print{.tabs,.btn,.steps,.todo,.whybox{display:none}}
 </style>
 </head>
 <body>
@@ -258,6 +269,7 @@
     </details>
     <p class="mini" id="whyMini">층은 점수가 아니에요. 내가 쓴 글은 이 기기에만 남아요. 「선생님께 내기」를 내가 눌러야 파일이나 글이 생겨요.</p>
   </details>
+  <div class="todo hide" id="todo" role="group" aria-label="오늘 할 일"></div>
   <div class="steps" id="steps" aria-hidden="true"><div><i>1</i>먼저 정하기</div><div><i>2</i>보내기</div><div><i>3</i>견주기</div><div><i>4</i>고쳐 쓰기</div></div>
   <div class="card" id="askCard">
     <div class="topicbox">
@@ -328,6 +340,7 @@
     <div id="handAuto" class="hide">
       <p class="note" style="margin-top:0;color:var(--ink)">기록하면 <b>저절로</b> 선생님께 가요. 「갔어요 ✓」가 보이면 끝이에요.</p>
       <div class="syncbig" id="handAutoMsg" role="status"></div>
+      <div class="donext hide" id="handNext"></div>
       <button class="btn sec" id="syncBtn" onclick="syncNow()">지금 다시 보내기</button>
       <p class="note" id="handNote">이름은 가지 않아요. 내 질문은 잠가서 우리 선생님께만 가요. 몇 층인지 같은 숫자는 진단기를 만든 선생님도 봐요. <a href="#" id="manualLink" onclick="showManual();return false">파일이나 글로도 내기</a></p>
     </div>
@@ -452,7 +465,7 @@ var KEY = 'prompt_dx_v0';   /* v1에서도 저장 이름은 그대로 둔다 —
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; MEM.qk = o.qk || {}; if(o.asked) MEM.asked = o.asked; }
+    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; MEM.qk = o.qk || {}; MEM.did = o.did || {}; if(o.asked) MEM.asked = o.asked; }
   }catch(e){ /* file:// 등에서 막히면 메모리만 사용 */ }
 }
 function save(){
@@ -987,7 +1000,7 @@ function diagnose(){
   box.innerHTML = html;
   box.classList.remove('hide');
   setPhase('result');
-  document.getElementById('steps').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById(todo() ? 'todo' : 'steps').scrollIntoView({behavior:'smooth', block:'start'});
 }
 /* (350) 결과를 보고 글자만 고치러 돌아가기 — 아직 기록하지 않은 질문(기록했으면 「이 질문 고쳐 쓰기」) */
 function back(){ document.getElementById('result').classList.add('hide'); setPhase('ask'); step(1); document.getElementById('q').focus(); }
@@ -1011,22 +1024,78 @@ function finalize(v){
   lastDx.at = MEM.logs.length - 1;
   if(sinkUrl()) MEM.logs[lastDx.at].id = rid();   /* 반 코드로 연 반만 — 기록 번호(같은 기록을 두 번 보내도 한 줄) */
   save(); step(4); syncSoon();
-  var c = doneCard();
+  var c = doneCard(); paintTodo();
   if(!document.body.classList.contains('flat')) c.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 /* 기록한 뒤의 카드 — 우리아이AI가 켜진 수업이면 「AI에게 물어보기」를 먼저, 아니면 고쳐 쓰기 · 새 질문 · 내기 */
 function doneCard(){
-  var c = document.createElement('div'), ai = aiState(), on = ai === 'on' && lastDx.dx.rule !== 'X2';
+  var c = document.createElement('div'), ai = aiState(), can = ai === 'on' && lastDx.dx.rule !== 'X2', T = todo();
+  var on = can && !(T && T.ai && !lastDx.prev && !(MEM.asked && MEM.asked.at === lastDx.at));   /* (354) 한 번 물어본 뒤의 새 질문은 접어 둔다 — 다음 할 일이 먼저 보이게. 고친 질문은 다시 펼친다 */
   c.className = 'card' + (on ? ' aicard' : ''); c.id = 'doneCard';
   c.innerHTML = (on ? aiHtml()
       : '<b>기록했어요.</b> 알고 싶던 것이 이 질문에 다 들어 있나요?<div class="note" style="margin-top:4px">고쳐 써도 고치기 전 질문은 지워지지 않아요.</div>'
-        + (ai === 'on' ? '<div class="note" id="aiNote">대신 해 달라는 부탁은 AI에게 보내지 않아요. 내가 궁금한 것으로 고쳐 쓰면 우리아이AI에게 물어볼 수 있어요.</div>'
+        + (can ? '<details class="fold aicard" id="aiMore"><summary>이 질문도 우리아이AI에게 물어보기</summary>' + aiHtml(true) + '</details>'
+          : ai === 'on' ? '<div class="note" id="aiNote">대신 해 달라는 부탁은 AI에게 보내지 않아요. 내가 궁금한 것으로 고쳐 쓰면 우리아이AI에게 물어볼 수 있어요.</div>'
           : ai ? '<div class="note" id="aiNote">' + ai + '</div>' : ''))
+    + '<div class="donext hide" id="nextLine" role="status"></div>'
     + '<div class="row"><button class="btn wide' + (on ? ' sec' : '') + '" id="againBtn" onclick="again()">이 질문 고쳐 쓰기</button>'
-    + '<button class="btn sec wide" onclick="fresh()">새 질문 쓰기</button></div>'
+    + '<button class="btn sec wide" id="freshBtn" onclick="fresh()">새 질문 쓰기</button></div>'
     + '<button class="btn wide done" id="doneBtn" onclick="handinNow()">다 했어요 · 선생님께 내기</button>';
-  document.getElementById('result').appendChild(c);
+  document.getElementById('result').appendChild(c); paintNext();
   return c;
+}
+/* ═══════════════ 오늘 할 일 (2026.12.22 (354)) ═══════════════
+   반 QR(코드)로 들어와 번호를 누른 화면에만. 선생님 수업 화면(25)의 「내 질문 쓰기 · 고쳐 쓰기 · 짝과 바꿔 읽기」와 같은 이름 · 같은 차례라서,
+   선생님이 「다음」을 누르면 학생은 자기 화면의 다음 칸을 한다. 선생님 화면과 이어져 저절로 넘어가지는 않는다(받는 자리는 기록만 옮김) — 빠른 아이는 먼저 가도 된다.
+   이 표시는 이 기기에만 남는다(보내지 않음). 판정 · 기록 · 보내는 것은 그대로. */
+function didKey(){ return roomOf().code + '|' + MEM.setup.no; }
+function todo(){
+  var r = roomOf(), s = MEM.setup || {}; if(!r || !s.no) return null;
+  var d = (MEM.did || {})[didKey()] || {}, G = band() === '34' ? 2 : 4, ai = codeAi(r.code) && !r.bad && aiState() === 'on';
+  var L = MEM.logs.filter(function(x){ return x.id && String(x.no) === String(s.no) && (!x.topic || x.topic === s.topic) && new Date(String(x.t).replace(' ', 'T') + 'Z').toDateString() === today(); });
+  var N = L.filter(function(x){ return !x.prev; }), W = L.filter(function(x){ return x.prev && x.prev !== x.text; });
+  var k = N.length < G ? 'write' : !W.length ? 'fix' : 'hand', open = lastDx && lastDx.saved && !d.ai && ai && lastDx.dx.rule !== 'X2';
+  return { G: G, n: N.length, w: W.length, ai: !!d.ai, hand: !!d.hand, can: ai, k: k, now: open ? 'ai' : k, N: N, W: W };
+}
+function didIt(k){ if(!todo()) return; MEM.did = MEM.did || {}; var d = MEM.did[didKey()] || (MEM.did[didKey()] = {}); d[k] = 1; save(); }
+function paintTodo(){
+  var T = todo(), e = document.getElementById('todo');
+  e.classList.toggle('hide', !T); document.getElementById('steps').classList.toggle('hide', !!T || !(MEM.setup || {}).no);
+  if(!T) return;
+  var A = [['write', '✏️', '내 질문 쓰기', T.n >= T.G, Math.min(T.n, T.G) + '/' + T.G]];
+  if(T.can) A.push(['ai', '🤖', 'AI에게 묻기', T.ai, '1개']);
+  A.push(['fix', '🔧', '고쳐 쓰기', T.w > 0, '1개']); A.push(['hand', '🤝', '짝과 읽고 내기', T.hand && T.n > 0, '']);
+  var all = A.every(function(a){ return a[3]; }), nm = A.filter(function(a){ return a[0] === T.now; })[0];
+  e.innerHTML = '<p>' + (all ? '<b>오늘 할 일을 다 했어요!</b> 더 궁금한 것이 있으면 써도 돼요.' : '오늘 할 일 — 지금은 <b>「' + nm[2] + '」</b>') + '</p><ol>' + A.map(function(a){
+    return '<li class="' + (a[3] ? 'did' : a[0] === T.now ? 'now' : '') + '"' + (a[0] === T.now && !a[3] ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (a[3] ? '✅' : a[1]) + '</i>' + '<span>' + a[2] + (a[4] && !a[3] ? ' <small>' + a[4] + '</small>' : '') + '</span></li>';
+  }).join('') + '</ol>';
+}
+/* 고쳐 쓸 질문 — 내가 고른 층과 진단기의 층이 달랐던 것부터(아직 고쳐 쓰지 않은 것) */
+function toFix(T){
+  var L = T.N.filter(function(x){ return x.guess !== x.dx && !MEM.logs.some(function(y){ return y.prev === x.text && String(y.no) === String(x.no); }); });
+  return L.some(function(x){ return lastDx && x.text === lastDx.text; }) ? null : L[L.length - 1] || null;
+}
+/* 기록한 뒤 — 다음 할 일 하나만 크게 */
+function paintNext(){
+  var e = document.getElementById('nextLine'), T = todo(); if(!e || !T) return;
+  var asked = MEM.asked && lastDx && MEM.asked.at === lastDx.at, wait = !!document.querySelector('#doneCard.aicard') && !asked && !lastDx.prev, k = T.k, x = k === 'fix' ? toFix(T) : null, easy = band() === '34';
+  document.getElementById('againBtn').classList.toggle('sec', wait || k !== 'fix' || !!x);
+  document.getElementById('freshBtn').classList.toggle('sec', wait || k !== 'write');
+  document.getElementById('doneBtn').classList.toggle('wait', wait || k !== 'hand');
+  e.classList.toggle('hide', !!wait); if(wait) return;
+  var W = T.W[T.W.length - 1], ad = W ? diff(W.prev, W.text).add : [], add = ad.length && ad.length < 4 ? ad.join(' ').replace(/[?？!.,]+$/, '') : '';   /* 많이 바꾸었으면 낱말을 옮기지 않는다 */
+  e.innerHTML = '<b>다음 할 일</b>' + (k === 'write' ? '<span>새 질문을 하나 더 써요. ' + (easy ? '두' : '네') + ' 개 가운데 ' + T.n + '개 썼어요.</span>'
+    : k === 'fix' ? (x ? '<span>이 질문은 내가 고른 층과 진단기의 층이 <b>달랐어요.</b> 이것을 고쳐 써 볼까요?</span><span class="say">“' + esc(x.text) + '”</span><button type="button" class="btn wide" id="fixBtn">이 질문을 골라 고쳐 쓰기</button>'
+        : '<span>' + (easy ? '<b>콕 집어 주는 말</b>' : '<b>범위를 좁히는 말</b>') + '을 붙여서 하나를 고쳐 써요.</span>')
+    : '<span>짝에게 고치기 전 질문과 고친 질문을 읽어 줘요. 그리고 이렇게 말해요.</span><span class="say">' + (add ? '“나는 ‘' + esc(add) + '’을(를) 붙였더니, 묻는 것이 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(으)로 달라졌어.”' : '“질문을 고쳤더니, 묻는 것이 (&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)(으)로 달라졌어.”') + '</span>');
+  if(x) document.getElementById('fixBtn').addEventListener('click', function(){ prev = { text: x.text }; document.getElementById('q').value = x.text; reset(); step(4); });
+}
+/* 「다 했어요」를 눌렀을 때 — 남은 일이 있으면 하나만 알려 준다(내는 것은 그대로 됨) */
+function paintHandNext(){
+  var e = document.getElementById('handNext'), T = todo(), left = T && T.k !== 'hand';
+  e.classList.toggle('hide', !T || !T.n); if(!T || !T.n) return;
+  e.innerHTML = left ? '<b>아직 할 수 있는 일</b><span>' + (T.k === 'write' ? '질문을 더 쓸 수 있어요.' : '질문 하나를 <b>고쳐 쓰기</b>가 남았어요.') + '</span><button type="button" class="btn sec wide" onclick="go(\'student\')">하러 가기</button>'
+    : '<b>끝!</b><span>오늘 할 일을 다 했어요. 선생님을 봐요.</span>';
 }
 /* ═══════════════ 우리아이AI로 이어 가기 (2026.12.22 (353)) ═══════════════
    선생님 「우리아이AI 사이트도 넣어서 사이트에서만 보고 바로 모든 것을 할 수 있게」 — 기록하면 「내 질문 복사하고 우리아이AI 열기」 단추 하나.
@@ -1044,9 +1113,9 @@ function aiState(){   /* 'on' · 안내 말 · '' */
   if(!codeAi(r.code) || r.bad) return '';
   return !r.day || r.day === today() ? 'on' : '우리아이AI에게 물어보기는 수업한 날에만 나와요. 선생님이 새로 띄운 QR로 들어오면 다시 나와요.';
 }
-function aiHtml(){
+function aiHtml(more){   /* more — 접어 둔 카드(두 번째 질문부터)에는 첫 문장을 뺀다 */
   var easy = band() === '34', t = maskQ(lastDx.text), P = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4 20 12 5 20 8 12Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>';
-  return '<b>기록했어요.</b> ' + (lastDx.prev ? '고친 질문으로 다시 물어봐요. 답이 어떻게 달라질까요?' : '이제 AI에게 진짜로 물어봐요.')
+  return (more ? '' : '<b>기록했어요.</b> ' + (lastDx.prev ? '고친 질문으로 다시 물어봐요. 답이 어떻게 달라질까요?' : '이제 AI에게 진짜로 물어봐요.'))
     + '<div class="q"><span>AI에게 보낼 내 질문</span>“' + esc(t) + '”</div>'
     + (t !== lastDx.text ? '<div class="note" style="margin-top:4px">이름이나 학교로 보이는 말은 ○○로 바꿨어요.</div>' : '')
     + '<ol class="aisteps">'
@@ -1079,6 +1148,7 @@ function askAI(){
   if(live){ try{ aiWin.focus(); }catch(e){} }   /* 열어 둔 창이 있으면 그 창으로 — 앞의 답이 남아 있어 견줄 수 있다 */
   else { aiWin = window.open(WOORI, 'wooriai'); if(aiWin){ try{ aiWin.opener = null; }catch(e){} } }
   MEM.asked = { at: lastDx.at, t: Date.now() }; save();   /* 태블릿이 이 창을 닫았다 다시 열어도 이어지게 */
+  didIt('ai'); paintTodo(); paintNext();
   aiShowBack(ok ? (aiWin ? '내 질문을 복사했어요.' : '내 질문을 복사했는데 창이 열리지 않았어요.') : '복사가 안 됐어요. 위의 「AI에게 보낼 내 질문」을 꾹 눌러 복사하거나 그대로 옮겨 써요.');
 }
 function aiShowBack(m){
@@ -1094,7 +1164,7 @@ function aiFeel(b){
     : v === 'wide' ? (easy ? '질문이 넓어서 그래요. <b>언제, 어디, 어떤 때</b>인지 하나만 붙여서 다시 물어봐요.' : '질문이 넓으면 답도 넓어져요. <b>범위를 좁히는 말</b>을 하나 붙여서 다시 물어봐요.')
     : (easy ? '내가 <b>정말 알고 싶은 것</b>이 질문에 있나요? 빠진 말을 넣어서 다시 물어봐요.' : '알고 싶던 것이 질문에 <b>그대로 적혀 있는지</b> 다시 읽어 봐요. 빠진 말을 넣어서 다시 물어봐요.');
   tip.classList.remove('hide');
-  document.getElementById('againBtn').classList.toggle('sec', y);
+  if(y) paintNext(); document.getElementById('againBtn').classList.toggle('sec', y && !(todo() && todo().k === 'fix' && !document.getElementById('fixBtn')));
 }
 /* 다녀오는 사이 태블릿이 이 창을 비웠다가 다시 연 때 — 30분 안이면 물어본 질문의 카드를 다시 보여 준다 */
 function backFromAI(){
@@ -1103,12 +1173,13 @@ function backFromAI(){
   lastDx = { text: r.text, prev: r.prev || '', guess: r.guess, exp: r.exp || '', dx: { level: r.dx, rule: r.rule }, saved: true, at: a.at };
   document.getElementById('q').value = r.text;
   var box = document.getElementById('result'); box.innerHTML = ''; box.classList.remove('hide');
-  doneCard(); aiShowBack('다시 왔네요. 아까 물어본 질문이에요.'); setPhase('result'); step(4);
+  doneCard(); paintTodo(); aiShowBack('다시 왔네요. 아까 물어본 질문이에요.'); setPhase('result'); step(4);
 }
 /* 2026.12.15 (344) — 다 했으면 한 번에 「선생님께 내기」로(탭을 찾아가지 않게) */
 function handinNow(){
   if(MEM.asked){ delete MEM.asked; save(); }
-  go('log');
+  if(MEM.logs.length) didIt('hand');
+  go('log'); paintTodo(); paintHandNext();
   if(sinkUrl()) sync();
   var h = document.getElementById('handin');
   h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash');
@@ -1126,11 +1197,11 @@ function reset(){
   document.getElementById('checkHint').classList.remove('hide');
   document.getElementById('exp').value = '';
   setPhase('ask');
-  paintPrev();
+  paintPrev(); if(lastDx) lastDx = null; paintTodo();
   document.getElementById('q').focus({ preventScroll: true });
   window.scrollTo({top:0, behavior:'smooth'});
 }
-function again(){ if(lastDx) prev = { text:lastDx.text }; reset(); step(4); }        /* 같은 질문을 고쳐 쓴다 — 글을 남겨 둔다 */
+function again(){ if(lastDx){ prev = { text:lastDx.text }; document.getElementById('q').value = lastDx.text; } reset(); step(4); }        /* 같은 질문을 고쳐 쓴다 — 글을 남겨 둔다 */
 function fresh(){ prev = null; lastDx = null; document.getElementById('q').value = ''; reset(); step(0); }
 function paintPrev(){
   var b = document.getElementById('prevBox');
@@ -1180,8 +1251,9 @@ function paintBand(){
 function chains(logs){
   var out = [];
   logs.forEach(function(r){
-    var c = out[out.length-1];
-    if(r.prev && c && c[c.length-1].text === r.prev && c[0].no === r.no) c.push(r);
+    var c = null;
+    if(r.prev) for(var i = out.length - 1; i >= 0 && !c; i--) if(out[i][out[i].length-1].text === r.prev && out[i][0].no === r.no) c = out[i];   /* (354) 바로 앞이 아니어도 */
+    if(c) c.push(r);
     else out.push([r]);
   });
   return out;
@@ -1467,7 +1539,7 @@ function paintSync(){
   off.classList.toggle('hide', !on);
   st.innerHTML = on
     ? '<b>우리 반 코드 ' + codeShow(room.code) + '</b> — 기록하면 번호 · 질문은 선생님 기기만 여는 자물쇠로 잠가 저절로 보냅니다. 글이 아닌 숫자(번호 · 층 · ▣★◆ · 고쳐 썼는지)는 꾸러미를 만든 교사의 집계표에도 갑니다.' + (share ? ' 질문 글도 번호 · 반 · 학교 · 시각 없이, 학교 이름 · 학년 반 · 전화번호 · 선생님 이름을 ○○로 가려 그 교사에게 갑니다(수업을 연 선생님이 끌 수 있음).' : '') + ' 보낸 질문 ' + sent + '개 · 못 보낸 질문 ' + n + '개.'
-    : '<b>반 코드 없음</b> — 이 진단기는 아무 데도 보내지 않습니다.' + (relayUrl() ? ' 꾸러미 첫 화면 「모아 보기」에서 주제를 고르고 「수업 열기」를 누르면 생기는 <b>반 QR</b>로 열면 켜집니다.' : '');
+    : '<b>반 코드 없음</b> — 이 진단기는 아무 데도 보내지 않습니다.' + (relayUrl() ? ' 꾸러미 첫 화면에서 「수업 시작」을 누르면 생기는 <b>반 QR</b>로 열면 켜집니다.' : '');
   if(!on) return;
   var msg = syncing ? '선생님께 보내는 중…'
     : room.bad ? '반 코드를 찾지 못했어요. 선생님께 코드를 다시 물어봐요.'
@@ -1517,7 +1589,7 @@ function clearAll(){
   var b = document.getElementById('clearBtn');
   if(!clearArm){ clearArm = setTimeout(function(){ clearArm = 0; b.textContent = '기록 지우기'; }, 4000); b.textContent = '한 번 더 누르면 모두 지웁니다'; return; }
   clearTimeout(clearArm); clearArm = 0; b.textContent = '기록 지우기';
-  MEM.logs = []; MEM.qk = {}; save(); renderLog(); toast('기록을 지웠습니다.');
+  MEM.logs = []; MEM.qk = {}; MEM.did = {}; save(); renderLog(); paintTodo(); toast('기록을 지웠습니다.');
 }
 function stamp(){
   var d=new Date(), z=function(x){return (x<10?'0':'')+x;};
@@ -1579,7 +1651,7 @@ function paintSetup(){
   document.body.classList.toggle('start', !s.no);
   var more = document.getElementById(s.no ? 'whyBox' : 'startMore');
   ['howBox', 'whyMini'].forEach(function(id){ var e = document.getElementById(id); if(e.parentNode !== more) more.appendChild(e); });
-  paintSync();
+  paintSync(); paintTodo();
   if(s.topic) document.getElementById('tTopic').value = s.topic;
   if(s.lesson) document.getElementById('tLesson').value = s.lesson;
   if(s.no) document.getElementById('tNo').value = s.no;
