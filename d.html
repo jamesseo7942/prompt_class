@@ -1489,6 +1489,7 @@ function changeNo(){ document.getElementById('numPick').classList.remove('hide')
 function changeBand(){ pickBand(band() === '34' ? '56' : '34'); toast((band() === '34' ? '3 · 4학년' : '5 · 6학년') + ' 화면으로 바꾸었어요.'); }
 paintNums(30);
 load(); setPhase('ask'); readLink(); paintSetup(); step(0);
+window.addEventListener('hashchange', function(){ if(/(^#|&)r=/.test(location.hash || '')) location.reload(); });   /* (350) 같은 창에서 반 링크를 또 열면(주소의 # 뒤만 바뀜) 새 수업으로 */
 if((MEM.setup || {}).no) document.getElementById('whyBox').open = false;   /* 이미 쓰던 기기에서는 접힌 채로 */
 window.addEventListener('online', function(){ syncSoon(300); });
 document.addEventListener('visibilitychange', function(){ syncSoon(document.visibilityState === 'hidden' ? 0 : 300); });   /* 다른 앱으로 넘어갈 때도 바로 한 번 */
