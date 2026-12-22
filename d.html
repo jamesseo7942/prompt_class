@@ -161,6 +161,12 @@
   .pair .say{display:inline-block;background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 13px;font-weight:700}
   .pair .res{display:block;margin-top:8px;font-size:.92em}
   .pair i{display:block;font-style:normal;font-size:30px;line-height:1.2;margin-top:6px}
+  /* 2026.12.22 (352) 진짜 크롬에서 열어 보니 가로 태블릿에서 번호 11~30이 화면 밖 — 번호를 고르기 전(body.start)에는 그림을 낮게, 「어떻게 하나요」와 안내 글은 번호 칸 아래로 */
+  body.start .whybox{padding:8px 18px;margin-bottom:10px} body.start .whybox p{margin:6px 0 4px}
+  body.start .pair{margin:6px 0} body.start .pair>div{padding:9px}
+  body.start .pair i{display:inline-block;font-size:26px;margin:0 0 0 8px;vertical-align:middle} body.start .pair .res{margin-top:3px}
+  body.start #askCard{padding-top:10px;padding-bottom:12px}
+  #startMore .mini{font-size:15.5px;color:var(--sub);line-height:1.6;margin:8px 0 0}
   .hint a{color:var(--accent);font-weight:700}
   /* 2026.12.15 (344) 선생님 「학생이 직접 하기는 아직 어려워 보인다 · 5 · 6학년 입장에서」 — 번호만 누르고 시작 · 선생님께 내기 */
   .numpick{background:var(--soft);border:2px dashed var(--accent2);border-radius:14px;padding:14px;margin:8px 0 6px}
@@ -227,7 +233,7 @@
       <div><span class="say">“그거 가져와.”</span><i aria-hidden="true">🤔</i><span class="res">무엇을 가져올지 <b>몰라요.</b></span></div>
       <div><span class="say">“책상 위 파란 필통 가져와.”</span><i aria-hidden="true">✏️</i><span class="res">무엇을 가져올지 <b>알아요.</b></span></div>
     </div>
-    <p><b>AI도 똑같아요.</b> 내가 물은 만큼만 답해요. 그래서 보내기 전에 <b>내 질문을 먼저 살펴봐요.</b></p>
+    <p><b>AI도 똑같아요.</b> 내가 물은 만큼만 답해요. 그래서 <b>내 질문을 먼저 살펴봐요.</b></p>
     <details class="fold" id="howBox"><summary>어떻게 하나요?</summary>
       <ol>
         <li><b>먼저 정하기</b> — 궁금한 것을 질문으로 써요. 몇 층일지 내가 먼저 골라요.</li>
@@ -265,6 +271,7 @@
       <div class="nums" id="numGrid"></div>
       <button type="button" class="more" id="numMore" onclick="paintNums(40)">31번부터 보기</button>
     </div>
+    <div id="startMore"></div>
     <div id="askForm">
     <div id="topicPick" class="hide">
       <button type="button" class="link" id="topicBtn" onclick="toggleTopics()">무엇을 물어볼지 모르겠어요 — 주제 고르기</button>
@@ -1467,7 +1474,10 @@ function paintSetup(){
   document.getElementById('tGrade').value = s.g || '';
   document.getElementById('setHint').innerHTML = s.no ? '<b>' + esc(String(s.no)) + '번</b>으로 기록해요 · <a href="#" onclick="changeNo();return false">번호 바꾸기</a> · <a href="#" onclick="changeBand();return false">' + (band() === '34' ? '3 · 4학년' : '5 · 6학년') + ' 화면 바꾸기</a>'
     + (relayUrl() && !roomOf() ? ' · <a href="#" onclick="showCode();return false">반 코드 넣기</a>' : '') : '';
-  document.querySelector('.topicbox').classList.toggle('hide', !s.topic);
+  document.querySelector('.topicbox').classList.toggle('hide', !s.topic || !s.no);   /* (352) 오늘의 주제는 번호를 누른 뒤에 — 한 번에 하나씩 */
+  document.body.classList.toggle('start', !s.no);
+  var more = document.getElementById(s.no ? 'whyBox' : 'startMore');
+  ['howBox', 'whyMini'].forEach(function(id){ var e = document.getElementById(id); if(e.parentNode !== more) more.appendChild(e); });
   paintSync();
   if(s.topic) document.getElementById('tTopic').value = s.topic;
   if(s.lesson) document.getElementById('tLesson').value = s.lesson;
