@@ -183,9 +183,9 @@
   .field-l{display:block;font-weight:700;margin:18px 0 8px;font-size:18px}
   .field-l .n{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-size:16px;margin-right:8px}
   .field-l small{font-weight:400;color:var(--sub);font-size:15.5px}
-  .pick{display:flex;flex-wrap:wrap;gap:6px}
-  .pick button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:16.5px;font-family:inherit;cursor:pointer;min-height:44px}
-  .pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700}
+  .pick,.picks{display:flex;flex-wrap:wrap;gap:6px} .picks{margin-bottom:8px}
+  .pick button,.picks button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:16.5px;font-family:inherit;cursor:pointer;min-height:44px}
+  .pick button[aria-pressed="true"],.picks button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700}
   textarea{width:100%;min-height:84px;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;font-family:inherit;font-size:16px;line-height:1.55;background:var(--surface);color:var(--ink);resize:vertical}
   textarea[readonly]{background:var(--bg);min-height:150px;font-size:15px}
   .warnline{color:var(--warn);font-size:15.5px;font-weight:700;margin-top:6px}
@@ -228,6 +228,7 @@
   .tinfo .ws{display:flex;flex-wrap:wrap;gap:6px} .tinfo .ws span{border:1.5px solid var(--line);border-radius:999px;padding:1px 11px;font-size:16px}
   .tinfo .qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
   .tinfo .lvl{margin-right:7px;vertical-align:1px}
+  .askrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:6px} .askrow b{flex:1 1 230px;min-width:0}
   .tinfo .btn{margin-top:6px;min-height:42px;padding:7px 14px;font-size:15.5px}
   .book{margin:8px 0 0} .book .tinfo{border:0;padding:4px 14px 12px} .book .tinfo h3{display:none}
   .share{display:flex;gap:10px;align-items:flex-start;margin-top:18px;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -348,7 +349,7 @@
     <ol class="go3">
       <li><i>1</i><div><b>주제 고르기</b><span>3 · 4학년 12가지, 5 · 6학년 12가지가 있습니다. 주제마다 이야기와 보기 질문이 들어 있습니다.</span></div></li>
       <li id="go2"><i>2</i><div><b>「수업 열기」 누르기</b><span>우리 반 QR이 생깁니다. 칠판에 크게 띄우십시오.</span></div></li>
-      <li id="go3"><i>3</i><div><b>아이들이 질문하기</b><span>QR을 찍고 번호를 누르면 시작합니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
+      <li id="go3"><i>3</i><div><b>아이들이 질문하기</b><span>QR을 찍고 번호를 누르면 시작합니다. 기록한 질문은 단추 하나로 <b style="display:inline;font-size:inherit">우리아이AI</b>에 물어봅니다. 질문은 선생님 표에 저절로 모입니다.</span></div></li>
     </ol>
     <div class="btnrow"><a class="btn big" href="#collect">주제 고르러 가기</a><a class="btn sec big" href="#teacher">40분을 어떻게 이끌까요?</a></div>
   </div>
@@ -450,7 +451,7 @@
     <ul class="check">
       <li><label><input type="checkbox" id="prep2"><span><b>학생 화면을 한 번 해 봅니다(2분).</b><small>질문 하나를 쓰고, 층을 고르고, 고쳐 써 보십시오. 아이들이 어디서 멈출지 보입니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep1"><span><b>4번에서 주제를 고르고 「수업 열기」를 누릅니다.</b><small>생긴 QR을 칠판에 띄우면 준비가 끝납니다. 인터넷이 안 되는 교실이면 <b>질문진단기.html</b>을 학생 기기에 저장해 두십시오.</small></span></label></li>
-      <li><label><input type="checkbox" id="prep3"><span><b>첫 5분에 보여 줄 AI의 답 두 개를 준비합니다.</b><small>주제마다 「첫 5분에 AI에게 물을 두 질문」이 적혀 있습니다. 교육청이 제공하는 AI에 선생님이 물어 답을 받아 두십시오. 아이들에게 상용 AI 계정을 만들게 하지 마십시오.</small></span></label></li>
+      <li><label><input type="checkbox" id="prep3"><span><b>첫 5분에 보여 줄 AI의 답 두 개를 준비합니다.</b><small>주제 도움말의 <b>「복사하고 우리아이AI 열기」</b>를 누르면 질문이 복사되고 울산교육청의 AI가 새 창으로 열립니다. 가입은 없습니다. 붙여 넣기만 하면 되니 수업 중에 그 자리에서 하셔도 됩니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep4"><span><b>기기가 모자라면 자기점검 카드를 인쇄합니다.</b><small>모둠에 한 대만 있어도 됩니다. 질문은 각자 공책에 쓰고 입력만 돌아가며 합니다.</small></span></label></li>
       <li><label><input type="checkbox" id="prep5"><span><b>(내려받은 파일로 할 때만) 학생이 기록을 낼 곳을 정합니다.</b><small>클래스룸 과제, 공유 폴더, 학급 게시판처럼 쓰시던 곳 하나면 됩니다. QR로 하는 반은 저절로 모이니 정하지 않아도 됩니다.</small></span></label></li>
     </ul>
@@ -468,10 +469,10 @@
     </div>
     <div class="ticks"><span>0</span><span>10</span><span>20</span><span>30</span><span>40분</span></div>
     <ol class="steps40">
-      <li id="t1"><div class="min seg1">5<small>분</small></div><div><h3>답 두 개 견주기</h3>같은 주제를 다르게 물은 답 두 개를 나란히 보여 줍니다.<span class="say">“왜 답이 다를까요?”</span><div class="whyline"><b>왜</b> — 질문이 답을 바꾼다는 것을 먼저 느끼게 합니다.</div><div class="only34">두 답을 다 읽지 않아도 됩니다. 길이가 다른 것만 보여 주셔도 충분합니다.</div></div></li>
+      <li id="t1"><div class="min seg1">5<small>분</small></div><div><h3>답 두 개 견주기</h3>같은 주제를 다르게 물은 답 두 개를 나란히 보여 줍니다. 주제 도움말의 ① · ② 단추로 우리아이AI를 열어 물으십시오.<span class="say">“왜 답이 다를까요?”</span><div class="whyline"><b>왜</b> — 질문이 답을 바꾼다는 것을 먼저 느끼게 합니다.</div><div class="only34">두 답을 다 읽지 않아도 됩니다. 길이가 다른 것만 보여 주셔도 충분합니다.</div></div></li>
       <li id="t2"><div class="min seg2">7<small>분</small></div><div><h3>질문 사다리 소개</h3>3번 탭이나 카드를 띄우고 0~3층 보기를 함께 읽습니다.<span class="say s56">“0층은 무엇을, 어디까지 묻는지 안 정해진 질문이에요.”</span><span class="say s34">“0층은 무엇을 묻는지 모르겠는 질문이에요. ‘잠 알려 줘’처럼요.”</span><div class="whyline"><b>왜</b> — 내 질문을 살필 말을 갖게 합니다.</div><div class="only34">네 층을 다 외우지 않아도 됩니다. 0층과 1층이 어떻게 다른지만 알면 시작할 수 있습니다.</div></div></li>
-      <li id="t3"><div class="min seg3">13<small>분</small></div><div><h3>먼저 고르고, 확인해 보기</h3>진단기에서 각자 질문을 <span class="s56"><b>네 개</b></span><span class="s34"><b>두 개</b></span> 씁니다. <b>몇 층일지 먼저 고른 뒤</b> 확인 단추를 누릅니다.<span class="say">“먼저 몇 층일 것 같은지 골라 보세요.”</span><div class="whyline"><b>왜</b> — 먼저 골라야 내 생각과 다른 순간을 만납니다.</div><div class="only34">글자 쓰기가 서툰 학생은 화면의 낱말을 눌러 넣으면 됩니다.</div></div></li>
-      <li id="t4"><div class="min seg4">10<small>분</small></div><div><h3>다르게 나온 질문 하나 고쳐 쓰기</h3>내가 고른 층과 진단기가 읽은 층이 다른 질문을 하나 골라 고쳐 씁니다.<span class="say s56">“나는 2층이라 봤는데 왜 0층으로 보였을까?”</span><span class="say s34">“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”</span><div class="whyline"><b>왜</b> — 이 수업의 핵심입니다. 진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.</div><div class="only34">「이 질문 고쳐 쓰기」를 누르면 붙일 말이 단추로 나옵니다. 하나만 눌러 붙이게 하십시오.</div></div></li>
+      <li id="t3"><div class="min seg3">13<small>분</small></div><div><h3>먼저 고르고, 확인해 보기</h3>진단기에서 각자 질문을 <span class="s56"><b>네 개</b></span><span class="s34"><b>두 개</b></span> 씁니다. <b>몇 층일지 먼저 고른 뒤</b> 확인 단추를 누릅니다. 기록하면 우리아이AI를 여는 단추가 나옵니다. <b>하나만 골라 물어보게</b> 하면 시간이 맞습니다.<span class="say">“먼저 몇 층일 것 같은지 골라 보세요.”</span><div class="whyline"><b>왜</b> — 먼저 골라야 내 생각과 다른 순간을 만납니다.</div><div class="only34">글자 쓰기가 서툰 학생은 화면의 낱말을 눌러 넣으면 됩니다.</div></div></li>
+      <li id="t4"><div class="min seg4">10<small>분</small></div><div><h3>다르게 나온 질문 하나 고쳐 쓰기</h3>내가 고른 층과 진단기가 읽은 층이 다른 질문을 하나 골라 고쳐 씁니다. 고친 질문도 우리아이AI에 물어 <b>앞의 답과 견주어 봅니다.</b><span class="say s56">“나는 2층이라 봤는데 왜 0층으로 보였을까?”</span><span class="say s34">“왜 다르게 보였을까? 언제인지, 어디인지 붙여 볼까요?”</span><div class="whyline"><b>왜</b> — 이 수업의 핵심입니다. 진단이 이상해 보여도 좋은 이야깃거리입니다. 마지막 층은 아이가 정합니다.</div><div class="only34">「이 질문 고쳐 쓰기」를 누르면 붙일 말이 단추로 나옵니다. 하나만 눌러 붙이게 하십시오.</div></div></li>
       <li id="t5"><div class="min seg5">5<small>분</small></div><div><h3>짝과 바꿔 읽기</h3>고치기 전과 후를 짝과 바꿔 읽습니다. 무엇을 바꿨는지 한 문장으로 말합니다.<span class="say">“한 마디만 바꿨는데 어떻게 달라졌나요?”</span><div class="whyline"><b>왜</b> — 바꾼 말을 자기 말로 설명하게 합니다.</div></div></li>
     </ol>
     <div class="note warn"><b>꼭 지킬 하나 — 층을 먼저 고르게 하십시오.</b> 확인부터 하면 내 생각과 견줄 것이 없습니다. 진단기도 층을 골라야 확인 단추가 열립니다.</div>
@@ -492,7 +493,14 @@
 
   <div class="panel faqs">
     <h2>자주 나오는 질문</h2>
-    <details class="box"><summary>아이들 계정을 만들어야 하나요?</summary><div>아닙니다. 진단기와 카드는 AI를 부르지 않고 규칙으로만 움직입니다. 아이들에게 상용 AI 서비스 계정을 만들게 하지는 마십시오. 상용 서비스들은 약관에서 가입 나이를 만 13세 이상부터 만 18세 이상까지로 정하고 있습니다.</div></details>
+    <details class="box"><summary>아이들 계정을 만들어야 하나요?</summary><div>아닙니다. 진단기와 카드는 AI를 부르지 않고 규칙으로만 움직입니다. 단추로 여는 울산광역시교육청 우리아이AI도 가입과 로그인이 없습니다. 아이들에게 상용 AI 서비스 계정을 만들게 하지는 마십시오. 상용 서비스들은 약관에서 가입 나이를 만 13세 이상부터 만 18세 이상까지로 정하고 있습니다.</div></details>
+    <details class="box"><summary>우리아이AI와는 어떻게 이어지나요?</summary><div>
+      <ul>
+        <li>수업을 열 때 <b>「우리아이AI에도 바로 물어보기」</b>를 켜 두면, 학생이 질문을 기록한 뒤 단추가 나옵니다. 누르면 질문이 복사되고 우리아이AI가 새 창으로 열립니다. 아이는 붙여 넣고 보내기만 하면 됩니다.</li>
+        <li>새 창으로 여는 까닭이 있습니다. 우리아이AI 약관은 AI의 답을 허락 없이 그 서비스 밖에서 쓰지 못하게 합니다. 그래서 답은 그 창에서 읽고, 이 사이트에는 옮기지 않습니다.</li>
+        <li>약관에 따라 만 14세 미만 학생은 보호자나 선생님이 살피는 가운데 씁니다. 그래서 단추는 <b>선생님이 연 수업에서, 학생이 처음 들어온 날에만</b> 나옵니다. 다음 날 또 쓰시려면 수업을 새로 여십시오.</li>
+        <li>다른 지역에서 그 교육청의 AI를 쓰시거나 AI 없이 하시려면 꺼 두십시오. 나머지는 똑같이 됩니다.</li>
+      </ul></div></details>
     <details class="box"><summary>진단이 이상하게 나오면요?</summary><div>좋은 이야깃거리입니다. 진단기가 보여 주는 층은 규칙으로 읽은 것이라 틀릴 수 있습니다. “왜 다르게 봤을까?”를 함께 이야기하고, 마지막 층은 아이가 정하게 하십시오.</div></details>
     <details class="box"><summary>시간을 따로 빼야 하나요?</summary><div>아닙니다. 국어, 사회, 과학에서 지금 배우는 단원 위에 그대로 얹힙니다. 한 차시만 해 보셔도 됩니다.</div></details>
     <details class="box"><summary>태블릿이 모자라는데요?</summary><div>모둠에 한 대로도 됩니다. 질문은 각자 공책에 쓰고 입력만 돌아가며 합니다. 기기가 없으면 자기점검 카드만으로도 됩니다.</div></details>
@@ -501,6 +509,7 @@
       <ul>
         <li>선생님이 <b>수업을 연</b> 반만 보냅니다. 그 밖에는 어디로도 보내지 않습니다.</li>
         <li>학생의 글은 <b>그 선생님 기기의 열쇠로만 열리게 잠겨</b> 받는 자리에 7일 머문 뒤 지워집니다. 이 꾸러미를 만든 사람도 읽을 수 없습니다.</li>
+        <li>학생이 <b>우리아이AI</b>에 붙여 넣은 질문은 울산광역시교육청 서비스로 갑니다. 약관에는 이름 없이 3개월 보관한다고 적혀 있습니다. 단추는 학교 이름 · 전화번호 같은 말을 ○○로 가려 복사합니다.</li>
         <li><b>글이 아닌 숫자</b>(번호 · 층 · 고쳐 썼는지)는 꾸러미를 만든 교사가 쓰임을 살피는 집계표에 남습니다. 학교 · 반 이름은 없습니다.</li>
         <li>수업을 열 때 <b>「질문 글 나누기」</b>를 켜 두시면 질문 글도 갑니다. 번호 · 반 · 학교 · 시각 없이, 학교 이름 · 전화번호 · 선생님 이름은 ○○로 가립니다. 질문 예시를 모으는 데만 씁니다.</li>
       </ul></div></details>
@@ -545,6 +554,7 @@
         <div class="mock" aria-hidden="true"><div class="before s56">축제 알려줘</div><div class="field s56"><mark>우리 구 가을</mark> 축제는 <mark>어디에서 열려?</mark></div><div class="before s34">잠 알려 줘</div><div class="field s34"><mark>3학년은 하루에 몇 시간</mark> 자?</div></div>
       </li>
     </ol>
+    <div class="kidend"><span class="tag">AI에게</span><span><span class="pill">우리아이AI 열기</span> 단추가 나오면 눌러요. 새 창 맨 아래 칸에 <b>붙여넣기</b> 하고 답을 읽어요. 돌아와서 고쳐 쓰고 또 물어봐요.</span></div>
     <div class="kidend"><span class="tag">끝</span><span><span class="pill">다 했어요 · 선생님께 내기</span>를 눌러요.</span></div>
   </div>
   <div class="panel">
@@ -588,9 +598,11 @@
       <label class="field-l" for="roomCls"><i class="n">2</i>반 이름 <small>안 쓰셔도 됩니다. 이 기기의 표에만 보입니다</small></label>
       <input type="text" id="roomCls" maxlength="20" autocomplete="off" placeholder="예: 5-2">
       <label class="share"><input type="checkbox" id="roomShare" checked><span><b>질문 글도 누가 썼는지 모르게 나누기</b><small>꾸러미를 만든 교사에게 갑니다. 번호 · 반 · 학교 · 시각은 빼고, 학교 이름 · 전화번호 · 선생님 이름은 ○○로 가립니다. 질문 예시를 모으는 데만 씁니다. 원하지 않으시면 끄십시오.</small></span></label>
+      <label class="share"><input type="checkbox" id="roomAi" checked><span><b>학생이 우리아이AI에도 바로 물어보기</b><small>질문을 기록하면 「내 질문 복사하고 우리아이AI 열기」 단추가 나옵니다. 울산광역시교육청 서비스라 가입이 없습니다. 약관에 따라 만 14세 미만은 선생님이 함께 계실 때만 쓰게 해 주십시오. 다른 지역이거나 AI 없이 하시려면 끄십시오.</small></span></label>
       <div class="btnrow"><button class="btn big" type="button" id="roomOpen">수업 열기</button></div>
       <p class="small" id="roomWhat" style="margin-top:8px">학생 글은 잠긴 채 <b>이 기기만</b> 엽니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와 <b>누가 썼는지 모르게 가린 질문 글</b>이 갑니다. 학교 · 반 이름은 어디에도 가지 않습니다.</p>
       <p class="small" id="roomMsg" role="status" style="margin-top:8px"></p>
+      <div class="btnrow" id="afterClose" hidden><a class="btn" href="#reply">회신하기 — 누르기만 해도 됩니다</a></div>
       <details class="box" id="pastBox" hidden style="margin-top:8px"><summary>지난 수업 다시 열기 <small>(7일 안)</small></summary><div id="pastList"></div></details>
     </div>
     <div id="roomOn" hidden>
@@ -645,16 +657,16 @@
     <div class="cbar" id="colBar"></div>
     <p class="small" style="margin-top:6px">학생이 마지막에 스스로 정한 층의 나눔입니다. <b>층은 점수가 아닙니다</b> — 어떤 질문이 많았는지, 누가 고쳐 쓰며 무엇을 바꿨는지 보는 자료입니다.</p>
     <div class="tscroll"><table class="ctable" id="colTable"></table></div>
-    <div class="btnrow"><button class="btn" type="button" id="colCsv">한 파일로 저장(CSV)</button><button class="btn sec" type="button" id="colPrint">표 인쇄</button><button class="btn quiet" type="button" id="colClear">모두 비우기</button></div>
+    <div class="btnrow"><button class="btn" type="button" id="colCsv">한 파일로 저장(CSV)</button><button class="btn sec" type="button" id="colPrint">표 인쇄</button><a class="btn sec" href="#reply">수업 뒤 회신하기</a><button class="btn quiet" type="button" id="colClear">모두 비우기</button></div>
     <p class="small" id="colMsg" role="status"></p>
   </div>
 </section>
 
 <section class="view" id="reply" aria-label="회신하기">
   <div class="panel">
-    <h2>해 보신 뒤 — 두세 줄이면 충분합니다</h2>
+    <h2 id="replyH">해 보신 뒤 — 두세 줄이면 충분합니다</h2>
     <p class="lead"><b>어디가 잘 안 됐는지가 가장 궁금합니다.</b> 좋았다는 말보다 그쪽이 이 자료를 고치는 데 훨씬 도움이 됩니다.</p>
-    <div class="flow3">
+    <div class="flow3" id="replyFlow">
       <div><b>① 고르고 쓰기</b>아래 칸을 채웁니다(빈칸이 있어도 됩니다)</div>
       <div><b>② 글 복사하기</b>「보낼 글」이 저절로 만들어집니다</div>
       <div><b>③ 보내기</b>인터넷 주소로 여셨으면 「바로 보내기」 한 번 — 아니면 복사해 자료실 댓글이나 메일로</div>
@@ -677,16 +689,22 @@
     </div>
 
     <label class="field-l" for="r1">1. 해 보시니 어느 대목에서 판단이 망설여졌습니까?</label>
-    <textarea id="r1" placeholder="한두 줄이면 됩니다"></textarea>
+    <div class="picks" role="group" aria-label="1번 — 눌러서 고르기(여러 개)" data-m="c1">
+      <button type="button">층을 고를 때</button><button type="button">고쳐 쓸 말을 찾을 때</button><button type="button">AI의 답을 견줄 때</button><button type="button">접속 · QR</button><button type="button">시간 나누기</button><button type="button" data-none="1">망설인 곳 없음</button>
+    </div>
+    <textarea id="r1" placeholder="누르기만 하셔도 됩니다. 한 줄 더 적어 주시면 큰 도움이 됩니다"></textarea>
     <label class="field-l" for="r2">2. 선생님 학급에서 쓰신다면 무엇이 걸림돌이 될 것 같습니까?</label>
-    <textarea id="r2" placeholder="한두 줄이면 됩니다"></textarea>
+    <div class="picks" role="group" aria-label="2번 — 눌러서 고르기(여러 개)" data-m="c2">
+      <button type="button">태블릿이 모자람</button><button type="button">시간이 모자람</button><button type="button">아이들에게 어려움</button><button type="button">인터넷이 느림</button><button type="button">승인 · 심의 절차</button><button type="button" data-none="1">걸림돌 없음</button>
+    </div>
+    <textarea id="r2" placeholder="누르기만 하셔도 됩니다. 한 줄 더 적어 주시면 큰 도움이 됩니다"></textarea>
     <label class="field-l" for="r3">3. 그 밖에 고쳐야 할 점이나 빠진 것이 있다면 적어 주십시오.</label>
     <textarea id="r3" placeholder="한두 줄이면 됩니다"></textarea>
     <div class="warnline" id="privWarn" hidden>학교 이름이나 학생 번호처럼 보이는 말이 있습니다. 빼고 보내 주십시오.</div>
 
     <label class="field-l" for="out">보낼 글 <small>— 위 칸을 채우면 저절로 바뀝니다</small></label>
     <textarea id="out" readonly></textarea>
-    <div class="btnrow">
+    <div class="btnrow" id="sendRow">
       <button class="btn" type="button" id="sendBtn" hidden>바로 보내기</button>
       <button class="btn" type="button" id="copyBtn">글 복사하기</button>
       <a class="btn sec" id="mailBtn" href="#">메일 앱으로 보내기</a>
@@ -695,7 +713,7 @@
     </div>
     <p class="small" id="sendMsg" role="status" style="margin-top:8px"></p>
     <p class="small" id="sendNote" hidden style="margin-top:6px">「바로 보내기」로 가는 것 — 위에서 고르고 쓴 것, 이 기기의 표에서 센 <b>학생 수 · 질문 수(숫자만)</b>, 연 수업의 주제. 학생 글과 학교 · 성함은 가지 않습니다.</p>
-    <p class="small" style="margin-top:10px">메일로 보내실 곳 <span class="addr">ssm0112@usedu.ai.kr</span> · 메일 앱이 열리지 않으면 글을 복사해 이 주소로 보내 주십시오.</p>
+    <p class="small" id="mailTo" style="margin-top:10px">메일로 보내실 곳 <span class="addr">ssm0112@usedu.ai.kr</span> · 메일 앱이 열리지 않으면 글을 복사해 이 주소로 보내 주십시오.</p>
     <div class="note">학교 · 성함 · 학생 이름과 학생이 쓴 글은 적지 않으셔도 됩니다. 「○학년 교사」면 충분합니다. 적어 주신 내용은 이 자료를 고치는 데에만 쓰며, 연구 보고서에 인용할 때는 학교와 성함 없이 「○학년 교사」로만 적습니다. 고친 판과, 정리되는 대로 결과 한 장을 같은 자료실 글에 올리겠습니다.</div>
     <p class="small" style="margin-top:8px">적는 동안의 글은 이 기기에만 잠시 저장됩니다. 복사 · 메일 · 「바로 보내기」를 누르기 전에는 어디로도 나가지 않습니다.</p>
   </div>
@@ -714,7 +732,7 @@
 (function(){
   var VIEWS = ['why','teacher','student','collect','reply'], KEY = 'prompt-kit-start-v1';
   var framed = (function(){ try { return window.self !== window.top; } catch(e){ return true; } })();
-  var S = { prep:{}, use:'', grade:'', r1:'', r2:'', r3:'', g:'' };
+  var S = { prep:{}, use:'', grade:'', r1:'', r2:'', r3:'', g:'', c1:[], c2:[], ai:'1' };
   try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch(e){}
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
   function $(id){ return document.getElementById(id); }
@@ -781,13 +799,24 @@
     var t = $(id); t.value = S[id] || '';
     t.addEventListener('input', function(){ S[id] = t.value; compose(); save(); });
   });
+  /* 눌러서 고르기(2026.12.22 (353)) — 선생님 「번거로워서 답변을 안 하지 않게」. 고른 것은 「[고름] …」으로 앞에 붙여, 선생님이 직접 쓴 말과 섞이지 않게 한다 */
+  var many = document.querySelectorAll('.picks');
+  function paintMany(){ for (var m = 0; m < many.length; m++) { var a = S[many[m].getAttribute('data-m')] || [], bs = many[m].querySelectorAll('button'); for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', a.indexOf(bs[j].textContent) >= 0 ? 'true' : 'false'); } }
+  for (var m0 = 0; m0 < many.length; m0++) many[m0].addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
+    var k = this.getAttribute('data-m'), none = this.querySelector('[data-none]').textContent, t = b.textContent, a = (S[k] || []).slice(), at = a.indexOf(t);
+    if (at >= 0) a.splice(at, 1); else a = t === none ? [t] : a.filter(function(x){ return x !== none; }).concat(t);
+    S[k] = a; paintMany(); compose(); save();
+  });
+  paintMany();
+  function both(k, r){ var a = S[k] || [], w = (S[r] || '').trim(); return (a.length ? '[고름] ' + a.join(' · ') + (w ? ' — ' : '') : '') + w; }
   var PRIV = /[가-힣]{2,}\s?(초등학교|중학교|초교)|[0-9]+\s*번\s*(학생|아이|어린이)|(학생|아이)\s*[0-9]+\s*번/;
   function one(s){ s = (s || '').replace(/\s+/g, ' ').trim(); return s || '—'; }
   function text(){
     var head = [S.grade, S.use].filter(Boolean).join(' · ');
     return '[P.R.O.M.P.T. 질문 수업 회신]' + (head ? '\n' + head : '') +
-      '\n1. 판단이 망설여진 대목: ' + one(S.r1) +
-      '\n2. 우리 학급의 걸림돌: ' + one(S.r2) +
+      '\n1. 판단이 망설여진 대목: ' + one(both('c1', 'r1')) +
+      '\n2. 우리 학급의 걸림돌: ' + one(both('c2', 'r2')) +
       '\n3. 고칠 점 · 빠진 것: ' + one(S.r3);
   }
   function compose(){
@@ -803,6 +832,7 @@
   });
   $('clearBtn').addEventListener('click', function(){
     if (this.getAttribute('data-armed') !== '1') { this.setAttribute('data-armed','1'); this.textContent = '한 번 더 누르면 지웁니다'; var b = this; setTimeout(function(){ b.removeAttribute('data-armed'); b.textContent = '모두 지우기'; }, 3000); return; }
+    S.c1 = []; S.c2 = []; paintMany();
     S.use = S.grade = S.r1 = S.r2 = S.r3 = ''; ['r1','r2','r3'].forEach(function(id){ $(id).value = ''; });
     var bs = document.querySelectorAll('.pick button'); for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed','false');
     this.removeAttribute('data-armed'); this.textContent = '모두 지우기'; compose(); save(); toast('지웠습니다.');
@@ -815,8 +845,8 @@
     $('replyPrint').innerHTML = '<h1 style="font-size:18pt;color:#1f4e79;margin:0">질문 진단기를 써 보신 선생님께 — 회신</h1>' +
       '<p style="color:#444;margin:2mm 0 5mm">두세 줄이면 충분합니다. 학생 자료는 보내지 않으셔도 됩니다.</p>' +
       '<p>써 보신 정도: <b>' + esc(S.use || '　　　　') + '</b> · 학년: <b>' + esc(S.grade || '　　　　') + '</b></p>' +
-      qa(1, '해 보시니 어느 대목에서 판단이 망설여졌습니까?', S.r1 || '') +
-      qa(2, '선생님 학급에서 쓰신다면 무엇이 걸림돌이 될 것 같습니까?', S.r2 || '') +
+      qa(1, '해 보시니 어느 대목에서 판단이 망설여졌습니까?', both('c1', 'r1')) +
+      qa(2, '선생님 학급에서 쓰신다면 무엇이 걸림돌이 될 것 같습니까?', both('c2', 'r2')) +
       qa(3, '그 밖에 고쳐야 할 점이나 빠진 것이 있다면 적어 주십시오.', S.r3 || '') +
       '<p style="margin-top:8mm;color:#444;font-size:10pt">자료실 글의 댓글 또는 ssm0112@usedu.ai.kr · 학교 · 성함은 적지 않으셔도 됩니다 · 울산 약수초등학교 서성민</p>';
     document.body.classList.add('print-reply');
@@ -1229,7 +1259,9 @@ var TOPICS = [
   function topicInfo(x){
     return '<div class="tinfo"><h3>' + x.e + ' ' + esc(x.t) + ' <small class="muted" style="font-weight:400;font-size:15px">' + esc(x.s) + '</small></h3><dl>'
       + '<dt>수업 여는 말</dt><dd>' + esc(x.o) + '</dd>'
-      + '<dt>첫 5분</dt><dd>AI에게 물을 두 질문입니다. 답을 받아 나란히 보여 주십시오.<br><b>① “' + esc(x.l[0]) + '”</b><br><b>② “' + esc(x.l[2]) + '”</b><br><button class="btn sec" type="button" data-copy="' + esc(x.l[0] + ' / ' + x.l[2]) + '">두 질문 복사</button></dd>'
+      + '<dt>첫 5분</dt><dd>AI에게 물을 두 질문입니다. 단추를 누르면 질문이 복사되고 우리아이AI가 새 창으로 열립니다. <b>맨 아래 칸에 붙여 넣고</b> 보내십시오. 두 창을 번갈아 보여 주시면 됩니다.'
+      + [0, 2].map(function(k, n){ return '<div class="askrow"><b>' + (n ? '②' : '①') + ' “' + esc(x.l[k]) + '”</b><button class="btn" type="button" data-ask="' + esc(x.l[k]) + '" data-w="' + (n + 1) + '">복사하고 우리아이AI 열기</button></div>'; }).join('')
+      + '<button class="btn quiet" type="button" data-copy="' + esc(x.l[0] + ' / ' + x.l[2]) + '">다른 AI를 쓰시면 — 두 질문 복사</button></dd>'
       + '<dt>학생 화면</dt><dd>' + esc(x.d) + '<div class="ws" style="margin-top:6px">' + x.n.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
       + '<dt>붙일 말</dt><dd><div class="ws">' + x.w.map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') + '</div></dd>'
       + '<dt>보기 질문</dt><dd><ul class="qs">' + x.l.map(function(q, i){ return '<li><span class="lvl l' + i + '">' + i + '층</span>' + esc(q) + '</li>'; }).join('') + '</ul><span class="small">선생님께만 보입니다. 아이들이 막힐 때 하나만 들려주십시오.</span></dd>'
@@ -1241,6 +1273,22 @@ var TOPICS = [
     var fb = function(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e){} ta.remove(); if (ok) done(); else toast('복사하지 못했습니다. 그대로 옮겨 적어 주십시오.'); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
   });
+  /* 우리아이AI(울산광역시교육청) — 새 창으로 열기만 한다. 이 화면 안에 넣거나 답을 가져오지 않는다(우리아이AI 약관 제7조 ⑥). (353) */
+  var WOORI = 'https://wooriai.use.go.kr/start/';
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('button[data-ask]') : null; if (!b) return;
+    if (framed) { toast('미리 보기 화면입니다. 사이트나 받으신 파일에서 누르면 열립니다.'); return; }
+    var t = b.getAttribute('data-ask'), ta = document.createElement('textarea'), ok = false;
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px'; document.body.appendChild(ta);
+    try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch(e){} ta.remove();
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) { try { navigator.clipboard.writeText(t).catch(function(){}); ok = true; } catch(e){} }
+    var w = window.open(WOORI, 'woori' + b.getAttribute('data-w')); if (w) { try { w.opener = null; } catch(e){} }
+    toast(!w ? '새 창이 막혔습니다. 브라우저에서 이 사이트의 팝업을 허용해 주십시오.' : ok ? '질문을 복사했습니다. 새 창 맨 아래 칸에 붙여 넣으십시오.' : '복사하지 못했습니다. 질문을 그대로 옮겨 적어 주십시오.');
+  });
+  /* 켰는지는 반 코드에 들어 있다(글자 번호의 합이 짝수면 켬) — QR로 와도 코드를 쳐 넣어도 같고, 받는 자리는 바뀌지 않는다. 11의 codeAi와 같은 글자 */
+  function codeAi(c){ var n = 0; for(var i=0;i<c.length;i++) n += c.charCodeAt(i); return n % 2 === 0; }
+  $('roomAi').checked = S.ai !== '0';
+  $('roomAi').addEventListener('change', function(){ S.ai = this.checked ? '1' : '0'; save(); });
   var TP = { t: '' };
   function b64u(buf){ var a = new Uint8Array(buf), t = ''; for (var i = 0; i < a.length; i++) t += String.fromCharCode(a[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(t){ t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -1253,7 +1301,7 @@ var TOPICS = [
   }
   function postJSON(url, body){ return getJSON(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); }
   function hhmm(){ var d = new Date(), z = function(x){ return (x < 10 ? '0' : '') + x; }; return z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds()); }
-  function newCode(){ var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = crypto.getRandomValues(new Uint8Array(8)), t = ''; for (var i = 0; i < 8; i++) t += A[a[i] % 32]; return t; }
+  function newCode(ai){ var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', t; do { var a = crypto.getRandomValues(new Uint8Array(8)); t = ''; for (var i = 0; i < 8; i++) t += A[a[i] % 32]; } while (codeAi(t) !== !!ai); return t; }
   function codeShow(c){ return c.slice(0, 4) + '-' + c.slice(4); }
   function fresh(r){ return Date.now() - (r.at || 0) < 7 * 864e5; }
   function curRoom(){ for (var i = 0; i < RM.list.length; i++) if (RM.list[i].code === RM.cur) return RM.list[i]; return null; }
@@ -1322,7 +1370,8 @@ var TOPICS = [
     $('roomCode').textContent = codeShow(r.code);
     $('roomTopic').textContent = r.topic || '(주제 없음)';
     var tx = topicOf(r.topic); $('roomHelp').hidden = !tx; $('roomHelpIn').innerHTML = tx ? topicInfo(tx) : '';
-    $('roomClsShow').textContent = (roomG(r) ? bandName(roomG(r)) + ' 화면' : '학년은 학생이 고름') + (r.cls ? ' · ' + r.cls : '') + (r.share === 1 ? ' · 질문 글 나눔 켬(누가 썼는지 모르게)' : r.share === 0 ? ' · 질문 글 나눔 끔' : '');
+    $('roomClsShow').textContent = (roomG(r) ? bandName(roomG(r)) + ' 화면' : '학년은 학생이 고름') + (r.cls ? ' · ' + r.cls : '') + (r.share === 1 ? ' · 질문 글 나눔 켬(누가 썼는지 모르게)' : r.share === 0 ? ' · 질문 글 나눔 끔' : '')
+      + (!codeAi(r.code) ? ' · 우리아이AI 단추 끔' : new Date(r.at || 0).toDateString() === new Date().toDateString() ? ' · 우리아이AI 단추 켬' : ' · 우리아이AI 단추는 수업한 날에만(오늘 또 쓰시려면 새로 여십시오)');
     $('roomNote').innerHTML = r.share === 1
       ? '학생 글은 <b>잠긴 채</b> 받는 자리에 7일 동안 머문 뒤 저절로 지워집니다. 여는 열쇠는 <b>이 기기에만</b> 있어서, 이 꾸러미를 만든 사람도 읽을 수 없습니다. 꾸러미를 만든 교사에게는 <b>숫자</b>(학생 수 · 질문 수 · 층)와, 번호 · 반 · 학교 · 시각 없이 <b>가린 질문 글</b>이 갑니다.'
       : '학생 글은 <b>잠긴 채</b> 받는 자리에 7일 동안 머문 뒤 저절로 지워집니다. 여는 열쇠는 <b>이 기기에만</b> 있어서, 이 꾸러미를 만든 사람도 읽을 수 없습니다. 꾸러미를 만든 교사에게는 <b>글이 아닌 숫자</b>(학생 수 · 질문 수 · 층)만 갑니다.';
@@ -1334,14 +1383,14 @@ var TOPICS = [
   $('roomOpen').addEventListener('click', function(){
     var url = relayUrl(), b = this; if (!url) return;
     if (!window.crypto || !crypto.subtle) { $('roomMsg').textContent = '이 브라우저에서는 열 수 없습니다. 크롬이나 엣지로 열어 주십시오.'; return; }
-    var topic = TP.t, g = (topicOf(TP.t) || { g: band() }).g, cls = $('roomCls').value.trim(), share = $('roomShare').checked ? 1 : 0, C = crypto.subtle, pub = '', d = '', tries = 0;
+    var topic = TP.t, g = (topicOf(TP.t) || { g: band() }).g, cls = $('roomCls').value.trim(), share = $('roomShare').checked ? 1 : 0, ai = $('roomAi').checked, C = crypto.subtle, pub = '', d = '', tries = 0;
     b.disabled = true; $('roomMsg').textContent = '수업을 여는 중…';
     C.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey'])
       .then(function(k){ return Promise.all([C.exportKey('raw', k.publicKey), C.exportKey('jwk', k.privateKey)]); })
       .then(function(x){
         pub = b64u(x[0]); d = x[1].d;
         var go = function(){
-          var code = newCode(); tries++;
+          var code = newCode(ai); tries++;
           return postJSON(url, { a: 'open', r: code, pub: pub, topic: topic, share: share }).then(function(o){
             if (o && o.ok) return code;
             if (o && o.err === 'taken' && tries < 4) return go();
@@ -1424,6 +1473,7 @@ var TOPICS = [
   $('roomClose').addEventListener('click', function(){
     if (this.getAttribute('data-armed') !== '1') { this.setAttribute('data-armed', '1'); this.textContent = '한 번 더 누르면 닫습니다'; var b = this; setTimeout(function(){ b.removeAttribute('data-armed'); b.textContent = '수업 닫기'; }, 3000); return; }
     this.removeAttribute('data-armed'); this.textContent = '수업 닫기';
+    $('afterClose').hidden = false;
     RM.cur = ''; rsave(); TP.t = ''; $('topicOwn').value = ''; paintTopics(); paintRoom();
     $('roomMsg').textContent = '수업을 닫았습니다. 표는 그대로 있습니다 — 7일 안에는 「지난 수업 다시 열기」로 다시 볼 수 있습니다.';
   });
@@ -1440,16 +1490,35 @@ var TOPICS = [
   $('sendBtn').addEventListener('click', function(){
     var url = relayUrl(), b = this;
     if (!url) return;
-    if (!(S.r1 + S.r2 + S.r3).trim() && !S.use) { toast('한 줄이라도 적거나, 써 본 정도를 골라 주십시오.'); return; }
+    if (!(both('c1', 'r1') + both('c2', 'r2') + S.r3).trim() && !S.use) { toast('하나라도 누르거나 적어 주십시오.'); return; }
     if (PRIV.test([S.r1, S.r2, S.r3].join(' '))) { toast('학교 이름이나 학생 번호처럼 보이는 말을 빼고 보내 주십시오.'); return; }
     var st = replyStats();
     b.disabled = true; $('sendMsg').textContent = '보내는 중…';
-    postJSON(url, { a: 'reply', use: S.use, grade: S.grade, r1: S.r1, r2: S.r2, r3: S.r3, topic: st.topic, ns: st.ns, nq: st.nq })
+    postJSON(url, { a: 'reply', use: S.use, grade: S.grade, r1: both('c1', 'r1'), r2: both('c2', 'r2'), r3: S.r3, topic: st.topic, ns: st.ns, nq: st.nq })
       .then(function(o){ if (!o || !o.ok) throw 'x'; S.sentAt = new Date().toISOString(); save(); $('sendMsg').textContent = '보냈습니다. 고맙습니다(' + hhmm() + ').'; toast('보냈습니다. 고맙습니다.'); })
       .catch(function(){ $('sendMsg').textContent = '보내지 못했습니다. 「글 복사하기」로 자료실 댓글에 붙이거나 메일로 보내 주십시오.'; })
       .then(function(){ b.disabled = false; });
   });
-  if (relayUrl()) { $('sendBtn').hidden = false; $('sendNote').hidden = false; $('copyBtn').classList.add('sec'); }
+  if (relayUrl()) {
+    $('sendBtn').hidden = false; $('sendNote').hidden = false; $('copyBtn').classList.add('sec'); $('sendBtn').classList.add('big');
+    /* (353) 사이트에서는 「바로 보내기」 하나만 앞에 — 글 복사 · 메일 · 인쇄는 접어 둔다 */
+    $('replyH').textContent = '해 보신 뒤 — 누르기만 해도 됩니다';
+    $('replyFlow').innerHTML = '<div><b>① 누르기</b>해당하는 것을 누릅니다. 적지 않으셔도 됩니다</div><div><b>② 바로 보내기</b>맨 아래 단추 한 번이면 끝납니다</div>'; $('replyFlow').style.gridTemplateColumns = 'repeat(auto-fit,minmax(230px,1fr))';
+    var od = document.createElement('details'), oi = document.createElement('div'), or = document.createElement('div');
+    od.className = 'box'; od.id = 'otherSend'; od.style.marginTop = '12px'; od.innerHTML = '<summary>다른 방법으로 보내기 <small>글 복사 · 메일 · 인쇄</small></summary>'; or.className = 'btnrow';
+    $('mailTo').parentNode.insertBefore(od, $('mailTo')); od.appendChild(oi);
+    [document.querySelector('label[for="out"]'), $('out'), or, $('mailTo')].forEach(function(e){ oi.appendChild(e); });
+    [$('copyBtn'), $('mailBtn'), $('printBtn')].forEach(function(e){ or.appendChild(e); });
+  }
+  /* (353) 수업을 하고 온 회신이면 「학생과 1차시」 · 3 · 4학년을 미리 골라 둔다(한 번만, 학생 3명부터 — 혼자 눌러 본 것은 고르지 않음) */
+  function preReply(){
+    if (!$('reply').classList.contains('on') || S.pf || S.use || S.grade || replyStats().ns < 3) return;
+    var gs = RM.list.filter(fresh).map(roomG);
+    S.pf = 1; S.use = '학생과 1차시'; if (gs.length && gs.every(function(g){ return g === '34'; })) S.grade = '초 3·4학년';
+    var bs = document.querySelectorAll('.pick button'); for (var j = 0; j < bs.length; j++) bs[j].setAttribute('aria-pressed', bs[j].getAttribute('data-v') === S[bs[j].parentNode.getAttribute('data-k')] ? 'true' : 'false');
+    compose(); save();
+  }
+  window.addEventListener('hashchange', preReply);
 
   /* 내려받은 파일 · 미리 보기에서는 반 QR이 없으므로 세 걸음의 말을 바꾼다 */
   if (!hosted) {
@@ -1460,7 +1529,7 @@ var TOPICS = [
   }
   paintBand();
   paintRoom();
-  paintCol();
+  paintCol(); preReply();
   if ($('collect').classList.contains('on')) roomLoad();
 })();
 </script>

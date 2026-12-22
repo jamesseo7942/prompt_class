@@ -185,6 +185,19 @@
   .sn{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:800;margin-right:8px;vertical-align:1px}
   .fold{margin-top:14px} .fold>summary{font-size:16.5px;padding:4px 0}
   .btn.done{background:var(--good);margin-top:10px}
+  /* 2026.12.22 (353) 우리아이AI로 이어 가기 — 무엇을 할지 떠나기 전에 다 보이게 */
+  .aicard .q{background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0 0;font-size:1.05em;user-select:text;-webkit-user-select:text}
+  .aicard .q span{display:block;font-size:15px;font-weight:700;color:var(--sub)}
+  .aisteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  .aisteps li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
+  .aisteps li>i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#d95f02;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .aimock{display:flex;align-items:stretch;border:1.5px solid #c9d2dd;border-radius:8px;overflow:hidden;margin-top:6px;max-width:380px;background:#fff}
+  .aimock span{flex:1;padding:8px 11px;font-size:15px;color:var(--sub)} .aimock b{width:44px;background:#ff7f00;display:flex;align-items:center;justify-content:center}
+  .btn.ai{background:#c2410c;margin-top:16px;font-size:20px}
+  .aiback{margin-top:14px;border-top:2px dashed var(--line);padding-top:4px}
+  .aipick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .aipick button{flex:1 1 150px;min-height:54px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;word-break:keep-all}
+  .aipick button[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
   .handin.flash{animation:flash 1.6s ease-out 1}
   @keyframes flash{0%{box-shadow:0 0 0 6px #ffd76a}100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}}
   .handin .row .btn{min-height:56px;font-size:18px}
@@ -439,7 +452,7 @@ var KEY = 'prompt_dx_v0';   /* v1에서도 저장 이름은 그대로 둔다 —
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
-    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; MEM.qk = o.qk || {}; }
+    if(raw){ var o = JSON.parse(raw); MEM.logs = o.logs || []; MEM.setup = o.setup || {}; MEM.dev = o.dev || ''; MEM.sent = o.sent || {}; MEM.qk = o.qk || {}; if(o.asked) MEM.asked = o.asked; }
   }catch(e){ /* file:// 등에서 막히면 메모리만 사용 */ }
 }
 function save(){
@@ -998,17 +1011,103 @@ function finalize(v){
   lastDx.at = MEM.logs.length - 1;
   if(sinkUrl()) MEM.logs[lastDx.at].id = rid();   /* 반 코드로 연 반만 — 기록 번호(같은 기록을 두 번 보내도 한 줄) */
   save(); step(4); syncSoon();
-  var c = document.createElement('div');
-  c.className = 'card';
-  c.innerHTML = '<b>기록했어요.</b> 알고 싶던 것이 이 질문에 다 들어 있나요?<div class="note" style="margin-top:4px">고쳐 써도 고치기 전 질문은 지워지지 않아요.</div>'
-    + '<div class="row"><button class="btn wide" onclick="again()">이 질문 고쳐 쓰기</button>'
+  var c = doneCard();
+  if(!document.body.classList.contains('flat')) c.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+/* 기록한 뒤의 카드 — 우리아이AI가 켜진 수업이면 「AI에게 물어보기」를 먼저, 아니면 고쳐 쓰기 · 새 질문 · 내기 */
+function doneCard(){
+  var c = document.createElement('div'), ai = aiState(), on = ai === 'on' && lastDx.dx.rule !== 'X2';
+  c.className = 'card' + (on ? ' aicard' : ''); c.id = 'doneCard';
+  c.innerHTML = (on ? aiHtml()
+      : '<b>기록했어요.</b> 알고 싶던 것이 이 질문에 다 들어 있나요?<div class="note" style="margin-top:4px">고쳐 써도 고치기 전 질문은 지워지지 않아요.</div>'
+        + (ai === 'on' ? '<div class="note" id="aiNote">대신 해 달라는 부탁은 AI에게 보내지 않아요. 내가 궁금한 것으로 고쳐 쓰면 우리아이AI에게 물어볼 수 있어요.</div>'
+          : ai ? '<div class="note" id="aiNote">' + ai + '</div>' : ''))
+    + '<div class="row"><button class="btn wide' + (on ? ' sec' : '') + '" id="againBtn" onclick="again()">이 질문 고쳐 쓰기</button>'
     + '<button class="btn sec wide" onclick="fresh()">새 질문 쓰기</button></div>'
     + '<button class="btn wide done" id="doneBtn" onclick="handinNow()">다 했어요 · 선생님께 내기</button>';
   document.getElementById('result').appendChild(c);
-  if(!document.body.classList.contains('flat')) c.scrollIntoView({behavior:'smooth', block:'nearest'});
+  return c;
+}
+/* ═══════════════ 우리아이AI로 이어 가기 (2026.12.22 (353)) ═══════════════
+   선생님 「우리아이AI 사이트도 넣어서 사이트에서만 보고 바로 모든 것을 할 수 있게」 — 기록하면 「내 질문 복사하고 우리아이AI 열기」 단추 하나.
+   진단기는 AI를 부르지 않는다. 학생이 누르면 질문(이름 · 학교는 ○○로 가림)을 복사하고 울산광역시교육청 우리아이AI를 새 창으로 열 뿐이다.
+   그 화면을 이 화면 안에 넣거나 AI의 답을 가져오지 않는다 — 우리아이AI 약관 제7조(이용자의 의무) ⑥ 「결과 값」을 허락 없이 서비스 밖에서 이용하지 않음.
+   선생님이 「수업 열기」에서 켠 수업에만, 그 수업에 처음 들어온 날에만 나온다 — 만 14세 미만은 보호자나 교사의 관리 감독 아래(제7조 ③).
+   켰는지는 반 코드에 들어 있다(글자 번호의 합이 짝수면 켬) — QR로 와도 코드를 쳐 넣어도 같고, 받는 자리는 바뀌지 않는다. 25의 codeAi와 같은 글자. */
+var WOORI = 'https://wooriai.use.go.kr/start/', aiWin = null;
+function codeAi(c){ var n = 0; for(var i=0;i<c.length;i++) n += c.charCodeAt(i); return n % 2 === 0; }
+function today(){ return new Date().toDateString(); }
+function aiState(){   /* 'on' · 안내 말 · '' */
+  if(!relayUrl()) return '';
+  var r = roomOf();
+  if(!r) return '선생님이 수업을 열고 반 QR을 띄우면, 여기에 우리아이AI에게 바로 물어보는 단추가 나와요.';
+  if(!codeAi(r.code) || r.bad) return '';
+  return !r.day || r.day === today() ? 'on' : '우리아이AI에게 물어보기는 수업한 날에만 나와요. 선생님이 새로 띄운 QR로 들어오면 다시 나와요.';
+}
+function aiHtml(){
+  var easy = band() === '34', t = maskQ(lastDx.text), P = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4 20 12 5 20 8 12Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  return '<b>기록했어요.</b> ' + (lastDx.prev ? '고친 질문으로 다시 물어봐요. 답이 어떻게 달라질까요?' : '이제 AI에게 진짜로 물어봐요.')
+    + '<div class="q"><span>AI에게 보낼 내 질문</span>“' + esc(t) + '”</div>'
+    + (t !== lastDx.text ? '<div class="note" style="margin-top:4px">이름이나 학교로 보이는 말은 ○○로 바꿨어요.</div>' : '')
+    + '<ol class="aisteps">'
+    + '<li><i>1</i><div>아래 주황 단추를 눌러요. <b>내 질문이 복사되고</b> 새 창이 열려요.</div></li>'
+    + '<li><i>2</i><div>새 창 <b>맨 아래 칸</b>을 꾹 눌러 <b>「붙여넣기」</b> 해요. 그리고 주황 단추를 눌러요.<div class="aimock" aria-hidden="true"><span>붙여넣기 (컴퓨터는 Ctrl + V)</span><b>' + P + '</b></div></div></li>'
+    + '<li><i>3</i><div>' + (easy ? '답을 읽고 <b>이 창으로 돌아와요.</b>' : '답을 읽어요. 알고 싶던 것이 나왔는지 보고 <b>이 창으로 돌아와요.</b>') + '</div></li></ol>'
+    + '<button type="button" class="btn wide ai" id="aiBtn" onclick="askAI()">내 질문 복사하고 우리아이AI 열기</button>'
+    + '<div class="note">이름과 학교는 쓰지 않아요. AI도 틀릴 수 있어요. <b>선생님과 함께 있을 때만</b> 써요.</div>'
+    + '<div class="aiback hide" id="aiBack"><div class="note" id="aiMsg" role="status"></div>'
+    + '<div class="ask">답을 읽고 왔나요? 알고 싶던 것이 나왔나요?</div><div class="aipick">'
+    + '<button type="button" data-v="yes" onclick="aiFeel(this)">😊 나왔어요</button>'
+    + '<button type="button" data-v="wide" onclick="aiFeel(this)">🤔 ' + (easy ? '이것저것 너무 많아요' : '너무 넓은 답이에요') + '</button>'
+    + '<button type="button" data-v="off" onclick="aiFeel(this)">😮 다른 이야기예요</button></div>'
+    + '<div class="next hide" id="aiTip" role="status"></div></div>';
+}
+/* 새 창을 열기 전에 바로 복사(아이패드 · 태블릿에서도) — 안 되면 새 방식으로 한 번 더 */
+function copyNow(t){
+  var ta = document.createElement('textarea'), ok = false;
+  ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta);
+  try{ ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, t.length); ok = document.execCommand('copy'); }catch(e){}
+  ta.remove();
+  if(!ok && navigator.clipboard && navigator.clipboard.writeText){ try{ navigator.clipboard.writeText(t).catch(function(){}); ok = true; }catch(e){} }
+  return ok;
+}
+function askAI(){
+  if(!lastDx || aiState() !== 'on') return;
+  var ok = copyNow(maskQ(lastDx.text)), live = false;
+  try{ live = !!(aiWin && !aiWin.closed); }catch(e){}
+  if(live){ try{ aiWin.focus(); }catch(e){} }   /* 열어 둔 창이 있으면 그 창으로 — 앞의 답이 남아 있어 견줄 수 있다 */
+  else { aiWin = window.open(WOORI, 'wooriai'); if(aiWin){ try{ aiWin.opener = null; }catch(e){} } }
+  MEM.asked = { at: lastDx.at, t: Date.now() }; save();   /* 태블릿이 이 창을 닫았다 다시 열어도 이어지게 */
+  aiShowBack(ok ? (aiWin ? '내 질문을 복사했어요.' : '내 질문을 복사했는데 창이 열리지 않았어요.') : '복사가 안 됐어요. 위의 「AI에게 보낼 내 질문」을 꾹 눌러 복사하거나 그대로 옮겨 써요.');
+}
+function aiShowBack(m){
+  document.getElementById('aiBack').classList.remove('hide');
+  document.getElementById('aiMsg').innerHTML = m + ' <a href="' + WOORI + '" target="_blank" rel="noopener">우리아이AI 창이 안 보이면 여기를 눌러요</a>';
+  document.getElementById('aiBtn').textContent = '우리아이AI 창으로 다시 가기';
+}
+/* 「나왔나요?」는 다음에 무엇을 할지 고르는 데만 쓴다 — 기록하지도 보내지도 않는다 */
+function aiFeel(b){
+  var bs = document.querySelectorAll('.aipick button'), v = b.getAttribute('data-v'), easy = band() === '34', y = v === 'yes', tip = document.getElementById('aiTip');
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i] === b ? 'true' : 'false');
+  tip.innerHTML = y ? (lastDx.prev ? '<b>앞의 답과 무엇이 달라졌나요?</b> 짝에게 말해 봐요.' : (easy ? '<b>잘됐어요.</b> 답이 맞는지 책에서 찾아보거나 선생님께 물어봐요.' : '<b>잘됐어요.</b> AI도 틀릴 수 있어요. 교과서나 다른 자료에서 한 가지만 더 확인해 봐요.'))
+    : v === 'wide' ? (easy ? '질문이 넓어서 그래요. <b>언제, 어디, 어떤 때</b>인지 하나만 붙여서 다시 물어봐요.' : '질문이 넓으면 답도 넓어져요. <b>범위를 좁히는 말</b>을 하나 붙여서 다시 물어봐요.')
+    : (easy ? '내가 <b>정말 알고 싶은 것</b>이 질문에 있나요? 빠진 말을 넣어서 다시 물어봐요.' : '알고 싶던 것이 질문에 <b>그대로 적혀 있는지</b> 다시 읽어 봐요. 빠진 말을 넣어서 다시 물어봐요.');
+  tip.classList.remove('hide');
+  document.getElementById('againBtn').classList.toggle('sec', y);
+}
+/* 다녀오는 사이 태블릿이 이 창을 비웠다가 다시 연 때 — 30분 안이면 물어본 질문의 카드를 다시 보여 준다 */
+function backFromAI(){
+  var a = MEM.asked, r = a && MEM.logs[a.at];
+  if(!r || Date.now() - a.t > 18e5 || aiState() !== 'on' || !(MEM.setup || {}).no || String(r.no) !== String(MEM.setup.no)) return;
+  lastDx = { text: r.text, prev: r.prev || '', guess: r.guess, exp: r.exp || '', dx: { level: r.dx, rule: r.rule }, saved: true, at: a.at };
+  document.getElementById('q').value = r.text;
+  var box = document.getElementById('result'); box.innerHTML = ''; box.classList.remove('hide');
+  doneCard(); aiShowBack('다시 왔네요. 아까 물어본 질문이에요.'); setPhase('result'); step(4);
 }
 /* 2026.12.15 (344) — 다 했으면 한 번에 「선생님께 내기」로(탭을 찾아가지 않게) */
 function handinNow(){
+  if(MEM.asked){ delete MEM.asked; save(); }
   go('log');
   if(sinkUrl()) sync();
   var h = document.getElementById('handin');
@@ -1017,6 +1116,7 @@ function handinNow(){
 }
 
 function reset(){
+  if(MEM.asked){ delete MEM.asked; save(); }
   document.getElementById('result').classList.add('hide');
   document.getElementById('result').innerHTML = '';
   var bs = document.querySelectorAll('#guessRow button');
@@ -1221,6 +1321,7 @@ function setRoom(code){
   var old = MEM.setup.room;
   if(!(old && old.code === code)) delete MEM.setup.topic;   /* (350) 새 수업에 들어오면 그 수업의 주제로 */
   MEM.setup.room = (old && old.code === code) ? old : { code: code, pub: '', topic: '' };
+  if(!MEM.setup.room.day) MEM.setup.room.day = today();   /* (353) 이 수업에 처음 들어온 날 — 우리아이AI 단추는 그날에만 */
   delete MEM.setup.sink;
   save(); roomMeta();
 }
@@ -1504,5 +1605,6 @@ if((MEM.setup || {}).no) document.getElementById('whyBox').open = false;   /* �
 window.addEventListener('online', function(){ syncSoon(300); });
 document.addEventListener('visibilitychange', function(){ syncSoon(document.visibilityState === 'hidden' ? 0 : 300); });   /* 다른 앱으로 넘어갈 때도 바로 한 번 */
 if(sinkUrl()){ var rr = roomOf(); if(!rr.pub || rr.bad) roomMeta(); else syncSoon(800); }
+backFromAI();
 </script>
 </body></html>
